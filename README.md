@@ -70,7 +70,7 @@ docker-compose up
 Run the migrations
 
 ```bash
-npx prisma migrate dev
+npm run migrate
 ```
 
 Run the project

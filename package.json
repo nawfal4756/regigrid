@@ -4,7 +4,8 @@
   },
   "scripts": {
     "dev": "docker-compose up -d && turbo run dev",
-    "build": "turbo run build"
+    "build": "turbo run build",
+    "migrate": "cd apps/api && npx prisma migrate dev"
   },
   "workspaces": [
     "packages/*",
