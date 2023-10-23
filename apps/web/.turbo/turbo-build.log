@@ -1,0 +1,21 @@
+
+> web@0.0.0 build
+> ng build
+
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+✔ Browser application bundle generation complete.
+- Copying assets...
+✔ Copying assets complete.
+- Generating index html...
+✔ Index html generation complete.
+
+Initial Chunk Files           | Names         |  Raw Size | Estimated Transfer Size
+main.e68ac9cfd8f1cb7b.js      | main          | 207.29 kB |                56.36 kB
+polyfills.a57a9e77a774e3e0.js | polyfills     |  33.01 kB |                10.66 kB
+runtime.23b07671e7487135.js   | runtime       | 884 bytes |               512 bytes
+styles.ef46db3751d8e999.css   | styles        |   0 bytes |                       -
+
+| Initial Total | 241.17 kB |                67.52 kB
+
+Build at: 2023-10-22T14:29:10.754Z - Hash: ebac88ead8b2e073 - Time: 28308ms

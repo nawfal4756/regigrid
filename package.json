@@ -1,0 +1,13 @@
+{
+  "devDependencies": {
+    "turbo": "^1.10.16"
+  },
+  "scripts": {
+    "dev": "docker-compose up -d && turbo run dev",
+    "build": "turbo run build"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ]
+}

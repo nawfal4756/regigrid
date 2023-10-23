@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Batch {
+  id        Int       @id @default(autoincrement())
+  name      String
+  students  Student[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Campus {
+  id        Int      @id @default(autoincrement())
+  name      String
+  city      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Domain {
+  shortForm String   @id
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Student {
+  rollNumber     String   @id
+  email          String
+  batch          Batch    @relation(fields: [batchId], references: [id])
+  batchId        Int
+  profilePicture String
+  cgpa           Float
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
