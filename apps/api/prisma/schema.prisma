@@ -16,7 +16,7 @@ model Batch {
   students  Student[]
   sections  Section[]
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  updatedAt DateTime? @updatedAt
 }
 
 model Campus {
@@ -29,7 +29,7 @@ model Campus {
   slots     Slot[]
   venues    Venue[]
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  updatedAt DateTime? @updatedAt
 }
 
 model Domain {
@@ -37,7 +37,7 @@ model Domain {
   name      String
   sections  Section[]
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  updatedAt DateTime? @updatedAt
 }
 
 model Student {
@@ -46,14 +46,16 @@ model Student {
   email                   String                     @unique
   batch                   Batch                      @relation(fields: [batchId], references: [id])
   batchId                 Int
-  profilePicture          String
-  cgpa                    Float
+  profilePicture          String?
+  cgpa                    Float                      @default(0)
   students                StudentSemester[]
   studentRegisteredCourse StudentRegisteredCourse[]
   ptpGivingStudents       PeerToPeerCourseExchange[] @relation(name: "givingStudent")
   ptpTakingStudents       PeerToPeerCourseExchange[] @relation(name: "takingStudent")
+  accessToken             String?
+  refreshToken            String?
   createdAt               DateTime                   @default(now())
-  updatedAt               DateTime                   @updatedAt
+  updatedAt               DateTime?                  @updatedAt
 }
 
 model Course {
@@ -69,16 +71,16 @@ model Course {
   ptpGivingCourses        PeerToPeerCourseExchange[] @relation(name: "givingCourse")
   ptpTakingCourses        PeerToPeerCourseExchange[] @relation(name: "takingCourse")
   createdAt               DateTime                   @default(now())
-  updatedAt               DateTime                   @updatedAt
+  updatedAt               DateTime?                  @updatedAt
 }
 
 model CoursePreRequisite {
   courseCode       String
   preRequisiteCode String
-  course           Course   @relation(name: "coursesPreReq", fields: [courseCode], references: [code])
-  preRequisite     Course   @relation(name: "preReqForCourses", fields: [preRequisiteCode], references: [code])
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  course           Course    @relation(name: "coursesPreReq", fields: [courseCode], references: [code])
+  preRequisite     Course    @relation(name: "preReqForCourses", fields: [preRequisiteCode], references: [code])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime? @updatedAt
 
   @@id([courseCode, preRequisiteCode])
 }
@@ -90,35 +92,35 @@ model Semester {
   students  StudentSemester[]
   sections  Section[]
   createdAt DateTime          @default(now())
-  updatedAt DateTime          @updatedAt
+  updatedAt DateTime?         @updatedAt
 }
 
 model Roles {
-  id                       Int      @id @default(autoincrement())
+  id                       Int       @id @default(autoincrement())
   name                     String
-  attendanceEditRights     Boolean  @default(false)
-  timetableRights          Boolean  @default(false)
-  teacherRecordEditRights  Boolean  @default(false)
-  studentRecordEditRights  Boolean  @default(false)
-  courseRegistrationRights Boolean  @default(false)
-  timetableRecordsRights   Boolean  @default(false)
-  logViewRights            Boolean  @default(false)
+  attendanceEditRights     Boolean   @default(false)
+  timetableRights          Boolean   @default(false)
+  teacherRecordEditRights  Boolean   @default(false)
+  studentRecordEditRights  Boolean   @default(false)
+  courseRegistrationRights Boolean   @default(false)
+  timetableRecordsRights   Boolean   @default(false)
+  logViewRights            Boolean   @default(false)
   admin                    Admin[]
-  createdAt                DateTime @default(now())
-  updatedAt                DateTime @updatedAt
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime? @updatedAt
 }
 
 model Admin {
-  id             Int      @id @default(autoincrement())
+  id             Int       @id @default(autoincrement())
   name           String
-  email          String   @unique
+  email          String    @unique
   profilePicture String
-  role           Roles    @relation(fields: [roleId], references: [id])
+  role           Roles     @relation(fields: [roleId], references: [id])
   roleId         Int
-  campus         Campus?  @relation(fields: [campusId], references: [id])
+  campus         Campus?   @relation(fields: [campusId], references: [id])
   campusId       Int?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime? @updatedAt
 }
 
 model Teacher {
@@ -131,20 +133,20 @@ model Teacher {
   campusId           Int?
   teacherAssignments TeacherAssignment[]
   createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  updatedAt          DateTime?           @updatedAt
 }
 
 model StudentSemester {
   studentRollNumber    String
   semesterId           Int
-  student              Student  @relation(fields: [studentRollNumber], references: [rollNumber])
-  semester             Semester @relation(fields: [semesterId], references: [id])
+  student              Student   @relation(fields: [studentRollNumber], references: [rollNumber])
+  semester             Semester  @relation(fields: [semesterId], references: [id])
   sgpa                 Float
   cgpa                 Float
   creditHoursAttempted Int
   creditHoursEarned    Int
-  createdAt            DateTime @default(now())
-  updatedAt            DateTime @updatedAt
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime? @updatedAt
 
   @@id([studentRollNumber, semesterId])
 }
@@ -161,7 +163,7 @@ model Section {
   strength           Int                 @default(0)
   teacherAssignments TeacherAssignment[]
   createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  updatedAt          DateTime?           @updatedAt
 }
 
 model TeacherAssignment {
@@ -175,7 +177,7 @@ model TeacherAssignment {
   attendance       Attendance[]
   scheduledClasses ScheduledClass[]
   createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  updatedAt        DateTime?        @updatedAt
 }
 
 model StudentRegisteredCourse {
@@ -186,7 +188,7 @@ model StudentRegisteredCourse {
   course            Course              @relation(fields: [courseCode], references: [code])
   studentAttendance StudentAttendance[]
   createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
+  updatedAt         DateTime?           @updatedAt
 
   @@id([id, studentRollNumber, courseCode])
 }
@@ -199,7 +201,7 @@ model Attendance {
   teacherAssignment   TeacherAssignment   @relation(fields: [teacherAssignmentId], references: [id])
   studentAttendance   StudentAttendance[]
   createdAt           DateTime            @default(now())
-  updatedAt           DateTime            @updatedAt
+  updatedAt           DateTime?           @updatedAt
 }
 
 model StudentAttendance {
@@ -208,18 +210,20 @@ model StudentAttendance {
 
   studentRegisteredCourse StudentRegisteredCourse @relation(fields: [studentRegisteredCourseId], references: [id])
   attendance              Attendance              @relation(fields: [attendanceId], references: [id])
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime?               @updatedAt
 
   @@id([studentRegisteredCourseId, attendanceId])
 }
 
 model Day {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   name      String
   campusId  Int
-  campus    Campus   @relation(fields: [campusId], references: [id])
+  campus    Campus    @relation(fields: [campusId], references: [id])
   slots     Slot[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime? @updatedAt
 }
 
 model Slot {
@@ -233,7 +237,7 @@ model Slot {
   day              Day              @relation(fields: [dayId], references: [id])
   scheduledClasses ScheduledClass[]
   createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  updatedAt        DateTime?        @updatedAt
 }
 
 model Venue {
@@ -245,7 +249,7 @@ model Venue {
   campus           Campus           @relation(fields: [campusId], references: [id])
   scheduledClasses ScheduledClass[]
   createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  updatedAt        DateTime?        @updatedAt
 }
 
 model ScheduledClass {
@@ -260,7 +264,7 @@ model ScheduledClass {
   makeupClass         MakeupClass[]
   cancelClass         CancelClass[]
   createdAt           DateTime          @default(now())
-  updatedAt           DateTime          @updatedAt
+  updatedAt           DateTime?         @updatedAt
 
   @@id([id, slotId, teacherAssignmentId, venueId])
 }
@@ -272,7 +276,7 @@ model MakeupClass {
   scheduledClass   ScheduledClass @relation(fields: [scheduledClassId], references: [id])
   approvalStatus   Status         @default(PENDING)
   createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  updatedAt        DateTime?      @updatedAt
 }
 
 model CancelClass {
@@ -281,23 +285,23 @@ model CancelClass {
   scheduledClassId Int
   scheduledClass   ScheduledClass @relation(fields: [scheduledClassId], references: [id])
   createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  updatedAt        DateTime?      @updatedAt
 }
 
 model PeerToPeerCourseExchange {
-  id                      Int      @id @default(autoincrement())
+  id                      Int       @id @default(autoincrement())
   studentGivingRollNumber String
   studentTakingRollNumber String
   givingCourseCode        String
   takingCourseCode        String
-  givingStudent           Student  @relation(name: "givingStudent", fields: [studentGivingRollNumber], references: [rollNumber])
-  givingCourse            Course   @relation(name: "givingCourse", fields: [givingCourseCode], references: [code])
-  takingStudent           Student  @relation(name: "takingStudent", fields: [studentTakingRollNumber], references: [rollNumber])
-  takingCourse            Course   @relation(name: "takingCourse", fields: [takingCourseCode], references: [code])
+  givingStudent           Student   @relation(name: "givingStudent", fields: [studentGivingRollNumber], references: [rollNumber])
+  givingCourse            Course    @relation(name: "givingCourse", fields: [givingCourseCode], references: [code])
+  takingStudent           Student   @relation(name: "takingStudent", fields: [studentTakingRollNumber], references: [rollNumber])
+  takingCourse            Course    @relation(name: "takingCourse", fields: [takingCourseCode], references: [code])
   key                     String
-  exchangeStatus          Boolean  @default(false)
-  createdAt               DateTime @default(now())
-  updatedAt               DateTime @updatedAt
+  exchangeStatus          Boolean   @default(false)
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime? @updatedAt
 }
 
 enum ClassType {
