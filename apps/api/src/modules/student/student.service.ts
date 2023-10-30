@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { StudentRepository } from './student.repository';
+import { StudentRepository } from 'src/repositories/student.repository';
 
 @Injectable()
 export class StudentService {

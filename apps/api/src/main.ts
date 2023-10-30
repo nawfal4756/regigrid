@@ -1,20 +1,70 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import * as session from 'express-session';
+import RedisStore from 'connect-redis';
+import { createClient } from 'redis';
+import * as passport from 'passport';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  const redisClient = createClient();
+  redisClient.connect();
+
+  const redisStore = new RedisStore({ client: redisClient });
+  const configService = app.get(ConfigService);
+
   app.setGlobalPrefix('api');
+  app.use(
+    session({
+      secret: configService.get<string>('SESSION_SECRET'),
+      saveUninitialized: false,
+      resave: false,
+      cookie: {
+        // secure: true,
+        // httpOnly: true,
+        // sameSite: 'strict',
+        maxAge: 60000,
+      },
+      store: redisStore,
+    }),
+  );
+
+  app.use(passport.initialize());
+  app.use(passport.session());
 
   const config = new DocumentBuilder()
-    .setTitle('Cats example')
-    .setDescription('The cats API description')
+    .setTitle('RegiGrid API')
+    .setDescription('RegiGrid API FYP')
     .setVersion('1.0')
-    .addTag('student')
+    .addOAuth2({
+      type: 'oauth2',
+      name: 'google',
+      flows: {
+        implicit: {
+          authorizationUrl: 'http://localhost:3000/api/auth/google/login',
+          tokenUrl: 'http://localhost:3000/api/auth/google/redirect',
+          scopes: { email: 'email', profile: 'profile' },
+        },
+      },
+    })
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('swagger', app, document);
+  SwaggerModule.setup('swagger', app, document, {
+    swaggerOptions: {
+      persistAuthorization: true,
+      oauth2RedirectUrl: 'http://localhost:3000/api/auth/google/redirect',
+      oauth: {
+        clientId: configService.get<string>('GOOGLE_CLIENT_ID'),
+        clientSecret: configService.get<string>('GOOGLE_CLIENT_SECRET'),
+        scopes: ['email', 'profile'],
+        appName: 'RegiGrid',
+      },
+    },
+  });
 
   await app.listen(3000);
 }
