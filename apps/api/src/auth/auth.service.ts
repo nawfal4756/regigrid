@@ -1,4 +1,7 @@
 import { Injectable } from '@nestjs/common';
+import { Admin, Student, Teacher } from '@prisma/client';
+import { UserType } from 'src/core';
+import { UserDTO } from 'src/core/DTO';
 import { AdminRepository } from 'src/repositories/admin.repository';
 import { StudentRepository } from 'src/repositories/student.repository';
 import { TeacherRepository } from 'src/repositories/teacher.repository';
@@ -10,28 +13,24 @@ export class AuthService {
     private _adminRepo: AdminRepository,
     private _teacherRepo: TeacherRepository,
   ) {}
-  async validateUser(email: string) {
+  async validateUser(
+    email: string,
+  ): Promise<UserDTO<Student | Teacher | Admin>> {
     const student = await this._studentRepo.getByEmail(email);
     if (student != null) {
-      return { user: student, role: 'student' };
+      return { user: student, role: UserType.Student };
     }
 
     const teacher = await this._teacherRepo.getByEmail(email);
     if (teacher != null) {
-      return { user: teacher, role: 'teacher' };
+      return { user: teacher, role: UserType.Teacher };
     }
 
     const admin = await this._adminRepo.getByEmail(email);
     if (admin != null) {
-      return { user: admin, role: 'admin' };
+      return { user: admin, role: UserType.Admin };
     }
 
-    return null;
-  }
-
-  async login(data: any) {
-    const { user, role } = data;
-    const payload = { sub: user.email, role: role };
-    return payload;
+    return { user: null, role: null };
   }
 }

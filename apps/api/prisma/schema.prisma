@@ -52,8 +52,7 @@ model Student {
   studentRegisteredCourse StudentRegisteredCourse[]
   ptpGivingStudents       PeerToPeerCourseExchange[] @relation(name: "givingStudent")
   ptpTakingStudents       PeerToPeerCourseExchange[] @relation(name: "takingStudent")
-  accessToken             String?
-  refreshToken            String?
+  deviceId                String?
   createdAt               DateTime                   @default(now())
   updatedAt               DateTime?                  @updatedAt
 }
@@ -114,11 +113,12 @@ model Admin {
   id             Int       @id @default(autoincrement())
   name           String
   email          String    @unique
-  profilePicture String
+  profilePicture String?
   role           Roles     @relation(fields: [roleId], references: [id])
   roleId         Int
   campus         Campus?   @relation(fields: [campusId], references: [id])
   campusId       Int?
+  deviceId       String?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime? @updatedAt
 }
@@ -131,6 +131,7 @@ model Teacher {
   teacherRoom        String
   campus             Campus?             @relation(fields: [campusId], references: [id])
   campusId           Int?
+  deviceId           String?
   teacherAssignments TeacherAssignment[]
   createdAt          DateTime            @default(now())
   updatedAt          DateTime?           @updatedAt

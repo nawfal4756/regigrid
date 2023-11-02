@@ -1,6 +1,8 @@
 import { PassportSerializer } from '@nestjs/passport';
 import { AuthService } from '../auth.service';
 import { Injectable } from '@nestjs/common';
+import { UserDTO } from 'src/core/DTO';
+import { Admin, Student, Teacher } from '@prisma/client';
 
 @Injectable()
 export class SessionSerializer extends PassportSerializer {
@@ -8,7 +10,7 @@ export class SessionSerializer extends PassportSerializer {
     super();
   }
 
-  serializeUser(user: any, done: any) {
+  serializeUser(user: UserDTO<Student | Teacher | Admin>, done: any) {
     done(null, user);
   }
 

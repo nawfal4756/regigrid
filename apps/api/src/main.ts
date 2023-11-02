@@ -26,7 +26,7 @@ async function bootstrap() {
         // secure: true,
         // httpOnly: true,
         // sameSite: 'strict',
-        maxAge: 60000,
+        maxAge: 1000 * 60 * 15,
       },
       store: redisStore,
     }),

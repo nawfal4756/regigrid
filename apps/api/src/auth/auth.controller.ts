@@ -1,21 +1,18 @@
 import { Controller, Get, Req, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { GoogleAuthGuard } from './utils/GoogleGuard';
+import { GoogleAuthGuard } from './utils/Google.guard';
 import { AuthService } from './auth.service';
 import { Request } from 'express';
-import { createClient } from 'redis';
-import RedisStore from 'connect-redis';
+import { Account } from './utils/Account.decorator';
+import { AdminType, UserType } from 'src/core';
+import { AccountGuard } from './utils/Account.guard';
+import { AdminAccessGuard } from './utils/AdminAccess.guard';
+import { AdminAccess } from './utils/AdminAccess.decorator';
 
 @Controller('auth')
 @ApiTags('auth')
 export class AuthController {
-  redisStore: RedisStore;
-  constructor(private _authService: AuthService) {
-    const redisClient = createClient();
-    redisClient.connect();
-
-    this.redisStore = new RedisStore({ client: redisClient });
-  }
+  constructor(private _authService: AuthService) {}
 
   @Get('google/login')
   @UseGuards(GoogleAuthGuard)
@@ -25,18 +22,16 @@ export class AuthController {
 
   @Get('google/redirect')
   @UseGuards(GoogleAuthGuard)
-  async handleGoogleRedirect() {
+  async handleGoogleRedirect(@Req() req: Request) {
+    (req.session as any).deviceId = req.headers['user-agent'];
     return { msg: 'Redirected from Google' };
   }
 
   @Get('protected')
+  @AdminAccess([AdminType.AttendanceEdit, AdminType.CourseRegistrationRights])
+  @Account(UserType.Admin)
+  @UseGuards(AdminAccessGuard, AccountGuard)
   async handleRequest(@Req() req: Request) {
-    this.redisStore.all((err, sessions) => {
-      console.log(sessions);
-    });
-    if (req.user) {
-      return { msg: 'Authenticated' };
-    }
-    return { msg: 'Not Authenticated' };
+    return { msg: 'Authenticated', user: req.user };
   }
 }
