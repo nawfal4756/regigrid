@@ -6,11 +6,18 @@ import {
   Post,
   Put,
   UseGuards,
+  Body,
+  ParseIntPipe,
 } from '@nestjs/common';
-import { ApiBody, ApiOAuth2, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiOAuth2,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { RolesService } from './roles.service';
-import { Roles } from '@prisma/client';
-import { AdminType, RoleEntity } from 'src/core';
+import { AdminType, RoleDTO, RoleEntity } from 'src/core';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
 
@@ -23,28 +30,42 @@ export class RolesController {
   constructor(private _rolesService: RolesService) {}
 
   @Get('')
-  async getAllRoles() {
-    return await this._rolesService.getAllRoles();
+  @ApiResponse({ status: 200, type: [RoleEntity] })
+  async getAllRoles(): Promise<RoleEntity[]> {
+    const items = await this._rolesService.getAllRoles();
+    return items.map((item) => new RoleEntity(item));
   }
 
   @Get(':id')
-  async getRoleById(@Param('id') id: number) {
-    return await this._rolesService.getRoleById(id);
+  @ApiParam({ name: 'id', type: Number })
+  @ApiResponse({ status: 200, type: RoleEntity })
+  async getRoleById(@Param('id', ParseIntPipe) id: number): Promise<RoleDTO> {
+    console.log(id);
+    return new RoleEntity(await this._rolesService.getRoleById(id));
   }
 
   @Post('')
-  @ApiBody({ type: RoleEntity })
-  async addRole(data: Roles) {
+  @ApiBody({ type: RoleDTO })
+  @ApiResponse({ status: 200, type: RoleEntity })
+  async addRole(@Body() data: RoleDTO) {
     return await this._rolesService.addRole(data);
   }
 
   @Put(':id')
-  async updateRole(@Param('id') id: number, data: Roles) {
+  @ApiParam({ name: 'id', type: Number })
+  @ApiBody({ type: RoleDTO })
+  @ApiResponse({ status: 200, type: RoleEntity })
+  async updateRole(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() data: RoleDTO,
+  ) {
     return await this._rolesService.updateRole(id, data);
   }
 
   @Delete(':id')
-  async deleteRole(@Param('id') id: number) {
+  @ApiParam({ name: 'id', type: Number })
+  @ApiResponse({ status: 200, type: RoleEntity })
+  async deleteRole(@Param('id', ParseIntPipe) id: number) {
     return await this._rolesService.deleteRole(id);
   }
 }

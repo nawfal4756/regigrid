@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { Roles } from '@prisma/client';
+import { RoleDTO, RoleEntity } from 'src/core';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
 
 @Injectable()
 export class RolesRepository {
   constructor(private prisma: PrismaService) {}
 
-  async getAll() {
+  async getAll(): Promise<RoleEntity[]> {
     return this.prisma.roles.findMany();
   }
 
@@ -18,13 +18,13 @@ export class RolesRepository {
     });
   }
 
-  async add(data: Roles) {
+  async add(data: RoleDTO) {
     return this.prisma.roles.create({
       data,
     });
   }
 
-  async update(id: number, data: Roles) {
+  async update(id: number, data: RoleDTO) {
     return this.prisma.roles.update({
       where: {
         id,

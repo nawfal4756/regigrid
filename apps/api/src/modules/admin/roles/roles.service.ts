@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Roles } from '@prisma/client';
+import { RoleDTO } from 'src/core';
 import { RolesRepository } from 'src/repositories/roles.repository';
 
 @Injectable()
@@ -14,11 +14,11 @@ export class RolesService {
     return await this._rolesRepo.getById(id);
   }
 
-  async addRole(data: Roles) {
+  async addRole(data: RoleDTO) {
     return await this._rolesRepo.add(data);
   }
 
-  async updateRole(id: number, data: Roles) {
+  async updateRole(id: number, data: RoleDTO) {
     return await this._rolesRepo.update(id, data);
   }
 
