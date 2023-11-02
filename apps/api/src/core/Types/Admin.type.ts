@@ -1,4 +1,5 @@
 export enum AdminType {
+  AdminRights = 'adminRights',
   AttendanceEdit = 'attendanceEditRights',
   TimetableRights = 'timetableRights',
   TeacherRecordEditRights = 'teacherRecordEditRights',

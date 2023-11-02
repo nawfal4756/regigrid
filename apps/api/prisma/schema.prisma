@@ -97,6 +97,7 @@ model Semester {
 model Roles {
   id                       Int       @id @default(autoincrement())
   name                     String
+  adminRights              Boolean   @default(false)
   attendanceEditRights     Boolean   @default(false)
   timetableRights          Boolean   @default(false)
   teacherRecordEditRights  Boolean   @default(false)

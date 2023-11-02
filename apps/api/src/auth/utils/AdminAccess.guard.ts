@@ -14,15 +14,15 @@ export class AdminAccessGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
 
   canActivate(context: ExecutionContext) {
-    const adminRights = this.reflector.get<AdminType[]>(
+    const adminRights = this.reflector.getAllAndOverride<AdminType[]>(
       AdminAccess,
-      context.getHandler(),
+      [context.getHandler(), context.getClass()],
     );
-    if (!adminRights) return true;
     const request = context.switchToHttp().getRequest();
     const user = request.user as UserDTO<AdminEntity>;
     if (!user) throw new UnauthorizedException();
     if (user.role != UserType.Admin) throw new ForbiddenException();
+    if (!adminRights) return true;
     for (const right of adminRights) {
       if (user.user.role[right]) return true;
     }

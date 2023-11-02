@@ -4,7 +4,7 @@ import { ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Student } from '@prisma/client';
 
 @Controller('student')
-@ApiTags('student')
+@ApiTags('Student')
 export class StudentController {
   constructor(private studentService: StudentService) {}
 

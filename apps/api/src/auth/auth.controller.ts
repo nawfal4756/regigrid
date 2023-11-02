@@ -28,7 +28,7 @@ export class AuthController {
   }
 
   @Get('protected')
-  @AdminAccess([AdminType.AttendanceEdit, AdminType.CourseRegistrationRights])
+  @AdminAccess([AdminType.AttendanceEdit])
   @Account(UserType.Admin)
   @UseGuards(AdminAccessGuard, AccountGuard)
   async handleRequest(@Req() req: Request) {

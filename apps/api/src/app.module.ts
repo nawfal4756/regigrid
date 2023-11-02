@@ -6,6 +6,8 @@ import { RepositoriesModule } from './repositories/repositories.module';
 import { PrismaModule } from './utils/prisma/prisma.module';
 import { PassportModule } from '@nestjs/passport';
 import { DeviceCheckMiddleware } from './utils/Middlewares/DeviceCheck.middleware';
+import { AdminModule } from './modules/admin/admin.module';
+import { RouterModule } from '@nestjs/core';
 
 @Module({
   imports: [
@@ -13,8 +15,10 @@ import { DeviceCheckMiddleware } from './utils/Middlewares/DeviceCheck.middlewar
     RepositoriesModule,
     AuthModule,
     StudentModule,
+    AdminModule,
     ConfigModule.forRoot({ isGlobal: true }),
     PassportModule.register({ session: true }),
+    RouterModule.register([{ path: 'settings', module: AdminModule }]),
   ],
 })
 export class AppModule implements NestModule {
