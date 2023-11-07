@@ -6,7 +6,8 @@
     "dev": "docker-compose up -d && turbo run dev",
     "build": "turbo run build",
     "migrate": "cd apps/api && npx prisma migrate dev",
-    "start:debug": "cd apps/api && npm run start:debug"
+    "start:debug": "cd apps/api && npm run start:debug",
+    "start": "cd apps/api && npm run start"
   },
   "workspaces": [
     "packages/*",
