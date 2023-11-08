@@ -1,3 +1,3 @@
-export * from './DTO';
+export * from './dto';
 export * from './entities';
-export * from './Types';
+export * from './types';

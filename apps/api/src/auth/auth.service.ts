@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Admin, Student, Teacher } from '@prisma/client';
 import { UserType } from 'src/core';
-import { UserDTO } from 'src/core/DTO';
+import { UserDTO } from 'src/core/dto';
 import { AdminRepository } from 'src/repositories/admin.repository';
 import { StudentRepository } from 'src/repositories/student.repository';
 import { TeacherRepository } from 'src/repositories/teacher.repository';
