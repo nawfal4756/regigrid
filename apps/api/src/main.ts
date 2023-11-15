@@ -11,11 +11,13 @@ import { ValidationPipe, ClassSerializerInterceptor } from '@nestjs/common';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  const redisClient = createClient();
+  const configService = app.get(ConfigService);
+  const redisClient = createClient({
+    url: configService.get<string>('REDIS_URL'),
+  });
   redisClient.connect();
 
   const redisStore = new RedisStore({ client: redisClient });
-  const configService = app.get(ConfigService);
 
   app.setGlobalPrefix('api');
   app.useGlobalPipes(

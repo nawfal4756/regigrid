@@ -17,5 +17,20 @@ services:
     restart: always
     ports:
       - 6379:6379
+
+  application:
+    build: .
+    image: 192.168.100.20:5000/regigrid/application:latest
+    restart: always
+    env_file:
+      - .env.production
+    ports:
+      - 3000:3000
+      - 4200:4200
+    depends_on:
+      - database
+      - redis
+    links:
+      - redis
 volumes:
   db:

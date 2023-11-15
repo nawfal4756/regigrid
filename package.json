@@ -8,7 +8,8 @@
     "build:local": "turbo run build",
     "migrate": "cd apps/api && npx prisma migrate dev",
     "start:debug": "cd apps/api && npm run start:debug",
-    "start": "cd apps/api && npm run start"
+    "start:api": "cd apps/api && npm run start",
+    "start": "cd apps/api && npm run start && cd ../web && npm run start"
   },
   "workspaces": [
     "packages/*",
