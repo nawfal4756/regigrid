@@ -1,9 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
 import { BaseRepo } from './BaseRepo';
+import { StudentModel } from 'types';
 
 @Injectable()
-export class StudentRepository implements BaseRepo {
+export class StudentRepository implements BaseRepo<StudentModel> {
   constructor(private prisma: PrismaService) {}
 
   async getAll() {

@@ -52,7 +52,6 @@ model Student {
   studentRegisteredCourse StudentRegisteredCourse[]
   ptpGivingStudents       PeerToPeerCourseExchange[] @relation(name: "givingStudent")
   ptpTakingStudents       PeerToPeerCourseExchange[] @relation(name: "takingStudent")
-  deviceId                String?
   createdAt               DateTime                   @default(now())
   updatedAt               DateTime?                  @updatedAt
 }
@@ -111,15 +110,13 @@ model Roles {
 }
 
 model Admin {
-  id             Int       @id @default(autoincrement())
+  email          String    @id
   name           String
-  email          String    @unique
   profilePicture String?
   role           Roles     @relation(fields: [roleId], references: [id])
   roleId         Int
   campus         Campus?   @relation(fields: [campusId], references: [id])
   campusId       Int?
-  deviceId       String?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime? @updatedAt
 }

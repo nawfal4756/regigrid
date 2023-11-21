@@ -6,9 +6,10 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { UserDTO, UserType } from 'src/core';
 import { Account } from './Account.decorator';
 import { Admin, Student, Teacher } from '@prisma/client';
+import { UserType } from 'types';
+import { UserDTO } from 'src/core';
 
 @Injectable()
 export class AccountGuard implements CanActivate {

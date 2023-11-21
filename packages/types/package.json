@@ -1,0 +1,16 @@
+{
+  "name": "types",
+  "version": "1.0.0",
+  "description": "Models of Prisma",
+  "private": true,
+  "main": "./dist/index.js",
+  "author": "RegiGrid",
+  "license": "ISC",
+  "devDependencies": {
+    "tsup": "^8.0.0"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup"
+  }
+}

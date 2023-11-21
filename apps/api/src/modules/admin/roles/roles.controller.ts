@@ -17,9 +17,10 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { RolesService } from './roles.service';
-import { AdminType, RoleDTO, RoleEntity } from 'src/core';
+import { AdminType } from 'types';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
+import { RoleDTO, RoleEntity } from 'src/core';
 
 @Controller('roles')
 @UseGuards(AdminAccessGuard)

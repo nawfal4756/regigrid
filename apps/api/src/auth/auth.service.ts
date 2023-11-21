@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { Admin, Student, Teacher } from '@prisma/client';
-import { UserType } from 'src/core';
-import { UserDTO } from 'src/core/dto';
 import { AdminRepository } from 'src/repositories/admin.repository';
 import { StudentRepository } from 'src/repositories/student.repository';
 import { TeacherRepository } from 'src/repositories/teacher.repository';
+import { UserDTO } from 'src/core';
+import { UserType } from 'types';
+import { Admin, Student, Teacher } from '@prisma/client';
 
 @Injectable()
 export class AuthService {
@@ -26,7 +26,7 @@ export class AuthService {
       return { user: teacher, role: UserType.Teacher };
     }
 
-    const admin = await this._adminRepo.getByEmail(email);
+    const admin = await this._adminRepo.getById(email);
     if (admin != null) {
       return { user: admin, role: UserType.Admin };
     }

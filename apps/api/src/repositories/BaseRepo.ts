@@ -1,4 +1,3 @@
-export interface BaseRepo {
-  getById(id: string | number);
-  getByEmail(email: string);
+export interface BaseRepo<T> {
+  getById(id: string | number): Promise<T>;
 }

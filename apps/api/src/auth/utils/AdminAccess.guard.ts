@@ -6,8 +6,9 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { AdminEntity, AdminType, UserDTO, UserType } from 'src/core';
+import { AdminType, UserType } from 'types';
 import { AdminAccess } from './AdminAccess.decorator';
+import { AdminEntity, UserDTO } from 'src/core';
 
 @Injectable()
 export class AdminAccessGuard implements CanActivate {
@@ -20,6 +21,7 @@ export class AdminAccessGuard implements CanActivate {
     );
     const request = context.switchToHttp().getRequest();
     const user = request.user as UserDTO<AdminEntity>;
+    console.log(user);
     if (!user) throw new UnauthorizedException();
     if (user.role != UserType.Admin) throw new ForbiddenException();
     if (!adminRights) return true;

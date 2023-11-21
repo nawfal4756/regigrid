@@ -1,8 +1,8 @@
 import { PassportSerializer } from '@nestjs/passport';
 import { AuthService } from '../auth.service';
 import { Injectable } from '@nestjs/common';
-import { UserDTO } from 'src/core/dto';
 import { Admin, Student, Teacher } from '@prisma/client';
+import { UserDTO } from 'src/core';
 
 @Injectable()
 export class SessionSerializer extends PassportSerializer {
