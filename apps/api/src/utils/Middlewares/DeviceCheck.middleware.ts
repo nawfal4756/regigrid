@@ -10,12 +10,12 @@ export class DeviceCheckMiddleware implements NestMiddleware {
     if (req.session && user) {
       if ((req.session as any).deviceId != req.headers['user-agent']) {
         req.session.destroy((err) => {
-          console.log(err);
+          console.error(err);
         });
       } else {
         req.sessionStore.all((err, sessions) => {
           if (err) {
-            console.log(err);
+            console.error(err);
           }
           for (const sessionID in sessions) {
             if (
@@ -23,7 +23,7 @@ export class DeviceCheckMiddleware implements NestMiddleware {
               user.user.email == sessions[sessionID].passport.user.user.email
             ) {
               req.sessionStore.destroy(sessionID, (err) => {
-                console.log(err);
+                console.error(err);
               });
             }
           }

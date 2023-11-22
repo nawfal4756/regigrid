@@ -24,7 +24,7 @@ export class AuthController {
   @UseGuards(GoogleAuthGuard)
   async handleGoogleRedirect(@Req() req: Request, @Res() res: Response) {
     (req.session as any).deviceId = req.headers['user-agent'];
-    res.redirect('http://localhost:3000');
+    res.redirect('http://localhost:3000/swagger');
     return { msg: 'Redirected from Google' };
   }
 

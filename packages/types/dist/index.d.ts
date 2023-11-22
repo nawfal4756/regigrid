@@ -1,4 +1,4 @@
-import { Roles, Campus, Admin, Student, Teacher } from '@prisma/client';
+import { Roles, City, Campus, Admin, Batch, Course, Day, Domain, Slot, Student, Teacher, Venue } from '@prisma/client';
 
 declare class RolesModel implements Roles {
     id: number;
@@ -15,10 +15,18 @@ declare class RolesModel implements Roles {
     updatedAt: Date;
 }
 
+declare class CityModel implements City {
+    id: number;
+    name: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
 declare class CampusModel implements Campus {
     id: number;
     name: string;
-    city: string;
+    cityId: number;
+    city: CityModel;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -31,6 +39,52 @@ declare class AdminModel implements Admin {
     role: RolesModel;
     campusId: number;
     campus: CampusModel;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+declare class BatchModel implements Batch {
+    id: number;
+    name: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+declare class CourseModel implements Course {
+    code: string;
+    name: string;
+    description: string;
+    creditHours: number;
+    courseType: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+declare class DayModel implements Day {
+    id: number;
+    name: string;
+    campusId: number;
+    campus: CampusModel;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+declare class DomainModel implements Domain {
+    shortForm: string;
+    name: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+declare class SlotModel implements Slot {
+    id: number;
+    name: string;
+    startTime: Date;
+    endTime: Date;
+    campusId: number;
+    campus: CampusModel;
+    dayId: number;
+    day: DayModel;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -58,6 +112,17 @@ declare class TeacherModel implements Teacher {
     updatedAt: Date;
 }
 
+declare class VenueModel implements Venue {
+    id: number;
+    name: string;
+    building: string;
+    capacity: number;
+    campusId: number;
+    campus: CampusModel;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
 declare enum AdminType {
     AdminRights = "adminRights",
     AttendanceEdit = "attendanceEditRights",
@@ -75,4 +140,4 @@ declare enum UserType {
     Admin = "ADMIN"
 }
 
-export { AdminModel, AdminType, CampusModel, RolesModel, StudentModel, TeacherModel, UserType };
+export { AdminModel, AdminType, BatchModel, CampusModel, CityModel, CourseModel, DayModel, DomainModel, RolesModel, SlotModel, StudentModel, TeacherModel, UserType, VenueModel };

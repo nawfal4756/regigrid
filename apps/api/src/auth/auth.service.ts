@@ -21,7 +21,7 @@ export class AuthService {
       return { user: student, role: UserType.Student };
     }
 
-    const teacher = await this._teacherRepo.getByEmail(email);
+    const teacher = await this._teacherRepo.getById(email);
     if (teacher != null) {
       return { user: teacher, role: UserType.Teacher };
     }

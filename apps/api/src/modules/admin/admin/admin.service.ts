@@ -6,23 +6,25 @@ import { AdminRepository } from 'src/repositories/admin.repository';
 export class AdminService {
   constructor(private _adminRepo: AdminRepository) {}
 
-  async getAdmins() {
+  async getAll() {
     return await this._adminRepo.getAll();
   }
 
-  async getAdminByEmail(email: string) {
+  async getById(email: string) {
     return await this._adminRepo.getById(email);
   }
 
-  async addAdmin(data: AdminDTO) {
+  async add(data: AdminDTO) {
     return await this._adminRepo.add(data);
   }
 
-  async updateAdmin(email: string, data: AdminDTO) {
+  async update(email: string, data: AdminDTO) {
     return await this._adminRepo.update(email, data);
   }
 
-  async deleteAdmin(email: string) {
+  async delete(email: string) {
+    const res = await this.getById(email);
+    if (!res) return null;
     return await this._adminRepo.delete(email);
   }
 }

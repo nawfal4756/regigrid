@@ -1,16 +1,24 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
 
 export class StudentDTO {
   @ApiProperty()
-  rollNumber: string;
+  @IsString()
+  @IsNotEmpty()
+  rollNumber: string = null;
+
   @ApiProperty()
-  name: string;
+  @IsString()
+  @IsNotEmpty()
+  name: string = null;
+
   @ApiProperty()
-  email: string;
+  @IsEmail()
+  @IsNotEmpty()
+  email: string = null;
+
   @ApiProperty()
-  batchId: string;
-  @ApiProperty()
-  profilePicture: string;
-  @ApiProperty()
-  cgpa: number;
+  @IsString()
+  @IsNotEmpty()
+  batchId: number = null;
 }

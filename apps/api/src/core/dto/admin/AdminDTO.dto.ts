@@ -6,16 +6,18 @@ export class AdminDTO {
   @IsString()
   @IsNotEmpty()
   name: string = null;
+
   @ApiProperty()
   @IsEmail()
   @IsNotEmpty()
   email: string = null;
+
   @ApiProperty()
   @IsNumber()
   @IsNotEmpty()
   roleId: number = null;
+
   @ApiProperty()
   @IsNumber()
-  @IsNotEmpty()
   campusId: number = null;
 }
