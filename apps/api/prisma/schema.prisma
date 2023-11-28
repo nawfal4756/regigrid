@@ -22,12 +22,21 @@ model Batch {
 model Campus {
   id        Int       @id @default(autoincrement())
   name      String
-  city      String
+  city      City      @relation(fields: [cityId], references: [id])
+  cityId    Int
   admins    Admin[]
   teachers  Teacher[]
   days      Day[]
   slots     Slot[]
   venues    Venue[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model City {
+  id        Int       @id @default(autoincrement())
+  name      String
+  campuses  Campus[]
   createdAt DateTime  @default(now())
   updatedAt DateTime? @updatedAt
 }
@@ -122,14 +131,12 @@ model Admin {
 }
 
 model Teacher {
-  id                 Int                 @id @default(autoincrement())
+  email              String              @id
   name               String
-  email              String              @unique
-  profilePicture     String
+  profilePicture     String?
   teacherRoom        String
   campus             Campus?             @relation(fields: [campusId], references: [id])
   campusId           Int?
-  deviceId           String?
   teacherAssignments TeacherAssignment[]
   createdAt          DateTime            @default(now())
   updatedAt          DateTime?           @updatedAt
@@ -167,10 +174,10 @@ model Section {
 
 model TeacherAssignment {
   id               Int              @id @default(autoincrement())
-  teacherId        Int
+  teacherId        String
   sectionId        Int
   courseCode       String
-  teacher          Teacher          @relation(fields: [teacherId], references: [id])
+  teacher          Teacher          @relation(fields: [teacherId], references: [email])
   section          Section          @relation(fields: [sectionId], references: [id])
   course           Course           @relation(fields: [courseCode], references: [code])
   attendance       Attendance[]

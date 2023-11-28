@@ -21,7 +21,6 @@ export class AdminAccessGuard implements CanActivate {
     );
     const request = context.switchToHttp().getRequest();
     const user = request.user as UserDTO<AdminEntity>;
-    console.log(user);
     if (!user) throw new UnauthorizedException();
     if (user.role != UserType.Admin) throw new ForbiddenException();
     if (!adminRights) return true;
