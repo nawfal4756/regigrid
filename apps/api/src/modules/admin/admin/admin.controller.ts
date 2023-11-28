@@ -15,10 +15,10 @@ import { AdminDTO, AdminEntity } from 'src/core';
 import { AdminService } from './admin.service';
 
 @Controller('admin')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Admin')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class AdminController {
   constructor(private _adminService: AdminService) {}
 

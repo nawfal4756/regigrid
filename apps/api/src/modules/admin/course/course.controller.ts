@@ -17,10 +17,10 @@ import { CourseService } from './course.service';
 import { CourseEntity, CourseDTO } from 'src/core';
 
 @Controller('course')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Course')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class CourseController {
   constructor(private _courseService: CourseService) {}
 

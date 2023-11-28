@@ -18,10 +18,10 @@ import { VenueService } from './venue.service';
 import { VenueDTO, VenueEntity } from 'src/core';
 
 @Controller('venue')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Venue')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class VenueController {
   constructor(private _venueService: VenueService) {}
 

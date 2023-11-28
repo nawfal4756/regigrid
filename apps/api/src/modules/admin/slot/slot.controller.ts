@@ -18,10 +18,10 @@ import { SlotService } from './slot.service';
 import { SlotDTO, SlotEntity } from 'src/core';
 
 @Controller('slot')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Slot')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class SlotController {
   constructor(private _slotService: SlotService) {}
 

@@ -24,10 +24,10 @@ import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
 import { RoleDTO, RoleEntity } from 'src/core';
 
 @Controller('roles')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Roles')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class RolesController {
   constructor(private _rolesService: RolesService) {}
 
