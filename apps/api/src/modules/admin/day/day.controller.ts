@@ -18,10 +18,10 @@ import { DayService } from './day.service';
 import { DayDTO, DayEntity } from 'src/core';
 
 @Controller('day')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Day')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class DayController {
   constructor(private _dayService: DayService) {}
 

@@ -18,10 +18,10 @@ import { CityService } from './city.service';
 import { CityDTO, CityEntity } from 'src/core';
 
 @Controller('city')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('City')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class CityController {
   constructor(private _cityService: CityService) {}
 

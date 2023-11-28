@@ -18,10 +18,10 @@ import { CampusService } from './campus.service';
 import { CampusDTO, CampusEntity } from 'src/core';
 
 @Controller('campus')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Campus')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class CampusController {
   constructor(private _campusService: CampusService) {}
 

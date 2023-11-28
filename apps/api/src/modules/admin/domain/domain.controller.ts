@@ -17,10 +17,10 @@ import { DomainService } from './domain.service';
 import { DomainDTO, DomainEntity } from 'src/core';
 
 @Controller('domain')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Domain')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class DomainController {
   constructor(private _domainService: DomainService) {}
 
