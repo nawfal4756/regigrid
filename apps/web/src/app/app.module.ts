@@ -11,6 +11,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
+import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
 
 @NgModule({
@@ -27,7 +28,7 @@ import { RouterModule } from '@angular/router';
     MatButtonModule,
     MatIconModule,
   ],
-  providers: [],
+  providers: [EnvServiceProvider],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
