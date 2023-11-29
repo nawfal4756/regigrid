@@ -6,8 +6,13 @@ import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
 import { LoginComponent } from './pages/login/login.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+//Material Components
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
+import { EnvServiceProvider } from './core/services/env/env.service.provider';
+
 
 @NgModule({
   declarations: [AppComponent, LoginComponent],
@@ -20,8 +25,10 @@ import { RouterModule } from '@angular/router';
 
     //Material Components
     MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
   ],
-  providers: [],
+  providers: [EnvServiceProvider],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

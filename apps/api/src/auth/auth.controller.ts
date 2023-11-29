@@ -8,11 +8,15 @@ import { AdminType, UserType } from 'types';
 import { AccountGuard } from './utils/Account.guard';
 import { AdminAccessGuard } from './utils/AdminAccess.guard';
 import { AdminAccess } from './utils/AdminAccess.decorator';
+import { ConfigService } from '@nestjs/config';
 
 @Controller('auth')
 @ApiTags('auth')
 export class AuthController {
-  constructor(private _authService: AuthService) {}
+  constructor(
+    private _authService: AuthService,
+    private _config: ConfigService,
+  ) {}
 
   @Get('google/login')
   @UseGuards(GoogleAuthGuard)
@@ -24,7 +28,8 @@ export class AuthController {
   @UseGuards(GoogleAuthGuard)
   async handleGoogleRedirect(@Req() req: Request, @Res() res: Response) {
     (req.session as any).deviceId = req.headers['user-agent'];
-    res.redirect('http://localhost:3000/swagger');
+    const homeUrl = this._config.get<string>('HOME_URL');
+    res.redirect(homeUrl);
     return { msg: 'Redirected from Google' };
   }
 
