@@ -1,0 +1,63 @@
+<form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+
+    <mat-form-field>
+        <mat-label>First Name </mat-label>
+        <input matInput   id="firstname" name="firstname" formControlName="firstname">
+    </mat-form-field>
+    
+    <mat-form-field>
+        <mat-label>Last Name </mat-label>
+        <input matInput   id="lastname" name="lastname" formControlName="lastname">
+    </mat-form-field>
+
+    <!-- email -->
+    <div class="example-container">
+        <mat-form-field>
+          <mat-label>Enter your email</mat-label>
+          <input matInput placeholder="pat@example.com" id="email" name="email" formControlName="email" required>
+          <mat-error *ngIf="email.invalid">{{getErrorMessage()}}</mat-error>
+        </mat-form-field>
+    </div>
+      
+
+    <!-- <mat-form-field>
+        <mat-label>Gender</mat-label>
+        <mat-select>
+          <mat-option value="male" id="male" name="male" formControlName="gender">Male</mat-option>
+          <mat-option value="female" id="female" name="female" formControlName="gender">Female</mat-option>
+        </mat-select>
+    </mat-form-field> -->
+
+    <!-- passowrd -->
+    <div>
+        <mat-form-field>
+            <mat-label>Enter your password</mat-label>
+            <input matInput [type]="hide ? 'password' : 'text'" id="password" name="password" formControlName="password" required>
+            <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+              <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+        </mat-form-field>
+    </div>
+   
+    <!-- <p>
+      <label for="isMarried">Married </label>
+      <input type="checkbox" id="isMarried" name="isMarried" formControlName="isMarried">
+    </p>
+   
+   
+    <p>
+      <label for="country">country </label>
+      <select id="country" name="country" formControlName="country">
+        <option value="1">India</option>
+        <option value="2">USA</option>
+        <option value="3">England</option>
+        <option value="4">Singapore</option>
+      </select>
+    </p> -->
+   
+   
+    <p>
+      <button mat-raised-button color="primary" type="submit">Submit</button>
+    </p>
+   
+  </form>
