@@ -1,0 +1,44 @@
+<h2> Add New Course </h2>
+<form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
+
+    <div class="row">  
+        <mat-form-field class="col-4">
+            <mat-label>Course Name</mat-label>
+            <input matInput id="course" name="course" formControlName="course" required>
+        </mat-form-field>
+        <div class="col-1"></div> 
+        <mat-form-field class="col-2">
+            <mat-label>Course Code</mat-label>
+            <input matInput id="code" name="code" formControlName="code" required>
+        </mat-form-field>
+    </div>
+    <div class="row">
+        <mat-form-field class="col-4">
+            <mat-label>Course Description</mat-label>
+            <textarea matInput id="description" name="description" formControlName="description" required></textarea>
+        </mat-form-field>
+    </div>
+    <div class="row">
+        <mat-form-field class="col-2" >
+            <mat-label>Credit Hour </mat-label>
+            <mat-select formControlName="creditHour" required>
+                <mat-option *ngFor="let creditHour of creditHours" [value]="creditHour">{{creditHour }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div class="col-1"></div>
+        <mat-form-field class="col-2" >
+            <mat-label>Course Type </mat-label>
+            <mat-select formControlName="courseType" required>
+                <mat-option *ngFor="let courseType of courseTypes" [value]="courseType">{{courseType}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+    </div>
+    
+  
+    <p >
+      <button mat-raised-button color="primary" type="submit" [disabled]="Form.invalid">Submit</button>
+    </p>
+  
+</form>
+  

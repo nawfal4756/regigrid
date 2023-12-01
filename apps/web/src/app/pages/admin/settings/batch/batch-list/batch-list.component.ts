@@ -1,0 +1,60 @@
+import { Component } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { BatchModel } from 'types'; // Assuming BatchModel structure
+
+@Component({
+  selector: 'app-batch-list',
+  templateUrl: './batch-list.component.html',
+  styleUrls: ['./batch-list.component.scss']
+})
+export class BatchListComponent {
+  displayedColumns: string[] = ['position', 'name', 'actions'];
+  batchesList: MatTableDataSource<BatchModel>;
+  itemCount:number = 100;
+
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) {
+    this.batchesList = new MatTableDataSource<BatchModel>();
+  }
+
+  async ngOnInit() {
+    await this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getBatches();
+    if (res) {
+      const tempBatch: BatchModel[] = res.map(item => this._mapping.mapBatch(item));
+      this.batchesList.data = tempBatch;
+      // this.itemCount=this.batchesList.data.length;
+    }
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.batchesList.filter = filterValue.trim().toLowerCase();
+  }
+
+  AddNew() {
+    this.router.navigate(['admin/settings/batch/form']);
+  }
+
+  async onDelete(element: BatchModel) {
+    console.log(element);
+    // Implement delete logic using element.id or other identifying property
+    const res= await this._admin.deleteBatch(element.id);
+    if(res){
+      this.getList();
+    }
+  }
+
+  onEdit(element: BatchModel) {
+    // Implement edit logic using element.id or other identifying property
+  }
+}

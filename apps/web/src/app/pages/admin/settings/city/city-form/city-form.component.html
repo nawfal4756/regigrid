@@ -1,0 +1,14 @@
+<h2> Add New City </h2>
+<form [formGroup]="cityForm" (ngSubmit)="onSubmit()" class="row mt-5">
+
+    <mat-form-field class="col-6">
+      <mat-label>City Name</mat-label>
+      <input matInput id="city" name="city" formControlName="city" required>
+    </mat-form-field>
+  
+    <p >
+      <button mat-raised-button color="primary" type="submit" [disabled]="cityForm.invalid">Submit</button>
+    </p>
+  
+</form>
+  
