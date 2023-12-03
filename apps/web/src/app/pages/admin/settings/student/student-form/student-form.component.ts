@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
+import { MatTableDataSource } from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { BatchModel } from 'types';
 
 @Component({
   selector: 'app-student-form',
@@ -8,11 +12,27 @@ import {  Router } from '@angular/router';
   styleUrls: ['./student-form.component.scss']
 })
 export class StudentFormComponent {
-  batches: string[] = [];
-  constructor(private router: Router){}
+  batchList: MatTableDataSource<BatchModel>;
 
-  ngOnInit(){
-    this.batches=['Batch 1','Batch 2', 'Batch 3' , 'Batch 4'];
+
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) {
+    this.batchList = new MatTableDataSource<BatchModel>();
+  }
+
+  async ngOnInit() {
+    await this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getBatches();
+    if (res) {
+      const tempBatch: BatchModel[] = res.map(item => this._mapping.mapCity(item));
+      this.batchList.data = tempBatch;
+    }
   }
 
 

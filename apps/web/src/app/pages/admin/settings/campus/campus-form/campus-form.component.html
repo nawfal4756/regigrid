@@ -10,8 +10,8 @@
     <div class="row">
         <mat-form-field class="col-4 " >
             <mat-label>Select City</mat-label>
-            <mat-select formControlName="city" required>
-                <mat-option *ngFor="let city of cities" [value]="city">{{ city }}</mat-option>
+            <mat-select formControlName="cityId" required>
+                <mat-option *ngFor="let city of cityList.data" [value]="city.id">{{ city.name }}</mat-option>
             </mat-select>
         </mat-form-field>
     </div>

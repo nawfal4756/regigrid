@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
 
 @Component({
   selector: 'app-city-form',
@@ -8,7 +9,7 @@ import {  Router } from '@angular/router';
   styleUrls: ['./city-form.component.scss']
 })
 export class CityFormComponent {
-  constructor(private router: Router){}
+  constructor(private router: Router, private _admin:AdminService){}
 
   cityForm = new FormGroup({
     city: new FormControl()
@@ -17,6 +18,9 @@ export class CityFormComponent {
   // add New Form Api 
   onSubmit(){
     console.log(this.cityForm.value);
-    this.router.navigate(['admin/settings/city']);
+    const res= this._admin.addCity(this.cityForm.value.city)
+    if(res){
+      this.router.navigate(['admin/settings/city']);
+    }
   }
 }

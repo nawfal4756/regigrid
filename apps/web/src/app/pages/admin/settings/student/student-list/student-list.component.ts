@@ -1,30 +1,9 @@
 import { Component } from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
-
-
-export interface PeriodicElement {
-  position:number;
-  name: string;
-  rollNumber: string ;
-  email: string;
-  batch:string;
-  profilePic: string
-  cgpa: number ;
-};
-
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, name: 'John Doe', rollNumber: 'ABC123', email: 'john@example.com', batch: 'Batch A', profilePic: 'john.jpg', cgpa: 3.5 },
-  { position: 2, name: 'Jane Smith', rollNumber: 'DEF456', email: 'jane@example.com', batch: 'Batch B', profilePic: 'jane.jpg', cgpa: 3.7 },
-  { position: 3, name: 'Alice Johnson', rollNumber: 'GHI789', email: 'alice@example.com', batch: 'Batch C', profilePic: 'alice.jpg', cgpa: 3.9 },
-  { position: 4, name: 'Bob Williams', rollNumber: 'JKL012', email: 'bob@example.com', batch: 'Batch A', profilePic: 'bob.jpg', cgpa: 3.2 },
-  { position: 5, name: 'Eva Brown', rollNumber: 'MNO345', email: 'eva@example.com', batch: 'Batch B', profilePic: 'eva.jpg', cgpa: 3.8 },
-  { position: 6, name: 'Michael Davis', rollNumber: 'PQR678', email: 'michael@example.com', batch: 'Batch C', profilePic: 'michael.jpg', cgpa: 3.4 },
-  { position: 7, name: 'Olivia Wilson', rollNumber: 'STU901', email: 'olivia@example.com', batch: 'Batch A', profilePic: 'olivia.jpg', cgpa: 3.6 },
-  { position: 8, name: 'Sophia Martinez', rollNumber: 'VWX234', email: 'sophia@example.com', batch: 'Batch B', profilePic: 'sophia.jpg', cgpa: 3.1 },
-  { position: 9, name: 'William Taylor', rollNumber: 'YZA567', email: 'william@example.com', batch: 'Batch C', profilePic: 'william.jpg', cgpa: 3.9 },
-  { position: 10, name: 'Daniel Anderson', rollNumber: 'BCD890', email: 'daniel@example.com', batch: 'Batch A', profilePic: 'daniel.jpg', cgpa: 3.3 },
-];
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { StudentModel } from 'types';
 
 
 
@@ -36,13 +15,31 @@ const ELEMENT_DATA: PeriodicElement[] = [
 })
 export class StudentListComponent {
   displayedColumns: string[] = ['position','rollNumber', 'name','email','batch','cgpa','actions'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  studentsList: MatTableDataSource<StudentModel>
 
-  constructor(private router: Router){}
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) {
+    this.studentsList = new MatTableDataSource<StudentModel>();
+  }
+
+  async ngOnInit() {
+    await this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getCourses();
+    if (res) {
+      const tempCourse: StudentModel[] = res.map(item => this._mapping.mapStudent(item));
+      this.studentsList.data = tempCourse;
+    }
+  }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.studentsList.filter = filterValue.trim().toLowerCase();
   }
 
   AddNew(){

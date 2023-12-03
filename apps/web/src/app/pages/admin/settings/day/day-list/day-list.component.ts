@@ -1,22 +1,11 @@
 import { Component } from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { DayModel } from 'types';
 
 
-export interface PeriodicElement {
-  position: number ;
-  name: string;
-  campus:string;
-};
-
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, name: 'Day A', campus: 'Campus 1' },
-  { position: 2, name: 'Day B', campus: 'Campus 2' },
-  { position: 3, name: 'Day C', campus: 'Campus 1' },
-  { position: 4, name: 'Day D', campus: 'Campus 3' },
-  { position: 5, name: 'Day E', campus: 'Campus 2' },
-  
-];
 
 @Component({
   selector: 'app-day-list',
@@ -25,21 +14,47 @@ const ELEMENT_DATA: PeriodicElement[] = [
 })
 export class DayListComponent {
   displayedColumns: string[] = ['position', 'name','campus','actions'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  daysList: MatTableDataSource<DayModel>;
 
-  constructor(private router: Router){}
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) 
+  {
+    this.daysList = new MatTableDataSource<DayModel>();
+  }
+
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.daysList.filter = filterValue.trim().toLowerCase();
   }
+
+  ngOnInit(){
+    this.getList();
+  }
+
+  async getList(){
+    const res = await this._admin.getdays();
+    console.log(res);
+    if (res) {
+      const tempCampus: DayModel[] = res.map(item => this._mapping.mapDay(item));
+      this.daysList.data = tempCampus;
+    }
+  }
+
 
   AddNew(){
     this.router.navigate(['admin/settings/day/form']);
   }
 
-  onDelete(element: any) {
+  async onDelete(element: any) {
     console.log(element);
+    const res = await this._admin.deleteDay(element.id);
+    if(res){
+      this.getList();
+    }
   }
 
   onEdit(element: any) {

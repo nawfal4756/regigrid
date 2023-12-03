@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
+import { MatTableDataSource } from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CampusModel, CityModel } from 'types';
 
 
 @Component({
@@ -9,22 +13,41 @@ import {  Router } from '@angular/router';
   styleUrls: ['./campus-form.component.scss']
 })
 export class CampusFormComponent {
-  cities: string[] = []; // Array to store cities fetched from API
+  cityList: MatTableDataSource<CityModel>;
 
-  constructor(private router: Router){}
+
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) {
+    this.cityList = new MatTableDataSource<CampusModel>();
+  }
 
   batchForm = new FormGroup({
     campus: new FormControl(),
-    city: new FormControl()
+    cityId: new FormControl()
   });
 
-  ngOnInit(){
-    this.cities=['City A' , 'City B' , 'City C','City D' ,'City E','City F']
+  async ngOnInit() {
+    await this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getCity();
+    if (res) {
+      const tempCity: CityModel[] = res.map(item => this._mapping.mapCity(item));
+      this.cityList.data = tempCity;
+    }
+    console.log(this.cityList.data);
   }
 
   // add New Form Api 
-  onSubmit(){
+  async onSubmit(){
     console.log(this.batchForm.value);
-    this.router.navigate(['admin/settings/campus']);
+    const res = await this._admin.addCampus(this.batchForm.value.campus,this.batchForm.value.cityId);
+    if(res){
+      this.router.navigate(['admin/settings/campus']);
+    }
   }
 }

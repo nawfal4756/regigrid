@@ -1,29 +1,9 @@
 import { Component } from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
-
-
-export interface PeriodicElement {
-  name: string;
-  code: string ;
-  position: number;
-  description:string;
-  courseType: string
-  creditHours: number ;
-};
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, code: 'SE-3002', name: 'Software Engineering', description: 'Introduction to SE', creditHours: 3, courseType: 'Core' },
-  { position: 2, code: 'CS-4097', name: 'Advanced Algorithms', description: 'Algorithm design principles', creditHours: 4, courseType: 'Elective' },
-  { position: 3, code: 'DB-2001', name: 'Database Management', description: 'Database design and implementation', creditHours: 3, courseType: 'Core' },
-  { position: 4, code: 'NET-2023', name: 'Networking Fundamentals', description: 'Fundamental principles of networking', creditHours: 3, courseType: 'Core' },
-  { position: 5, code: 'AI-4076', name: 'Artificial Intelligence', description: 'Introduction to AI and machine learning', creditHours: 4, courseType: 'Elective' },
-  { position: 6, code: 'HCI-3010', name: 'Human-Computer Interaction', description: 'Designing user-friendly interfaces', creditHours: 3, courseType: 'Core' },
-  { position: 7, code: 'DBA-4035', name: 'Database Administration', description: 'Managing databases and systems', creditHours: 4, courseType: 'Elective' },
-  { position: 8, code: 'SEC-4001', name: 'Cybersecurity Basics', description: 'Fundamentals of cybersecurity', creditHours: 3, courseType: 'Core' },
-  { position: 9, code: 'ML-5002', name: 'Machine Learning', description: 'Advanced machine learning concepts', creditHours: 4, courseType: 'Elective' },
-  { position: 10, code: 'SWT-3018', name: 'Software Testing', description: 'Principles of software testing', creditHours: 3, courseType: 'Core' },
-];
-
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CourseModel } from 'types';
 
 
 
@@ -35,21 +15,44 @@ const ELEMENT_DATA: PeriodicElement[] = [
 
 export class CourseListComponent {
   displayedColumns: string[] = ['position','code', 'name','description','creditHours','courseType','actions'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  coursesList: MatTableDataSource<CourseModel>;
 
-  constructor(private router: Router){}
+
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) {
+    this.coursesList = new MatTableDataSource<CourseModel>();
+  }
+
+  async ngOnInit() {
+    await this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getCourses();
+    if (res) {
+      const tempCourse: CourseModel[] = res.map(item => this._mapping.mapCourse(item));
+      this.coursesList.data = tempCourse;
+    }
+  }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.coursesList.filter = filterValue.trim().toLowerCase();
   }
 
   AddNew(){
     this.router.navigate(['admin/settings/course/form']);
   }
 
-  onDelete(element: any) {
+  async onDelete(element: any) {
     console.log(element);
+    const res= await this._admin.deleteCourse(element.code);
+    if(res){
+      this.getList();
+    }
   }
 
   onEdit(element: any) {
