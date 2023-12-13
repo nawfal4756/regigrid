@@ -10,7 +10,7 @@
         <mat-form-field class="col-2" >
             <mat-label>Campus </mat-label>
             <mat-select formControlName="campus" required>
-                <mat-option *ngFor="let campus of campuses" [value]="campus">{{campus}}</mat-option>
+                <mat-option *ngFor="let campus of campusList.data" [value]="campus.id">{{campus.name}}</mat-option>
             </mat-select>
         </mat-form-field>
     </div>

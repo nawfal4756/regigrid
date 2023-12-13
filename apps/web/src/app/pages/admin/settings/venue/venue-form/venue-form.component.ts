@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
+import { MatTableDataSource } from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CampusModel } from 'types';
 
 @Component({
   selector: 'app-venue-form',
@@ -9,12 +13,27 @@ import {  Router } from '@angular/router';
 })
 export class VenueFormComponent {
   buildings: string[] = [];
-  campuses: string[] = [];
-  constructor(private router: Router){}
+  // buildingList: MatTableDataSource<>;
+  campusList: MatTableDataSource<CampusModel>;
 
-  ngOnInit(){
+  
+  constructor(private router: Router,private _admin: AdminService,private _mapping: AdminMappingService)
+  {
+    this.campusList = new MatTableDataSource<CampusModel>();
+  }
+
+  async ngOnInit(){
     this.buildings=['CS-Building','EE-Building'];
-    this.campuses=['Campus-1','Campus-2','Campus-3','Campus-4'];
+    this.getList();
+  }
+  
+  async getList() {
+    const res = await this._admin.getCampus();
+    if (res) {
+      const tempCity: CampusModel[] = res.map(item => this._mapping.mapCampus(item));
+      this.campusList.data = tempCity;
+    }
+    console.log(this.campusList.data);
   }
 
 
@@ -26,8 +45,12 @@ export class VenueFormComponent {
   });
 
   // add New Form Api 
-  onSubmit(){
+  async onSubmit(){
     console.log(this.Form.value);
-    this.router.navigate(['admin/settings/venue']);
+    const res = await this._admin.addVenue(this.Form.value.name,this.Form.value.building , this.Form.value.capacity , this.Form.value.campus);
+    if(res){
+      this.router.navigate(['admin/settings/venue']);
+    }
+    
   }
 }

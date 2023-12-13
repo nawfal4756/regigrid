@@ -21,6 +21,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatNativeDateModule} from '@angular/material/core';
 
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
@@ -51,6 +53,7 @@ import { TeacherFormComponent } from './pages/admin/settings/teacher/teacher-for
 import { TeacherListComponent } from './pages/admin/settings/teacher/teacher-list/teacher-list.component';
 import { VenueFormComponent } from './pages/admin/settings/venue/venue-form/venue-form.component';
 import { VenueListComponent } from './pages/admin/settings/venue/venue-list/venue-list.component';
+
 
 //Services
 import { EnvServiceProvider } from './core/services/env/env.service.provider';
@@ -85,7 +88,7 @@ import { EnvServiceProvider } from './core/services/env/env.service.provider';
     TeacherFormComponent,
     TeacherListComponent,
     VenueFormComponent,
-    VenueListComponent,
+    VenueListComponent
   ],
 
   imports: [
@@ -110,6 +113,10 @@ import { EnvServiceProvider } from './core/services/env/env.service.provider';
     MatSlideToggleModule,
     MatSidenavModule,
     MatListModule,
+    MatDatepickerModule,
+    MatNativeDateModule
+
+    // ignite components
   ],
   providers: [EnvServiceProvider],
   bootstrap: [AppComponent],

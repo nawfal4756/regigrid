@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
 
 
 @Component({
@@ -10,7 +11,7 @@ import {  Router } from '@angular/router';
 })
 export class DomainFormComponent {
 
-  constructor(private router: Router){}
+  constructor(private router: Router ,private _admin: AdminService){}
 
   Form = new FormGroup({
     domainName: new FormControl(),
@@ -18,8 +19,12 @@ export class DomainFormComponent {
   });
 
   // add New Form Api 
-  onSubmit(){
+  async onSubmit(){
     console.log(this.Form.value);
-    this.router.navigate(['admin/settings/domain']);
+    const res = await this._admin.addDomain(this.Form.value.domainName,this.Form.value.shortForm );
+    if(res){
+      this.router.navigate(['admin/settings/domain']);
+    }
+    
   }
 }

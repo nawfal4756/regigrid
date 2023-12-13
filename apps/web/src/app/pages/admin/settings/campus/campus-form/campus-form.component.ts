@@ -21,7 +21,7 @@ export class CampusFormComponent {
     private _admin: AdminService,
     private _mapping: AdminMappingService
   ) {
-    this.cityList = new MatTableDataSource<CampusModel>();
+    this.cityList = new MatTableDataSource<CityModel>();
   }
 
   batchForm = new FormGroup({

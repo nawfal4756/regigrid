@@ -243,4 +243,99 @@ export class AdminService {
   }
 
 
+  // venue 
+  async getVenue(): Promise<any> {
+    return this._http.get("/api/settings/venue").pipe().toPromise(); 
+  }
+
+  async addVenue(name:string,building:string ,capacity:number , campusId: number): Promise <any>
+  {
+    let body ={
+      name: name ? name : null,
+      campusId : campusId ? campusId : null ,
+      capacity: capacity ? capacity : null , 
+      building: building? building : null 
+    }
+    return this._http.post("/api/settings/venue", body).pipe().toPromise();
+  }
+
+  async deleteVenue (id: number): Promise <any>{
+    return this._http.delete(`/api/settings/venue/${id}`).pipe().toPromise();
+  }
+
+  async updateVenue(id:number, name:string,building:string ,capacity:number , campusId: number): Promise <any>{
+    
+    let body ={
+      id:id? id : null , 
+      name: name ? name : null,
+      campusId : campusId ? campusId : null ,
+      capacity: capacity ? capacity : null , 
+      building: building? building : null 
+    }
+    return this._http.put(`/api/settings/venue/${id}`, body).pipe().toPromise();                                                                          
+  }
+
+  // domain 
+  async getDomain(): Promise<any> {
+    return this._http.get("/api/settings/domain").pipe().toPromise(); 
+  }
+
+  async addDomain(name:string,shortForm:string): Promise <any>
+  {
+    let body ={
+      name: name ? name : null,
+      shortForm: shortForm? shortForm : null 
+    }
+    return this._http.post("/api/settings/domain", body).pipe().toPromise();
+  }
+
+  async deleteDomain (code: string): Promise <any>{
+    return this._http.delete(`/api/settings/domain/${code}`).pipe().toPromise();
+  }
+
+  async updateDomain(code:string,name:string,shortForm:string): Promise <any>{
+    
+    let body ={
+      code:code? code : null , 
+      name: name ? name : null,
+      shortForm: shortForm ? shortForm : null  
+    }
+    return this._http.put(`/api/settings/domain/${code}`, body).pipe().toPromise();                                                                          
+  }
+
+
+  // slot
+  async getSlot(): Promise<any> {
+    return this._http.get("/api/settings/slot").pipe().toPromise(); 
+  }
+
+  async addSlot(name:string,startTime:Date,endTime:Date, campusId:number, dayId:number): Promise <any>
+  {
+    let body ={
+      name: name ? name : null,
+      startTime: startTime ? startTime : null , 
+      endTime:endTime ? endTime : null , 
+      campusId: campusId ? campusId : null, 
+      dayid : dayId ? dayId : null 
+    }
+    return this._http.post("/api/settings/slot", body).pipe().toPromise();
+  }
+
+  async deleteSlot (id:number): Promise <any>{
+    return this._http.delete(`/api/settings/slot/${id}`).pipe().toPromise();
+  }
+
+  async updateSlot(id:number,name:string,startTime:Date,endTime:Date, campusId:number, dayId:number): Promise <any>{
+    
+    let body ={
+      id: id ? id : null , 
+      name: name ? name : null,
+      startTime: startTime ? startTime : null , 
+      endTime:endTime ? endTime : null , 
+      campusId: campusId ? campusId : null, 
+      dayid : dayId ? dayId : null 
+    }
+    return this._http.put(`/api/settings/domain/${id}`, body).pipe().toPromise();                                                                          
+  }
+
 }

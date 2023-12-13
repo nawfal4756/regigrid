@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
+import { MatTableDataSource } from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CampusModel } from 'types';
 
 
 @Component({
@@ -9,11 +13,23 @@ import {  Router } from '@angular/router';
   styleUrls: ['./day-form.component.scss']
 })
 export class DayFormComponent {
-  campuses: string[] = [];
-  constructor(private router: Router){}
+  campusList: MatTableDataSource<CampusModel>;
+  constructor(private router: Router,private _admin: AdminService,private _mapping: AdminMappingService)
+  {
+    this.campusList = new MatTableDataSource<CampusModel>();
+  }
 
   ngOnInit(){
-    this.campuses=['Campus-1','Campus-2','Campus-3','Campus-4'];
+    this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getCampus();
+    if (res) {
+      const tempCity: CampusModel[] = res.map(item => this._mapping.mapCampus(item));
+      this.campusList.data = tempCity;
+    }
+    
   }
 
 
@@ -23,8 +39,11 @@ export class DayFormComponent {
   });
 
   // add New Form Api 
-  onSubmit(){
+  async onSubmit(){
     console.log(this.Form.value);
-    this.router.navigate(['admin/settings/day']);
+    const res = await this._admin.addDay(this.Form.value.name,this.Form.value.campus);
+    if(res){
+      this.router.navigate(['admin/settings/day']);
+    }
   }
 }

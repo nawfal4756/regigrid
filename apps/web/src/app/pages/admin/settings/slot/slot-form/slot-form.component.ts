@@ -8,6 +8,7 @@ import {  Router } from '@angular/router';
   styleUrls: ['./slot-form.component.scss']
 })
 export class SlotFormComponent {
+  sdate = new Date(1990, 0, 1);
   constructor(private router: Router){}
   campuses: string[] = [];
   days: string[] =[];
