@@ -58,6 +58,8 @@ export class CampusListComponent {
   }
 
   onEdit(element: any) {
-
+    this.router.navigate(['admin/settings/campus/form'], {
+      queryParams: { id: element.id }
+    });
   }
 }

@@ -58,6 +58,11 @@ import { VenueListComponent } from './pages/admin/settings/venue/venue-list/venu
 //Services
 import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
+
+// nebula
+import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepickerModule } from '@nebular/theme';
+
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -88,7 +93,8 @@ import { EnvServiceProvider } from './core/services/env/env.service.provider';
     TeacherFormComponent,
     TeacherListComponent,
     VenueFormComponent,
-    VenueListComponent
+    VenueListComponent,
+    
   ],
 
   imports: [
@@ -114,9 +120,14 @@ import { EnvServiceProvider } from './core/services/env/env.service.provider';
     MatSidenavModule,
     MatListModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
 
-    // ignite components
+    // nebular
+    NbThemeModule,
+    NbTimepickerModule,
+    NbCardModule,
+    NbLayoutModule,
+    NbInputModule
   ],
   providers: [EnvServiceProvider],
   bootstrap: [AppComponent],

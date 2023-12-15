@@ -4,14 +4,14 @@
     <div class="row">
         <mat-form-field class="col-4 ">
             <mat-label>Campus Name</mat-label>
-            <input matInput id="campus" name="campus" formControlName="campus" required>
+            <input [value]="campusDetails?.name" matInput id="campus" name="campus" formControlName="campus" required>
         </mat-form-field>      
     </div>
     <div class="row">
-        <mat-form-field class="col-4 " >
+        <mat-form-field class="col-4" >
             <mat-label>Select City</mat-label>
             <mat-select formControlName="cityId" required>
-                <mat-option *ngFor="let city of cityList.data" [value]="city.id">{{ city.name }}</mat-option>
+                <mat-option *ngFor="let city of cityList.data" [value]="city.id">{{city.name}}</mat-option>
             </mat-select>
         </mat-form-field>
     </div>

@@ -13,6 +13,14 @@ export class AdminService {
     return this._http.get("/api/settings/batch").pipe().toPromise();
   }
 
+  // get batch by Id 
+  async getBatchById(id : string):Promise <any>{
+    if(id){
+      return this._http.get(`/api/settings/batch/${id}`).pipe().toPromise();
+    }
+    return null ; 
+  }
+
   async addBatches(name: string): Promise <any>{
     // console.log('THis is teh batch name' ,name );
     let body ={
@@ -41,6 +49,13 @@ export class AdminService {
     return this._http.get("/api/settings/campus").pipe().toPromise();
   }
 
+  async getCampusById(id:string): Promise<any> {
+    if(id){
+      return this._http.get(`/api/settings/campus/${id}`).pipe().toPromise();
+    }
+    return null ; 
+  }
+
   async addCampus(name: string , cityId: number): Promise <any>{
     // console.log('THis is teh batch name' ,name );
     let body ={
@@ -54,12 +69,12 @@ export class AdminService {
     return this._http.delete(`/api/settings/campus/${id}`).pipe().toPromise();
   }
 
-  async updateCampus(id: number ,name:string): Promise <any>{
+  async updateCampus(id: number ,name:string, cityId:number): Promise <any>{
     
     let body ={
-      name: name ? name : null 
+      name: name ? name : null,
+      cityId: cityId ? cityId : null  
     }
-
     return this._http.put(`/api/settings/campus/${id}`, body).pipe().toPromise();
   }
 
@@ -67,6 +82,13 @@ export class AdminService {
   // city
   async getCity(): Promise<any> {
     return this._http.get("/api/settings/city").pipe().toPromise(); 
+  }
+
+  async getCityById(id : string):Promise <any>{
+    if(id){
+      return this._http.get(`/api/settings/city/${id}`).pipe().toPromise();
+    }
+    return null ;
   }
 
   async addCity(name: string): Promise <any>{
@@ -97,6 +119,13 @@ export class AdminService {
     return this._http.get("/api/settings/course").pipe().toPromise(); 
   }
 
+  async getCourseById(code: string): Promise <any>{
+    if(code){
+      return this._http.get(`/api/settings/course/${code}`).pipe().toPromise();
+    }
+    return null ;
+  }
+
   async addCourse(name: string, code :string , description: string , creditHours:number ,courseType: string ): Promise <any>
   {
     let body ={
@@ -114,7 +143,7 @@ export class AdminService {
   }
 
   async updateCourse(name: string, code :string , description: string , creditHours:number ,courseType: string ): Promise <any>{
-    
+    console.log("these are the stuff " , name , code , description, creditHours , courseType);
     let body ={
       name: name ? name : null,
       code: code ? code : null , 
@@ -130,6 +159,13 @@ export class AdminService {
   // student 
   async getStudents(): Promise<any> {
     return this._http.get("/api/student").pipe().toPromise(); 
+  }
+
+  async getStudentById(id: string): Promise <any>{
+    if(id){
+      return this._http.get(`/api/settings/student/${id}`).pipe().toPromise();
+    }
+    return null ;
   }
 
   async addStudent(name: string, code :string , description: string , creditHours:number ,courseType: string ): Promise <any>
@@ -166,6 +202,13 @@ export class AdminService {
   // roles - getRoles
   async getRoles(): Promise<any> {
     return this._http.get("/api/settings/roles").pipe().toPromise(); 
+  }
+
+  async getRoleById(id: string): Promise <any>{
+    if(id){
+      return this._http.get(`/api/settings/role/${id}`).pipe().toPromise();
+    }
+    return null ;
   }
 
   async addRole(
@@ -219,6 +262,13 @@ export class AdminService {
   async getdays(): Promise<any> {
     return this._http.get("/api/settings/day").pipe().toPromise(); 
   }
+  
+  async getDayById(id: string): Promise <any>{
+    if(id){
+      return this._http.get(`/api/settings/day/${id}`).pipe().toPromise();
+    }
+    return null ;
+  }
 
   async addDay(name:string, campusId: number): Promise <any>
   {
@@ -248,6 +298,12 @@ export class AdminService {
     return this._http.get("/api/settings/venue").pipe().toPromise(); 
   }
 
+  async getVenueById(id: string): Promise <any>{
+    if(id){
+      return this._http.get(`/api/settings/venue/${id}`).pipe().toPromise();
+    }
+    return null ;
+  }
   async addVenue(name:string,building:string ,capacity:number , campusId: number): Promise <any>
   {
     let body ={
@@ -264,13 +320,12 @@ export class AdminService {
   }
 
   async updateVenue(id:number, name:string,building:string ,capacity:number , campusId: number): Promise <any>{
-    
+    console.log("Inside uppdate venue " , id , name , building , capacity , campusId);
     let body ={
-      id:id? id : null , 
       name: name ? name : null,
-      campusId : campusId ? campusId : null ,
-      capacity: capacity ? capacity : null , 
-      building: building? building : null 
+      building: building? building : null ,
+      capacity: capacity ? capacity : null ,
+      campusId : campusId ? campusId : null 
     }
     return this._http.put(`/api/settings/venue/${id}`, body).pipe().toPromise();                                                                          
   }
@@ -278,6 +333,13 @@ export class AdminService {
   // domain 
   async getDomain(): Promise<any> {
     return this._http.get("/api/settings/domain").pipe().toPromise(); 
+  }
+
+  async getDomainById(code: string): Promise <any>{
+    if(code){
+      return this._http.get(`/api/settings/domain/${code}`).pipe().toPromise();
+    }
+    return null ;
   }
 
   async addDomain(name:string,shortForm:string): Promise <any>
@@ -338,4 +400,40 @@ export class AdminService {
     return this._http.put(`/api/settings/domain/${id}`, body).pipe().toPromise();                                                                          
   }
 
+
+
+  // teacherr 
+  // student 
+  async getTeacher(): Promise<any> {
+    return this._http.get("/api/teacher").pipe().toPromise(); 
+  }
+
+  async addTeacher(name: string, code :string , description: string , creditHours:number ,courseType: string ): Promise <any>
+  {
+    let body ={
+      name: name ? name : null,
+      code: code ? code : null , 
+      description: description ? description : null , 
+      creditHours: creditHours? creditHours: null ,
+      courseType: courseType ? courseType : null  
+    }
+    return this._http.post("/api/settings/course", body).pipe().toPromise();
+  }
+
+  async deleteTeacher (code: number): Promise <any>{
+    return this._http.delete(`/api/settings/course/${code}`).pipe().toPromise();
+  }
+
+  async updateTeacher(name: string, code :string , description: string , creditHours:number ,courseType: string ): Promise <any>{
+    
+    let body ={
+      name: name ? name : null,
+      code: code ? code : null , 
+      description: description ? description : null , 
+      creditHours: creditHours? creditHours : null ,
+      courseType: courseType ? courseType : null  
+    }
+
+    return this._http.put(`/api/settings/course/${code}`, body).pipe().toPromise();                                                                          
+  }
 }

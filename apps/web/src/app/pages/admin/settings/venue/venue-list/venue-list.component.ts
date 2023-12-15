@@ -51,7 +51,9 @@ export class VenueListComponent {
   }
 
   onEdit(element: any) {
-
+    this.router.navigate(['admin/settings/venue/form'], {
+      queryParams: { id: element.id }
+    });
   }
 
 }

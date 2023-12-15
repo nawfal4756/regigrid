@@ -53,6 +53,9 @@ export class DomainListComponent {
   }
 
   onEdit(element: any) {
-
+    console.log(element);
+    this.router.navigate(['admin/settings/domain/form'], {
+      queryParams: { id: element.shortForm }
+    });
   }
 }

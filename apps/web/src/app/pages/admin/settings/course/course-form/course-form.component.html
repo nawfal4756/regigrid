@@ -4,18 +4,18 @@
     <div class="row">  
         <mat-form-field class="col-4">
             <mat-label>Course Name</mat-label>
-            <input matInput id="course" name="course" formControlName="course" required>
+            <input matInput id="course" [value]="courseDetails?.name" name="course" formControlName="course" required>
         </mat-form-field>
         <div class="col-1"></div> 
         <mat-form-field class="col-2">
             <mat-label>Course Code</mat-label>
-            <input matInput id="code" name="code" formControlName="code" required>
+            <input matInput id="code" name="code" [value]="courseDetails?.code" formControlName="code" required>
         </mat-form-field>
     </div>
     <div class="row">
         <mat-form-field class="col-4">
             <mat-label>Course Description</mat-label>
-            <textarea matInput id="description" name="description" formControlName="description" required></textarea>
+            <textarea matInput id="description" name="description" [value]="courseDetails?.description" formControlName="description" required></textarea>
         </mat-form-field>
     </div>
     <div class="row">
@@ -28,7 +28,7 @@
         <div class="col-1"></div>
         <mat-form-field class="col-2" >
             <mat-label>Course Type </mat-label>
-            <mat-select formControlName="courseType" required>
+            <mat-select formControlName="courseType"  required>
                 <mat-option *ngFor="let courseType of courseTypes" [value]="courseType">{{courseType}}</mat-option>
             </mat-select>
         </mat-form-field>

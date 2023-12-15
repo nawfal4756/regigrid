@@ -24,13 +24,13 @@ export class StudentListComponent {
   ) {
     this.studentsList = new MatTableDataSource<StudentModel>();
   }
-
+ 
   async ngOnInit() {
     await this.getList();
   }
 
   async getList() {
-    const res = await this._admin.getCourses();
+    const res = await this._admin.getStudents();
     if (res) {
       const tempCourse: StudentModel[] = res.map(item => this._mapping.mapStudent(item));
       this.studentsList.data = tempCourse;

@@ -3,7 +3,7 @@
 
     <mat-form-field class="col-6">
       <mat-label>City Name</mat-label>
-      <input matInput id="city" name="city" formControlName="city" required>
+      <input [value]="cityDetails?.name" matInput id="city" name="city" formControlName="city" required>
     </mat-form-field>
   
     <p >

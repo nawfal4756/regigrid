@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
-import {  Router } from '@angular/router';
+import {  ActivatedRoute, Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
 import { CampusModel, CityModel } from 'types';
@@ -14,11 +14,12 @@ import { CampusModel, CityModel } from 'types';
 })
 export class CampusFormComponent {
   cityList: MatTableDataSource<CityModel>;
-
+  campusDetails:any;
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
-    private _admin: AdminService,
+    private _admin: AdminService,    
     private _mapping: AdminMappingService
   ) {
     this.cityList = new MatTableDataSource<CityModel>();
@@ -31,7 +32,25 @@ export class CampusFormComponent {
 
   async ngOnInit() {
     await this.getList();
+    this.route.queryParams.subscribe(async params => {
+      if (params) {
+        this.getCampus(params['id']);
+      }
+    });
   }
+
+  async getCampus (id:string){
+    try {
+      const res = await this._admin.getCampusById(id);
+      if (res) {
+        this.campusDetails = this._mapping.mapCampus(res);
+        console.log(this.campusDetails);
+      }
+    } catch (error) {
+      console.error('Error fetching batch details:', error);
+    }
+  }
+  
 
   async getList() {
     const res = await this._admin.getCity();
@@ -44,10 +63,19 @@ export class CampusFormComponent {
 
   // add New Form Api 
   async onSubmit(){
-    console.log(this.batchForm.value);
-    const res = await this._admin.addCampus(this.batchForm.value.campus,this.batchForm.value.cityId);
-    if(res){
-      this.router.navigate(['admin/settings/campus']);
+    if(this.campusDetails){
+      const res = await this._admin.updateCampus(this.campusDetails.id,this.batchForm.value.campus,this.batchForm.value.cityId);
+      if(res){
+        this.router.navigate(['admin/settings/campus']);
+      }
     }
+    else{
+      console.log(this.batchForm.value);
+      const res = await this._admin.addCampus(this.batchForm.value.campus,this.batchForm.value.cityId);
+      if(res){
+        this.router.navigate(['admin/settings/campus']);
+      }
+    }
+    
   }
 }

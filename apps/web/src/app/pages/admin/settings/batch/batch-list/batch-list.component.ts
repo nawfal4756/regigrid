@@ -56,5 +56,8 @@ export class BatchListComponent {
 
   onEdit(element: BatchModel) {
     // Implement edit logic using element.id or other identifying property
+    this.router.navigate(['admin/settings/batch/form'], {
+    queryParams: { id: element.id }
+  });
   }
 }

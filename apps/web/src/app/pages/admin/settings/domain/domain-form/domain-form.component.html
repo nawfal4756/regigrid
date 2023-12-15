@@ -4,7 +4,7 @@
     <div class="row">  
         <mat-form-field class="col-4">
             <mat-label>Domain Name</mat-label>
-            <input matInput id="domainName" name="domainName" formControlName="domainName" required>
+            <input matInput [value]="domainDetails?.name" id="domainName" name="domainName" formControlName="domainName" required>
         </mat-form-field>
         <div class="col-1"></div> 
         
@@ -12,7 +12,7 @@
     <div class="row">
         <mat-form-field class="col-4">
             <mat-label>Short Form</mat-label>
-            <input matInput  id="shortForm" name="shortForm" formControlName="shortForm" required>
+            <input matInput [value]="domainDetails?.shortForm" id="shortForm" name="shortForm" formControlName="shortForm" required>
         </mat-form-field>
         <div class="col-1"></div>
         

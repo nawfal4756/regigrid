@@ -56,6 +56,8 @@ export class CourseListComponent {
   }
 
   onEdit(element: any) {
-
+    this.router.navigate(['admin/settings/course/form'], {
+      queryParams: { id: element.code }
+    });
   }
 }

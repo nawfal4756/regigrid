@@ -4,7 +4,7 @@
     <div class="row">  
         <mat-form-field class="col-4">
             <mat-label>Venue Name</mat-label>
-            <input matInput id="name" name="name" formControlName="name" required>
+            <input [value]="venueDetails?.name" matInput id="name" name="name" formControlName="name" required>
         </mat-form-field>
         <div class="col-1"></div> 
         <mat-form-field class="col-2" >
@@ -17,7 +17,7 @@
     <div class="row">
         <mat-form-field class="col-2">
             <mat-label>Capacity</mat-label>
-            <input matInput type="number" id="capacity" name="capacity" formControlName="capacity" required>
+            <input matInput  [value]="venueDetails?.capacity" type="number" id="capacity" name="capacity" formControlName="capacity" required>
         </mat-form-field>
         <div class="col-3"></div>
         <mat-form-field class="col-2" >

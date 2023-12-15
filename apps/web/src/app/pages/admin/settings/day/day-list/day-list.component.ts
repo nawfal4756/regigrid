@@ -58,6 +58,8 @@ export class DayListComponent {
   }
 
   onEdit(element: any) {
-
+    this.router.navigate(['admin/settings/day/form'], {
+      queryParams: { id: element.id }
+    });
   }
 }

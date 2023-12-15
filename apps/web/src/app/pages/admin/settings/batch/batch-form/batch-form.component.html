@@ -3,7 +3,7 @@
 
     <mat-form-field class="col-6">
       <mat-label>Batch Name</mat-label>
-      <input matInput id="batch" name="batch" formControlName="batch" required>
+      <input matInput [value]="batchDetails?.name" id="batch" name="batch" formControlName="batch" required>
     </mat-form-field>
   
     <p>

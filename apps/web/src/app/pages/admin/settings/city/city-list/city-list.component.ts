@@ -55,6 +55,8 @@ export class CityListComponent {
   }
 
   onEdit(element: any) {
-
+    this.router.navigate(['admin/settings/city/form'], {
+      queryParams: { id: element.id }
+    });
   }
 }

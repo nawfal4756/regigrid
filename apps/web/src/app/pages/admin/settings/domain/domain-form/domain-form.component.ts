@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators  } from '@angular/forms';
-import {  Router } from '@angular/router';
+import {  ActivatedRoute, Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
 
 
 @Component({
@@ -10,8 +11,35 @@ import { AdminService } from 'src/app/core/services/api/admin.service';
   styleUrls: ['./domain-form.component.scss']
 })
 export class DomainFormComponent {
+  domainDetails:any ;
+  constructor(    
+    private route: ActivatedRoute,
+    private router: Router ,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
 
-  constructor(private router: Router ,private _admin: AdminService){}
+  ){}
+
+  async ngOnInit() {
+    this.route.queryParams.subscribe(async params => {
+      if (params) {
+        console.log(params);
+        this.getDomain(params['id']);
+      }
+    });
+  }
+
+  async getDomain(code:string){
+    try {
+      const res = await this._admin.getDomainById(code);
+      if (res) {
+        this.domainDetails = this._mapping.mapDomain(res);
+        console.log(this.domainDetails);
+      }
+    } catch (error) {
+      console.error('Error fetching city details:', error);
+    }
+  }
 
   Form = new FormGroup({
     domainName: new FormControl(),
@@ -20,10 +48,20 @@ export class DomainFormComponent {
 
   // add New Form Api 
   async onSubmit(){
-    console.log(this.Form.value);
-    const res = await this._admin.addDomain(this.Form.value.domainName,this.Form.value.shortForm );
-    if(res){
-      this.router.navigate(['admin/settings/domain']);
+    
+
+    if(this.domainDetails){
+      const res = await this._admin.updateDomain(this.domainDetails.code,this.Form.value.domainName,this.Form.value.shortForm);
+      if(res){
+        this.router.navigate(['admin/settings/domain']);
+      }
+    }
+    else{
+      console.log(this.Form.value);
+      const res = await this._admin.addDomain(this.Form.value.domainName,this.Form.value.shortForm );
+      if(res){
+        this.router.navigate(['admin/settings/domain']);
+      }
     }
     
   }
