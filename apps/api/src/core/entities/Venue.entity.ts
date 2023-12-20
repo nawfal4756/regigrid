@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { CampusModel, VenueModel } from 'types';
+import { VenueModel } from 'types';
+import { CampusEntity } from './Campus.entity';
 
 export class VenueEntity implements VenueModel {
   @ApiProperty()
@@ -19,7 +20,7 @@ export class VenueEntity implements VenueModel {
   campusId: number = null;
 
   @ApiProperty()
-  campus: CampusModel = null;
+  campus?: CampusEntity = null;
 
   @Exclude()
   createdAt: Date = null;

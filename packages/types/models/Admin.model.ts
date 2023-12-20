@@ -7,9 +7,9 @@ export class AdminModel implements Admin {
   name: string = null;
   profilePicture: string = null;
   roleId: number = null;
-  role: RolesModel = null;
+  role?: RolesModel = null;
   campusId: number = null;
-  campus: CampusModel = null;
+  campus?: CampusModel = null;
   createdAt: Date = null;
   updatedAt: Date = null;
 }

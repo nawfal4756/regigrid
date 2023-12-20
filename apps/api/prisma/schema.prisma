@@ -11,26 +11,28 @@ datasource db {
 }
 
 model Batch {
-  id        Int       @id @default(autoincrement())
+  id        Int         @id @default(autoincrement())
   name      String
   students  Student[]
   sections  Section[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime? @updatedAt
+  studyPlan StudyPlan[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime?   @updatedAt
 }
 
 model Campus {
-  id        Int       @id @default(autoincrement())
-  name      String
-  city      City      @relation(fields: [cityId], references: [id])
-  cityId    Int
-  admins    Admin[]
-  teachers  Teacher[]
-  days      Day[]
-  slots     Slot[]
-  venues    Venue[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime? @updatedAt
+  id             Int              @id @default(autoincrement())
+  name           String
+  city           City             @relation(fields: [cityId], references: [id])
+  cityId         Int
+  courseSemester CourseSemester[]
+  admins         Admin[]
+  teachers       Teacher[]
+  days           Day[]
+  slots          Slot[]
+  venues         Venue[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime?        @updatedAt
 }
 
 model City {
@@ -42,11 +44,12 @@ model City {
 }
 
 model Domain {
-  shortForm String    @id
+  shortForm String      @id
   name      String
   sections  Section[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime? @updatedAt
+  studyPlan StudyPlan[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime?   @updatedAt
 }
 
 model Student {
@@ -71,12 +74,14 @@ model Course {
   description             String
   creditHours             Int
   courseType              String
+  courseSemester          CourseSemester[]
   coursesPreReq           CoursePreRequisite[]       @relation(name: "coursesPreReq")
   preReqForCourses        CoursePreRequisite[]       @relation(name: "preReqForCourses")
   teacherAssignments      TeacherAssignment[]
   studentRegisteredCourse StudentRegisteredCourse[]
   ptpGivingCourses        PeerToPeerCourseExchange[] @relation(name: "givingCourse")
   ptpTakingCourses        PeerToPeerCourseExchange[] @relation(name: "takingCourse")
+  courses                 StudyPlanCourse[]
   createdAt               DateTime                   @default(now())
   updatedAt               DateTime?                  @updatedAt
 }
@@ -93,13 +98,50 @@ model CoursePreRequisite {
 }
 
 model Semester {
+  id             Int               @id @default(autoincrement())
+  name           String
+  active         Boolean
+  students       StudentSemester[]
+  sections       Section[]
+  courseSemester CourseSemester[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime?         @updatedAt
+}
+
+model CourseSemester {
+  courseId   String
+  course     Course    @relation(fields: [courseId], references: [code])
+  semesterId Int
+  semester   Semester  @relation(fields: [semesterId], references: [id])
+  campusId   Int
+  campus     Campus    @relation(fields: [campusId], references: [id])
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime? @updatedAt
+
+  @@id([courseId, semesterId, campusId])
+}
+
+model StudyPlan {
   id        Int               @id @default(autoincrement())
-  name      String
-  active    Boolean
-  students  StudentSemester[]
-  sections  Section[]
+  shortForm String
+  domain    Domain            @relation(fields: [shortForm], references: [shortForm])
+  batchId   Int
+  batch     Batch             @relation(fields: [batchId], references: [id])
+  courses   StudyPlanCourse[]
   createdAt DateTime          @default(now())
   updatedAt DateTime?         @updatedAt
+}
+
+model StudyPlanCourse {
+  studyPlan      StudyPlan @relation(fields: [studyPlanId], references: [id])
+  studyPlanId    Int
+  course         Course    @relation(fields: [courseId], references: [code])
+  courseId       String
+  semesterNumber Int
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime? @updatedAt
+
+  @@id([studyPlanId, courseId])
 }
 
 model Roles {
