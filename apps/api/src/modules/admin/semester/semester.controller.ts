@@ -26,7 +26,7 @@ import { SemesterDTO, SemesterEntity } from 'src/core';
 @Controller('semester')
 // @UseGuards(AdminAccessGuard)
 // @AdminAccess([AdminType.AdminRights])
-@ApiTags('Roles')
+@ApiTags('Semester')
 // @ApiOAuth2(['email', 'profile'])
 export class SemesterController {
   constructor(private _semesterService: SemesterService) {}
