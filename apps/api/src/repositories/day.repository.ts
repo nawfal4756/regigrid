@@ -9,11 +9,14 @@ export class DayRepository implements BaseRepo<Day> {
   constructor(private prisma: PrismaService) {}
 
   getById(id: number) {
-    return this.prisma.day.findUnique({ where: { id } });
+    return this.prisma.day.findUnique({
+      where: { id },
+      include: { campus: true },
+    });
   }
 
   getAll() {
-    return this.prisma.day.findMany();
+    return this.prisma.day.findMany({ include: { campus: true } });
   }
 
   add(data: DayDTO) {

@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { CampusModel, DayModel } from 'types';
+import { DayModel } from 'types';
+import { CampusEntity } from './Campus.entity';
 
 export class DayEntity implements DayModel {
   @ApiProperty()
@@ -12,7 +13,7 @@ export class DayEntity implements DayModel {
   campusId: number = null;
 
   @ApiProperty()
-  campus: CampusModel = null;
+  campus?: CampusEntity = null;
 
   @ApiProperty()
   createdAt: Date = null;

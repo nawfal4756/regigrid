@@ -8,6 +8,7 @@ import { PassportModule } from '@nestjs/passport';
 import { DeviceCheckMiddleware } from './utils/Middlewares/DeviceCheck.middleware';
 import { AdminModule } from './modules/admin/admin.module';
 import { RouterModule } from '@nestjs/core';
+import { CourseRegistrationModule } from './modules/course-registration/course-registration.module';
 
 @Module({
   imports: [
@@ -16,9 +17,10 @@ import { RouterModule } from '@nestjs/core';
     AuthModule,
     StudentModule,
     AdminModule,
+    CourseRegistrationModule,
     ConfigModule.forRoot({ isGlobal: true }),
     PassportModule.register({ session: true }),
-    RouterModule.register([{ path: 'settings', module: AdminModule }]),
+    RouterModule.register([{ path: 'admin', module: AdminModule }]),
   ],
 })
 export class AppModule implements NestModule {
