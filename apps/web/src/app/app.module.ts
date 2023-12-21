@@ -61,6 +61,7 @@ import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
 // nebula
 import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepickerModule } from '@nebular/theme';
+import { RegisterCoursesComponent } from './pages/course_registration/register-courses/register-courses.component';
 
 
 @NgModule({
@@ -94,6 +95,7 @@ import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepicke
     TeacherListComponent,
     VenueFormComponent,
     VenueListComponent,
+    RegisterCoursesComponent,
     
   ],
 
