@@ -51,7 +51,7 @@ export class StudyPlanController {
   @Post('')
   @ApiResponse({ status: 200, type: StudyPlanEntity })
   @ApiBody({ type: StudyPlanDTO })
-  async add(data: StudyPlanDTO) {
+  async add(@Body() data: StudyPlanDTO) {
     return new StudyPlanEntity(await this._studyPlanService.add(data));
   }
 
