@@ -11,6 +11,10 @@ import { DomainRepository } from './domain.repository';
 import { DayRepository } from './day.repository';
 import { SlotRepository } from './slot.repository';
 import { VenueRepository } from './venue.repository';
+import { SemesterRepository } from './semester.repository';
+import { CourseSemesterRepository } from './course-semester.repository';
+import { StudyPlanRepository } from './study-plan.repository';
+import { StudyPlanCourseRepository } from './study-plan-course.repository';
 
 const repositories = [
   AdminRepository,
@@ -18,11 +22,15 @@ const repositories = [
   CampusRepository,
   CityRepository,
   CourseRepository,
+  CourseSemesterRepository,
   DayRepository,
   DomainRepository,
+  SemesterRepository,
   RolesRepository,
   SlotRepository,
   StudentRepository,
+  StudyPlanRepository,
+  StudyPlanCourseRepository,
   TeacherRepository,
   VenueRepository,
 ];

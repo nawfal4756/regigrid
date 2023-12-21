@@ -12,10 +12,18 @@ export class CampusRepository implements BaseRepo<Campus> {
       where: {
         id,
       },
+      include: {
+        city: true,
+      },
     });
   }
+
   getAll() {
-    return this.prisma.campus.findMany();
+    return this.prisma.campus.findMany({
+      include: {
+        city: true,
+      },
+    });
   }
 
   add(data: CampusDTO) {

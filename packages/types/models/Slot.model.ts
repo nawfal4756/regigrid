@@ -8,9 +8,9 @@ export class SlotModel implements Slot {
   startTime: Date = null;
   endTime: Date = null;
   campusId: number = null;
-  campus: CampusModel = null;
+  campus?: CampusModel = null;
   dayId: number = null;
-  day: DayModel = null;
+  day?: DayModel = null;
   createdAt: Date = null;
   updatedAt: Date = null;
 }

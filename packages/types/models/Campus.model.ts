@@ -5,7 +5,7 @@ export class CampusModel implements Campus {
   id: number = null;
   name: string = null;
   cityId: number = null;
-  city: CityModel = null;
+  city?: CityModel = null;
   createdAt: Date = null;
   updatedAt: Date = null;
 }

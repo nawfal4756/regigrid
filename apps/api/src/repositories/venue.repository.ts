@@ -9,11 +9,14 @@ export class VenueRepository implements BaseRepo<Venue> {
   constructor(private prisma: PrismaService) {}
 
   getById(id: number) {
-    return this.prisma.venue.findUnique({ where: { id } });
+    return this.prisma.venue.findUnique({
+      where: { id },
+      include: { campus: true },
+    });
   }
 
   getAll() {
-    return this.prisma.venue.findMany();
+    return this.prisma.venue.findMany({ include: { campus: true } });
   }
 
   add(data: VenueDTO) {
