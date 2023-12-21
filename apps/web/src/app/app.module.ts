@@ -27,7 +27,7 @@ import {MatNativeDateModule} from '@angular/material/core';
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
 import { ToolbarComponent } from './pages/admin/toolbar/toolbar.component';
-import { SideNavComponent } from './pages/admin/side-nav/side-nav.component';
+import { SideNavComponent } from './pages/shared/side-nav/side-nav.component';
 import { ReactiveFormComponent } from './pages/admin/reactive-form/reactive-form.component';
 import { ToolbarMenuComponent } from './pages/admin/toolbar-menu/toolbar-menu.component';
 import { BatchFormComponent } from './pages/admin/settings/batch/batch-form/batch-form.component';
@@ -61,6 +61,7 @@ import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
 // nebula
 import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepickerModule } from '@nebular/theme';
+import { RegisterCoursesComponent } from './pages/course_registration/register-courses/register-courses.component';
 
 
 @NgModule({
@@ -94,6 +95,7 @@ import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepicke
     TeacherListComponent,
     VenueFormComponent,
     VenueListComponent,
+    RegisterCoursesComponent,
     
   ],
 
