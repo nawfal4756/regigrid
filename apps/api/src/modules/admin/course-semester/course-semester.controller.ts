@@ -31,11 +31,18 @@ import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 export class CourseSemesterController {
   constructor(private _courseSemesterService: CourseSemesterService) {}
 
-  @Get('')
+  @Get(':domainShortForm')
+  @ApiParam({ name: 'domainShortForm', type: String })
   @ApiResponse({ status: 200, type: [CourseSemesterEntity] })
-  async getAll(@Req() req: Request) {
+  async getAll(
+    @Req() req: Request,
+    @Param('domainShortForm') domainShortForm: string,
+  ) {
     const user = req.user as UserDTO<Admin>;
-    const items = await this._courseSemesterService.getAll(user.user as Admin);
+    const items = await this._courseSemesterService.getAll(
+      user.user as Admin,
+      domainShortForm,
+    );
 
     return items.map((item) => new CourseSemesterEntity(item));
   }

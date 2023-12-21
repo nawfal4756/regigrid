@@ -44,12 +44,13 @@ model City {
 }
 
 model Domain {
-  shortForm String      @id
+  shortForm String           @id
   name      String
   sections  Section[]
   studyPlan StudyPlan[]
-  createdAt DateTime    @default(now())
-  updatedAt DateTime?   @updatedAt
+  courses   CourseSemester[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime?        @updatedAt
 }
 
 model Student {
@@ -119,6 +120,8 @@ model CourseSemester {
   semester   Semester  @relation(fields: [semesterId], references: [id])
   campusId   Int
   campus     Campus    @relation(fields: [campusId], references: [id])
+  domainId   String
+  domain     Domain    @relation(fields: [domainId], references: [shortForm])
   createdAt  DateTime  @default(now())
   updatedAt  DateTime? @updatedAt
 

@@ -6,4 +6,9 @@ export class CourseSemesterAddDTO {
   @IsString()
   @IsNotEmpty()
   courseId: string = null;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  domainId: string = null;
 }

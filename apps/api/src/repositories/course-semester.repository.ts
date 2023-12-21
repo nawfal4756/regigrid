@@ -11,6 +11,7 @@ export class CourseSemesterRepository {
       where: {
         campusId: data.campusId,
         semesterId: data.semesterId,
+        domainId: data.domainId,
       },
       include: {
         course: true,
