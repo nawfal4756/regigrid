@@ -73,7 +73,11 @@ model Course {
   name                    String
   description             String
   creditHours             Int
-  courseType              String
+  courseType              CourseType
+  labCourseId             String?
+  minCreditHours          Int?
+  course                  Course?                    @relation(name: "labCourse", fields: [labCourseId], references: [code])
+  labCourse               Course[]                   @relation(name: "labCourse")
   courseSemester          CourseSemester[]
   coursesPreReq           CoursePreRequisite[]       @relation(name: "coursesPreReq")
   preReqForCourses        CoursePreRequisite[]       @relation(name: "preReqForCourses")
@@ -122,14 +126,15 @@ model CourseSemester {
 }
 
 model StudyPlan {
-  id        Int               @id @default(autoincrement())
-  shortForm String
-  domain    Domain            @relation(fields: [shortForm], references: [shortForm])
-  batchId   Int
-  batch     Batch             @relation(fields: [batchId], references: [id])
-  courses   StudyPlanCourse[]
-  createdAt DateTime          @default(now())
-  updatedAt DateTime?         @updatedAt
+  id             Int               @id @default(autoincrement())
+  shortForm      String
+  domain         Domain            @relation(fields: [shortForm], references: [shortForm])
+  batchId        Int
+  batch          Batch             @relation(fields: [batchId], references: [id])
+  courses        StudyPlanCourse[]
+  minCreditHours Int
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime?         @updatedAt
 }
 
 model StudyPlanCourse {
@@ -361,4 +366,9 @@ enum Status {
   PENDING
   APPROVED
   REJECTED
+}
+
+enum CourseType {
+  Core
+  Elective
 }

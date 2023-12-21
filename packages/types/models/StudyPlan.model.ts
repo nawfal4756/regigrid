@@ -8,6 +8,7 @@ export class StudyPlanModel implements StudyPlan {
   domain?: DomainModel = null;
   batchId: number = null;
   batch?: BatchModel = null;
+  minCreditHours: number = null;
   createdAt: Date = null;
   updatedAt: Date = null;
 }

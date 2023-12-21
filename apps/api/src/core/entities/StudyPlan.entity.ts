@@ -18,6 +18,9 @@ export class StudyPlanEntity implements StudyPlanModel {
   @ApiProperty()
   batch?: BatchModel = null;
 
+  @ApiProperty()
+  minCreditHours: number = null;
+
   @Exclude()
   createdAt: Date = null;
 
