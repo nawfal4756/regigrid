@@ -1,0 +1,62 @@
+import { Component } from '@angular/core';
+import {MatTableDataSource} from '@angular/material/table';
+import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CityModel } from 'types';
+
+
+
+
+
+@Component({
+  selector: 'app-city-list',
+  templateUrl: './city-list.component.html',
+  styleUrls: ['./city-list.component.scss']
+})
+export class CityListComponent {
+  displayedColumns: string[] = ['position', 'name','actions'];
+  cityList: MatTableDataSource<CityModel>;
+
+  constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService)
+  {
+    this.cityList= new MatTableDataSource<CityModel>();
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.cityList.filter = filterValue.trim().toLowerCase();
+  }
+
+  ngOnInit(){
+    this.getList();
+  }
+
+  async getList(){
+    const res = await this._admin.getCity();
+    console.log(res);
+    if (res) {
+      const tempCity: CityModel[] = res.map(item => this._mapping.mapCity(item));
+      this.cityList.data = tempCity;
+      // this.itemCount=this.batchesList.data.length;
+    }
+  }
+
+  AddNew(){
+    this.router.navigate(['admin/settings/city/form']);
+  }
+
+  async onDelete(element: any) {
+    console.log(element);
+    const res= await this._admin.deleteCity(element.id);
+    if(res){
+      this.getList();
+    }
+  }
+
+  onEdit(element: any) {
+    this.router.navigate(['admin/settings/city/form'], {
+      queryParams: { id: element.id }
+    });
+  }
+}

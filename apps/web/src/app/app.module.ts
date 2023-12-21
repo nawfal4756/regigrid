@@ -1,32 +1,133 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
-import { LoginComponent } from './pages/login/login.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterModule } from '@angular/router';
+import { ReactiveFormsModule } from '@angular/forms';
+
 //Material Components
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
-import {MatIconModule} from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
+import { MatTableModule } from '@angular/material/table';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSelectModule } from '@angular/material/select';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatNativeDateModule} from '@angular/material/core';
+
+//Components
+import { AdminComponent } from './pages/admin/admin.component';
+import { ToolbarComponent } from './pages/admin/toolbar/toolbar.component';
+import { SideNavComponent } from './pages/admin/side-nav/side-nav.component';
+import { ReactiveFormComponent } from './pages/admin/reactive-form/reactive-form.component';
+import { ToolbarMenuComponent } from './pages/admin/toolbar-menu/toolbar-menu.component';
+import { BatchFormComponent } from './pages/admin/settings/batch/batch-form/batch-form.component';
+import { BatchListComponent } from './pages/admin/settings/batch/batch-list/batch-list.component';
+import { CampusListComponent } from './pages/admin/settings/campus/campus-list/campus-list.component';
+import { LoginComponent } from './pages/login/login.component';
+import { CampusFormComponent } from './pages/admin/settings/campus/campus-form/campus-form.component';
+import { CityFormComponent } from './pages/admin/settings/city/city-form/city-form.component';
+import { CityListComponent } from './pages/admin/settings/city/city-list/city-list.component';
+import { CourseListComponent } from './pages/admin/settings/course/course-list/course-list.component';
+import { CourseFormComponent } from './pages/admin/settings/course/course-form/course-form.component';
+import { DayFormComponent } from './pages/admin/settings/day/day-form/day-form.component';
+import { DayListComponent } from './pages/admin/settings/day/day-list/day-list.component';
+import { DomainListComponent } from './pages/admin/settings/domain/domain-list/domain-list.component';
+import { DomainFormComponent } from './pages/admin/settings/domain/domain-form/domain-form.component';
+import { RolesFormComponent } from './pages/admin/settings/roles/roles-form/roles-form.component';
+import { RolesListComponent } from './pages/admin/settings/roles/roles-list/roles-list.component';
+import { SlotFormComponent } from './pages/admin/settings/slot/slot-form/slot-form.component';
+import { SlotListComponent } from './pages/admin/settings/slot/slot-list/slot-list.component';
+import { StudentListComponent } from './pages/admin/settings/student/student-list/student-list.component';
+import { StudentFormComponent } from './pages/admin/settings/student/student-form/student-form.component';
+import { TeacherFormComponent } from './pages/admin/settings/teacher/teacher-form/teacher-form.component';
+import { TeacherListComponent } from './pages/admin/settings/teacher/teacher-list/teacher-list.component';
+import { VenueFormComponent } from './pages/admin/settings/venue/venue-form/venue-form.component';
+import { VenueListComponent } from './pages/admin/settings/venue/venue-list/venue-list.component';
+
+
+//Services
 import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
 
+// nebula
+import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepickerModule } from '@nebular/theme';
+
+
 @NgModule({
-  declarations: [AppComponent, LoginComponent],
+  declarations: [
+    AppComponent,
+    LoginComponent,
+    AdminComponent,
+    ToolbarComponent,
+    SideNavComponent,
+    ReactiveFormComponent,
+    ToolbarMenuComponent,
+    BatchFormComponent,
+    BatchListComponent,
+    CampusListComponent,
+    CampusFormComponent,
+    CityFormComponent,
+    CityListComponent,
+    CourseListComponent,
+    CourseFormComponent,
+    DayFormComponent,
+    DayListComponent,
+    DomainListComponent,
+    DomainFormComponent,
+    RolesFormComponent,
+    RolesListComponent,
+    SlotFormComponent,
+    SlotListComponent,
+    StudentListComponent,
+    StudentFormComponent,
+    TeacherFormComponent,
+    TeacherListComponent,
+    VenueFormComponent,
+    VenueListComponent,
+    
+  ],
+
   imports: [
     BrowserModule,
     AppRoutingModule,
+    BrowserAnimationsModule,
     RouterModule,
     HttpClientModule,
     NgbModule,
+    ReactiveFormsModule,
 
     //Material Components
     MatToolbarModule,
     MatButtonModule,
     MatIconModule,
+    MatCheckboxModule,
+    MatTableModule,
+    MatMenuModule,
+    MatSelectModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatSlideToggleModule,
+    MatSidenavModule,
+    MatListModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+
+    // nebular
+    NbThemeModule,
+    NbTimepickerModule,
+    NbCardModule,
+    NbLayoutModule,
+    NbInputModule
   ],
   providers: [EnvServiceProvider],
   bootstrap: [AppComponent],

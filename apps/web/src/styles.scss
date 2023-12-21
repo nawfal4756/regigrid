@@ -38,5 +38,8 @@ $web-theme: mat.define-light-theme((
 /* Importing Bootstrap SCSS file. */
 @import 'bootstrap/scss/bootstrap';
 
+// imorting nebular theme 
+@import "../../../node_modules/@nebular/theme/styles/prebuilt/default.css";
+
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

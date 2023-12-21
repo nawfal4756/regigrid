@@ -1,0 +1,56 @@
+import { Component } from '@angular/core';
+import {MatTableDataSource} from '@angular/material/table';
+import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { StudentModel } from 'types';
+
+
+
+
+@Component({
+  selector: 'app-student-list',
+  templateUrl: './student-list.component.html',
+  styleUrls: ['./student-list.component.scss']
+})
+export class StudentListComponent {
+  displayedColumns: string[] = ['position','rollNumber', 'name','email','batch','cgpa','actions'];
+  studentsList: MatTableDataSource<StudentModel>
+
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) {
+    this.studentsList = new MatTableDataSource<StudentModel>();
+  }
+ 
+  async ngOnInit() {
+    await this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getStudents();
+    if (res) {
+      const tempCourse: StudentModel[] = res.map(item => this._mapping.mapStudent(item));
+      this.studentsList.data = tempCourse;
+    }
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.studentsList.filter = filterValue.trim().toLowerCase();
+  }
+
+  AddNew(){
+    this.router.navigate(['admin/settings/student/form']);
+  }
+
+  onDelete(element: any) {
+    console.log(element);
+  }
+
+  onEdit(element: any) {
+
+  }
+}

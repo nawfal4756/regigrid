@@ -1,0 +1,65 @@
+import { Component } from '@angular/core';
+import {MatTableDataSource} from '@angular/material/table';
+import {  Router } from '@angular/router';
+import { elementAt } from 'rxjs';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CampusModel } from 'types';
+
+
+@Component({
+  selector: 'app-campus-list',
+  templateUrl: './campus-list.component.html',
+  styleUrls: ['./campus-list.component.scss']
+})
+export class CampusListComponent {
+  displayedColumns: string[] = ['position', 'name','city','actions'];
+  campusList: MatTableDataSource<CampusModel>;
+
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) 
+  {
+    this.campusList = new MatTableDataSource<CampusModel>();
+  }
+
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.campusList.filter = filterValue.trim().toLowerCase();
+  }
+
+  ngOnInit(){
+    this.getList();
+  }
+
+  async getList(){
+    const res = await this._admin.getCampus();
+    console.log(res);
+    if (res) {
+      const tempCampus: CampusModel[] = res.map(item => this._mapping.mapCampus(item));
+      this.campusList.data = tempCampus;
+    }
+  }
+
+  AddNew(){
+    this.router.navigate(['admin/settings/campus/form']);
+  }
+
+  async onDelete(element: any) {
+    console.log(element);
+    const res= await this._admin.deleteCampus(element.id);
+    if(res){
+      this.getList();
+    } 
+  
+  }
+
+  onEdit(element: any) {
+    this.router.navigate(['admin/settings/campus/form'], {
+      queryParams: { id: element.id }
+    });
+  }
+}

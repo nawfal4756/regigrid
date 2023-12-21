@@ -1,0 +1,81 @@
+<!-- <mat-sidenav-container class="example-container " autosize> -->
+    <mat-sidenav
+      #sidenav
+      class="example-sidenav"
+      mode="side"
+      [opened]="isSidenavOpened"
+      (mouseenter)="mouseenter()"
+      (mouseleave)="mouseleave()"
+    >
+      <mat-nav-list>
+        <mat-list-item (click)="showSubmenu = !showSubmenu" class="parent justify-content-center align-items-center">
+          <div class="d-flex align-items-center">
+            <mat-icon class="custom-icon-size ml-auto">settings</mat-icon>
+            <span class="ml-5" *ngIf="isExpanded || isShowing">Settings</span>
+            <mat-icon class="menu-button  ml-auto" [ngClass]="{'rotated': showSubmenu}" *ngIf="isExpanded || isShowing">expand_more</mat-icon>
+          </div>
+        </mat-list-item>
+        
+        <div
+          class="submenu "
+          [ngClass]="{'expanded' : showSubmenu}"
+          *ngIf="isShowing || isExpanded"
+        >
+          <mat-list-item (click)="BatchClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">school</mat-icon>  Batch</span>
+          </mat-list-item>
+          <mat-list-item (click)="CampusClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">table_chart</mat-icon>  Campus</span>
+          </mat-list-item>
+          <mat-list-item (click)="CityClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">location_city</mat-icon>  City</span>
+          </mat-list-item>
+          <mat-list-item (click)="CourseClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">subject</mat-icon>  Course</span>
+          </mat-list-item>
+          <mat-list-item (click)="StudentClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">face</mat-icon>  Student</span>
+          </mat-list-item>
+          <mat-list-item  (click)="TeacherClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">group</mat-icon>  Teacher</span>
+          </mat-list-item>
+          <mat-list-item  (click)="VenueClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">add_location</mat-icon>  Venue</span>
+          </mat-list-item>
+          <mat-list-item (click)="DayClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">calendar_today</mat-icon>  Day</span>
+          </mat-list-item>
+          <mat-list-item (click)="DomainClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">domain</mat-icon>  Domain</span>
+          </mat-list-item>
+          <mat-list-item (click)="RolesClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">group_work</mat-icon>  Roles</span>
+          </mat-list-item>
+          <mat-list-item (click)="SlotClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">library_books</mat-icon>  Slot</span>
+          </mat-list-item>
+        
+          <!-- <mat-list-item
+            (click)="showSubSubMenu = !showSubSubMenu"
+            class="parent"
+          >
+            <span class="full-width" *ngIf="isExpanded || isShowing"
+              >Nested Menu</span
+            >
+            
+          </mat-list-item> -->
+          <!-- <div
+            class="submenu"
+            [ngClass]="{'expanded' : showSubSubMenu}"
+            *ngIf="isShowing || isExpanded"
+          >
+            <mat-list-item>SubSubmenu Item 1</mat-list-item>
+            <mat-list-item>SubSubmenu Item 2</mat-list-item>
+          </div> -->
+        </div>
+      </mat-nav-list>
+      <mat-nav-list> </mat-nav-list>
+    </mat-sidenav>
+  
+    <!-- <div class="example-sidenav-content">Main content that resizes properly</div> -->
+  <!-- </mat-sidenav-container> -->
