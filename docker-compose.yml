@@ -1,16 +1,16 @@
-version: "3"
+version: "3.7"
 services:
-  database:
-    image: postgres
-    restart: always
-    environment:
-      POSTGRES_PASSWORD: password
-      POSTGRES_USER: user
-      POSTGRES_DB: regigrid
-    ports:
-      - 5432:5432
-    volumes:
-      - db:/var/lib/postgresql/data
+  # database:
+  #   image: postgres
+  #   restart: always
+  #   environment:
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_USER: user
+  #     POSTGRES_DB: regigrid
+  #   ports:
+  #     - 5432:5432
+  #   volumes:
+  #     - db:/var/lib/postgresql/data
 
   redis:
     image: redis
@@ -18,19 +18,31 @@ services:
     ports:
       - 6379:6379
 
-  # application:
-  #   build: .
-  #   image: 192.168.100.20:5000/regigrid/application:latest
-  #   restart: always
-  #   env_file:
-  #     - .env.production
-  #   ports:
-  #     - 3000:3000
-  #     - 4200:4200
-  #   depends_on:
-  #     - database
-  #     - redis
-  #   links:
-  #     - redis
-volumes:
-  db:
+  api:
+    build: .
+    image: 192.168.100.20:5000/regigrid/application-api:latest
+    restart: always
+    env_file:
+      - .env.production
+    ports:
+      - 3000:3000
+    depends_on:
+      # - database
+      - redis
+    links:
+      - redis
+
+  web:
+    build: .
+    image: 192.168.100.20:5000/regigrid/application-web:latest
+    restart: always
+    env_file:
+      - .env.production
+    ports:
+      - 8080:80
+    depends_on:
+      - api
+    links:
+      - api
+# volumes:
+#   db:

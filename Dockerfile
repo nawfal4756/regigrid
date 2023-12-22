@@ -7,12 +7,13 @@ RUN npm run build
 
 FROM node:18.18.2-slim AS API
 
-COPY --from=build /app/apps/api/dist /app
+RUN apt-get update && apt-get -y install openssl
+COPY --from=build /app /app
 WORKDIR /app
 EXPOSE 3000
-ENTRYPOINT ["npm", "run", "start"]
+ENTRYPOINT ["node", "/app/apps/api/dist/main"]
 
 FROM nginx:stable AS WEB
 
-COPY --from=build /app/apps/web/dist /usr/share/nginx/html
+COPY --from=build /app/apps/web/dist/web /usr/share/nginx/html
 EXPOSE 80
