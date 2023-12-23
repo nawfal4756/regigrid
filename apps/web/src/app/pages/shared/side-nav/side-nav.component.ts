@@ -85,4 +85,8 @@ export class SideNavComponent {
   SlotClicked(){
     this.router.navigate(['admin/settings/slot']);
   }
+
+  StudyPlanClicked(){
+    this.router.navigate(['admin/settings/studyPlan']);
+  }
 }

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CourseModel } from 'types';
+import { CourseModel, StudyPlanModel } from 'types';
 import { TeacherModel } from 'types';
 import { DayModel } from 'types';
 import { RolesModel } from 'types';
@@ -179,6 +179,21 @@ export class AdminMappingService {
     }
 
     return isSlot;
+  }
+
+  mapStudyPlan (res:any):StudyPlanModel{
+    const resData= res? res : null ;
+    const isStudyPlan = new StudyPlanModel();
+    if(res){
+      isStudyPlan.id= resData.id ? resData.id : null ;
+      isStudyPlan.shortForm= resData.shortForm ? resData.shortForm : null ;
+      isStudyPlan.batchId= resData.batchId ? resData.batchId : null ;
+      isStudyPlan.minCreditHours= resData.minCreditHours ? resData.minCreditHours : null ;
+      isStudyPlan.batch = resData.batch ? resData.batch : null;
+      isStudyPlan.domain = resData.domain ? resData.domain : null;
+    }
+
+    return isStudyPlan;
   }
 
 }

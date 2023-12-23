@@ -1,0 +1,48 @@
+<div class="container">
+<div class="row justify-content-end mt-5">
+  <div class="col">
+    <h2>Semester No. {{semesterId}}</h2>
+  </div>
+  <div class="col d-flex justify-content-end">
+    <button mat-raised-button (click)="openDialog()" color="primary">Add Course</button>
+  </div>
+</div>
+
+<table mat-table [dataSource]="studyPlanCourseList" class="mat-elevation-z8 mb-5">
+<!-- Position Column -->
+<ng-container *ngFor="let element of studyPlanCourseList" matColumnDef="courseCode">
+  <th mat-header-cell *matHeaderCellDef> Course Code </th>
+  <td mat-cell *matCellDef> {{element?.course.code ? element?.course.code : "N/A" }} </td>
+</ng-container>
+
+<ng-container *ngFor="let element of studyPlanCourseList" matColumnDef="courseName">
+  <th mat-header-cell *matHeaderCellDef> Course Name </th>
+  <td mat-cell *matCellDef> {{element?.course.name ? element?.course.name : "N/A" }} </td>
+</ng-container>
+
+<ng-container *ngFor="let element of studyPlanCourseList" matColumnDef="creditHours">
+  <th mat-header-cell *matHeaderCellDef> Credit Hours </th>
+  <td mat-cell *matCellDef> {{element?.course.creditHours ? element?.course.creditHours : "N/A" }} </td>
+</ng-container>
+
+<ng-container *ngFor="let element of studyPlanCourseList" matColumnDef="courseType">
+  <th mat-header-cell *matHeaderCellDef> Type </th>
+  <td mat-cell *matCellDef> {{element?.course.courseType ? element?.course.courseType : "N/A" }} </td>
+</ng-container>
+
+<ng-container *ngFor="let element of studyPlanCourseList" matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef> Actions </th>
+  <td mat-cell *matCellDef> 
+    <button mat-raised-button class="bg-danger"  (click)="onDelete(element)"><mat-icon>delete_outline</mat-icon>  Delete</button>
+  </td>
+</ng-container>
+
+<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+<!-- Row shown when there is no matching data. -->
+<tr class="mat-row" *matNoDataRow>
+  <td class="mat-cell" colspan="4">No data found!</td>
+</tr>
+  </table>
+</div>

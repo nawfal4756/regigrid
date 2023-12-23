@@ -1,0 +1,43 @@
+<div class="container mb-5">
+<h2> Add New Study Plan </h2>
+<form [formGroup]="studyPlanForm" (ngSubmit)="onSubmit()" class="row mt-5">
+
+    <div class="row">
+        <mat-form-field class="col-4" >
+            <mat-label>Select Domain</mat-label>
+            <mat-select formControlName="shortForm" required [disabled]="isEditMode">
+                <mat-option *ngFor="let domain of domainList.data" [value]="domain.shortForm">{{domain.shortForm}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+        <mat-form-field class="col-4" >
+            <mat-label>Select Batch</mat-label>
+            <mat-select formControlName="batchId" required [disabled]="isEditMode">
+                <mat-option *ngFor="let batch of batchList.data" [value]="batch.id">{{batch.name}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+        <mat-form-field class="col-4 ">
+            <mat-label>Minimum Credit Hours</mat-label>
+            <input type="number" [value]="studyPlanDetails?.minCreditHours" matInput id="minCreditHours" name="minCreditHours" formControlName="minCreditHours" required>
+        </mat-form-field>      
+    </div>
+  
+    <p>
+      <button mat-raised-button color="primary" type="submit" [disabled]="studyPlanForm.invalid">Submit</button>
+    </p>
+  
+</form>
+</div>
+
+<div *ngIf="isEditMode" class="container mt-5">
+    <app-semester-dynamic-table *ngFor="let i of [].constructor(numberOfSemesters); let semesterId = index"
+    [semesterId]="semesterId+1"
+    [studyPlanId] = "studyPlanDetails.id">
+</app-semester-dynamic-table>
+</div>
+

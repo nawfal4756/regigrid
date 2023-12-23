@@ -436,4 +436,62 @@ export class AdminService {
 
     return this._http.put(`/api/admin/course/${code}`, body).pipe().toPromise();                                                                          
   }
+
+  //study Plan
+  async getStudyPlanById(id:number): Promise<any> {
+    if(id){
+      return this._http.get(`/api/admin/studyPlan/${id}`).pipe().toPromise();
+    }
+    return null ; 
+  }
+
+  async addStudyPlan(shortForm: string, batchId: number , minCreditHours: number): Promise <any>
+  {
+    let body ={
+      shortForm: shortForm ? shortForm : null,
+      batchId: batchId ? batchId : null , 
+      minCreditHours: minCreditHours ? minCreditHours : null
+    }
+    return this._http.post("/api/admin/studyplan", body).pipe().toPromise();
+  }
+
+  async updateStudyPlan(id: number, shortForm: string, batchId: number , minCreditHours: number): Promise <any>{
+    
+    let body ={
+      id: id ? id : null,
+      shortForm: shortForm ? shortForm : null,
+      batchId: batchId ? batchId : null , 
+      minCreditHours: minCreditHours ? minCreditHours : null 
+    }
+
+    return this._http.put(`/api/admin/studyplan/${id}`, body).pipe().toPromise();                                                                          
+  }
+
+  async deleteStudyPlan (id: number): Promise <any>{
+    return this._http.delete(`/api/admin/studyplan/${id}`).pipe().toPromise();
+  }
+
+  async getStudyPlan(): Promise<any> {
+    return this._http.get("/api/admin/studyplan").pipe().toPromise();
+  }
+
+  //Study Plan Course
+  async getStudyPlanCourse(studyPlanId: number): Promise <any>{
+    if(studyPlanId){
+    return this._http.get(`/api/admin/studyplancourse/${studyPlanId}`).pipe().toPromise();
+  }
+  return null ;
 }
+
+async addStudyPlanCourse(semesterId: number, studyPlanId: number, courseId: string): Promise <any>
+{
+  let body ={
+    semesterNumber: semesterId ? semesterId : null,
+    studyPlanId: studyPlanId ? studyPlanId : null , 
+    courseId: courseId ? courseId : null
+  }
+  return this._http.post("/api/admin/studyplancourse", body).pipe().toPromise();
+}
+}
+
+//Study Plan Course
