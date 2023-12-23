@@ -16,4 +16,5 @@ ENTRYPOINT ["node", "/app/apps/api/dist/main"]
 FROM nginx:stable AS WEB
 
 COPY --from=build /app/apps/web/dist/web /usr/share/nginx/html
+COPY /nginx.conf  /etc/nginx/conf.d/default.conf
 EXPOSE 80
