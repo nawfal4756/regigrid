@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   Delete,
   Get,
@@ -49,7 +50,7 @@ export class StudyPlanCourseController {
   @Post('')
   @ApiResponse({ status: 201, type: StudyPlanCourseEntity })
   @ApiBody({ type: StudyPlanCourseDTO })
-  async add(data: StudyPlanCourseDTO) {
+  async add(@Body() data: StudyPlanCourseDTO) {
     return new StudyPlanCourseEntity(
       await this._studyPlanCourseService.add(data),
     );
