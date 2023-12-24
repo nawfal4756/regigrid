@@ -2,7 +2,8 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
@@ -44,12 +45,13 @@ model City {
 }
 
 model Domain {
-  shortForm String      @id
+  shortForm String           @id
   name      String
   sections  Section[]
   studyPlan StudyPlan[]
-  createdAt DateTime    @default(now())
-  updatedAt DateTime?   @updatedAt
+  courses   CourseSemester[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime?        @updatedAt
 }
 
 model Student {
@@ -119,6 +121,8 @@ model CourseSemester {
   semester   Semester  @relation(fields: [semesterId], references: [id])
   campusId   Int
   campus     Campus    @relation(fields: [campusId], references: [id])
+  domainId   String
+  domain     Domain    @relation(fields: [domainId], references: [shortForm])
   createdAt  DateTime  @default(now())
   updatedAt  DateTime? @updatedAt
 

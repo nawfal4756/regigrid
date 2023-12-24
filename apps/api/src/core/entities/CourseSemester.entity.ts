@@ -4,6 +4,7 @@ import { CourseSemesterModel } from 'types';
 import { CourseEntity } from './Course.entity';
 import { SemesterEntity } from './Semester.entity';
 import { CampusEntity } from './Campus.entity';
+import { DomainEntity } from './Domain.entity';
 
 export class CourseSemesterEntity implements CourseSemesterModel {
   @ApiProperty()
@@ -23,6 +24,12 @@ export class CourseSemesterEntity implements CourseSemesterModel {
 
   @ApiProperty()
   campus?: CampusEntity = null;
+
+  @ApiProperty()
+  domainId: string = null;
+
+  @ApiProperty()
+  domain?: DomainEntity = null;
 
   @Exclude()
   createdAt: Date = null;

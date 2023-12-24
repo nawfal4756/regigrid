@@ -11,4 +11,9 @@ export class StudyPlanDTO {
   @IsNumber()
   @IsNotEmpty()
   batchId: number = null;
+
+  @ApiProperty()
+  @IsNumber()
+  @IsNotEmpty()
+  minCreditHours: number = null;
 }
