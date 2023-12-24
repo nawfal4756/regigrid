@@ -11,11 +11,12 @@ export class CourseSemesterService {
     private _semesterRepo: SemesterRepository,
   ) {}
 
-  async getAll(user: Admin) {
+  async getAll(user: Admin, domainShortForm: string) {
     const courseRegistration = new CourseSemesterDTO();
     const semester = await this._semesterRepo.getActiveSemester();
     courseRegistration.semesterId = semester.id;
     courseRegistration.campusId = user?.campusId;
+    courseRegistration.domainId = domainShortForm;
     if (!courseRegistration.semesterId || !courseRegistration.campusId) {
       throw new BadRequestException('Semester or Campus not found');
     }

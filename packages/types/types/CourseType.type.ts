@@ -1,4 +1,3 @@
-export enum CourseType {
-  Core = 'Core',
-  Elective = 'Elective',
-}
+import { CourseType } from '@prisma/client';
+
+export type CourseTypes = CourseType;

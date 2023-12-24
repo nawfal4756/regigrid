@@ -54,13 +54,29 @@
           <mat-list-item (click)="SlotClicked()" class="d-flex flex-row align-items-center">
             <span ><mat-icon class="size">library_books</mat-icon>  Slot</span>
           </mat-list-item>
-          <mat-list-item (click)="CourseSelectionClicked()" class="d-flex flex-row align-items-center">
-            <span ><mat-icon class="size">group_work</mat-icon> Course Selection</span>
+          <mat-list-item (click)="StudyPlanClicked()" class="d-flex flex-row align-items-center">
+            <span ><mat-icon class="size">assignment</mat-icon>  Study Plan</span>
           </mat-list-item>
-          
+          <!-- <mat-list-item
+            (click)="showSubSubMenu = !showSubSubMenu"
+            class="parent"
+          >
+            <span class="full-width" *ngIf="isExpanded || isShowing"
+              >Nested Menu</span
+            >
+            
+          </mat-list-item> -->
+          <!-- <div
+            class="submenu"
+            [ngClass]="{'expanded' : showSubSubMenu}"
+            *ngIf="isShowing || isExpanded"
+          >
+            <mat-list-item>SubSubmenu Item 1</mat-list-item>
+            <mat-list-item>SubSubmenu Item 2</mat-list-item>
+          </div> -->
         </div>
       </mat-nav-list>
-      <mat-nav-list> </mat-nav-list>
+      <mat-nav-list></mat-nav-list>
     </mat-sidenav>
   
     <!-- <div class="example-sidenav-content">Main content that resizes properly</div> -->

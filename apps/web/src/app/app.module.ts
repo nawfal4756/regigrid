@@ -21,14 +21,15 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import {MatDatepickerModule} from '@angular/material/datepicker';
-import {MatNativeDateModule} from '@angular/material/core';
-import {MatDialog,MatDialogRef,MatDialogActions,MatDialogClose,MatDialogTitle,MatDialogContent} from '@angular/material/dialog';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
 import { ToolbarComponent } from './pages/admin/toolbar/toolbar.component';
-import { SideNavComponent } from './pages/admin/side-nav/side-nav.component';
+import { SideNavComponent } from './pages/shared/side-nav/side-nav.component';
 import { ReactiveFormComponent } from './pages/admin/reactive-form/reactive-form.component';
 import { ToolbarMenuComponent } from './pages/admin/toolbar-menu/toolbar-menu.component';
 import { BatchFormComponent } from './pages/admin/settings/batch/batch-form/batch-form.component';
@@ -54,14 +55,22 @@ import { TeacherFormComponent } from './pages/admin/settings/teacher/teacher-for
 import { TeacherListComponent } from './pages/admin/settings/teacher/teacher-list/teacher-list.component';
 import { VenueFormComponent } from './pages/admin/settings/venue/venue-form/venue-form.component';
 import { VenueListComponent } from './pages/admin/settings/venue/venue-list/venue-list.component';
-import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
+import { RegisterCoursesComponent } from './pages/course_registration/register-courses/register-courses.component';
+import { StudyPlanFormComponent } from './pages/admin/settings/studyPlan/study-plan-form/study-plan-form.component';
+import { StudyPlanListComponent } from './pages/admin/settings/studyPlan/study-plan-list/study-plan-list.component';import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
 //Services
 import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
-
 // nebula
-import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepickerModule } from '@nebular/theme';
-import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
+import {
+  NbThemeModule,
+  NbLayoutModule,
+  NbCardModule,
+  NbInputModule,
+  NbTimepickerModule,
+} from '@nebular/theme';
+import { SemesterDynamicTableComponent } from './pages/admin/settings/studyPlan/semester-dynamic-table/semester-dynamic-table.component';
+import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
 
 
 @NgModule({
@@ -95,6 +104,11 @@ import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/cour
     TeacherListComponent,
     VenueFormComponent,
     VenueListComponent,
+    RegisterCoursesComponent,
+    StudyPlanFormComponent,
+    StudyPlanListComponent,
+    SemesterDynamicTableComponent,
+    AddStudyPlanCourseDialogueComponent,
     CourseSelectionDialogueBoxComponent,
     CourseSelectListComponent
   ],
@@ -123,21 +137,15 @@ import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/cour
     MatListModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    // MatDialog,
-    // MatDialogRef,
-    // MatDialogActions,
-    // MatDialogClose,
-    // MatDialogActions,
-    // MatDialogTitle,
-    // MatDialogContent,
-
+    MatDialogModule,
+    MatAutocompleteModule,
 
     // nebular
     NbThemeModule,
     NbTimepickerModule,
     NbCardModule,
     NbLayoutModule,
-    NbInputModule
+    NbInputModule,
   ],
   providers: [EnvServiceProvider],
   bootstrap: [AppComponent],

@@ -10,7 +10,13 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiOAuth2,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
 import { AdminType } from 'types';
@@ -18,10 +24,10 @@ import { StudyPlanService } from './study-plan.service';
 import { StudyPlanDTO, StudyPlanEntity } from 'src/core';
 
 @Controller('studyplan')
-@UseGuards(AdminAccessGuard)
-@AdminAccess([AdminType.AdminRights])
+// @UseGuards(AdminAccessGuard)
+// @AdminAccess([AdminType.AdminRights])
 @ApiTags('Study Plan')
-@ApiOAuth2(['email', 'profile'])
+// @ApiOAuth2(['email', 'profile'])
 export class StudyPlanController {
   constructor(private _studyPlanService: StudyPlanService) {}
 
@@ -44,12 +50,14 @@ export class StudyPlanController {
 
   @Post('')
   @ApiResponse({ status: 200, type: StudyPlanEntity })
-  async add(data: StudyPlanDTO) {
+  @ApiBody({ type: StudyPlanDTO })
+  async add(@Body() data: StudyPlanDTO) {
     return new StudyPlanEntity(await this._studyPlanService.add(data));
   }
 
   @Put(':id')
   @ApiParam({ name: 'id', type: Number })
+  @ApiBody({ type: StudyPlanDTO })
   @ApiResponse({ status: 200, type: StudyPlanEntity })
   async update(
     @Param('id', ParseIntPipe) id: number,

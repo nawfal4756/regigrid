@@ -12,6 +12,7 @@
     "dev": "docker-compose up -d && turbo run dev",
     "build": "cd apps/api && npx prisma generate && cd ../.. && turbo run build",
     "build:local": "turbo run build",
+    "build:docker": "docker build . --tag 192.168.100.20:5000/regigrid/application-api --target=API && docker build . --tag 192.168.100.20:5000/regigrid/application-web --target=WEB && docker push 192.168.100.20:5000/regigrid/application-api && docker push 192.168.100.20:5000/regigrid/application-web",
     "migrate": "cd apps/api && npx prisma migrate dev",
     "start:debug": "cd apps/api && npm run start:debug",
     "start:api": "cd apps/api && npm run dev",
