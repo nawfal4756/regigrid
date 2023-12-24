@@ -11,6 +11,9 @@ export class StudyPlanCourseRepository {
       where: {
         studyPlanId,
       },
+      include: {
+        course: true,
+      },
     });
   }
 
@@ -28,6 +31,17 @@ export class StudyPlanCourseRepository {
         studyPlanId_courseId: {
           studyPlanId,
           courseId,
+        },
+      },
+    });
+  }
+
+  deleteMany(studyPlanId: number, courseIds: string[]) {
+    return this.prisma.studyPlanCourse.deleteMany({
+      where: {
+        studyPlanId,
+        courseId: {
+          in: courseIds,
         },
       },
     });

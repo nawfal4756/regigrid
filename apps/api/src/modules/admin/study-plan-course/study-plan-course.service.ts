@@ -21,4 +21,8 @@ export class StudyPlanCourseService {
   delete(studyPlanId: number, courseId: string) {
     return this._studyPlanCourseRepo.delete(studyPlanId, courseId);
   }
+
+  deleteMany(studyPlanId: number, courseIds: string[]) {
+    return this._studyPlanCourseRepo.deleteMany(studyPlanId, courseIds);
+  }
 }

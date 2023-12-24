@@ -7,12 +7,14 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import {
   ApiBody,
   ApiOAuth2,
   ApiParam,
+  ApiQuery,
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
@@ -66,6 +68,20 @@ export class StudyPlanCourseController {
   ) {
     return new StudyPlanCourseEntity(
       await this._studyPlanCourseService.delete(studyPlanId, courseId),
+    );
+  }
+
+  @Delete('studyplan/:studyPlanId')
+  @ApiParam({ name: 'studyPlanId', type: Number })
+  @ApiQuery({ name: 'courseIds', type: [String] })
+  @ApiResponse({ status: 200, type: StudyPlanCourseEntity })
+  async deleteMany(
+    @Param('studyPlanId', ParseIntPipe) studyPlanId: number,
+    @Query('courseIds') courseIds: string[],
+  ) {
+    return await this._studyPlanCourseService.deleteMany(
+      studyPlanId,
+      courseIds,
     );
   }
 }
