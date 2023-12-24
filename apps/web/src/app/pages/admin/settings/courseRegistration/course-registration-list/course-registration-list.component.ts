@@ -1,0 +1,64 @@
+import { Component } from '@angular/core';
+import {MatTableDataSource} from '@angular/material/table';
+import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CourseModel } from 'types';
+
+
+@Component({
+  selector: 'app-course-registration-list',
+  templateUrl: './course-registration-list.component.html',
+  styleUrls: ['./course-registration-list.component.scss']
+})
+export class CourseRegistrationListComponent {
+  displayedColumns: string[] = ['position','code', 'name','description','creditHours','courseType','actions'];
+  coursesList: MatTableDataSource<CourseModel>;
+  count: number = 1; // Start from 1 or any initial count
+
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) {
+    this.coursesList = new MatTableDataSource<CourseModel>();
+  }
+
+  async ngOnInit() {
+    await this.getList();
+  }
+
+  async getList() {
+    const res = await this._admin.getCourses();
+    if (res) {
+      const tempCourse: CourseModel[] = res.map(item => this._mapping.mapCourse(item));
+      this.coursesList.data = tempCourse;
+    }
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.coursesList.filter = filterValue.trim().toLowerCase();
+  }
+
+  AddNew(){
+    this.router.navigate(['admin/settings/course/form']);
+  }
+
+  async onDelete(element: any) {
+    console.log(element);
+    const res= await this._admin.deleteCourse(element.code);
+    if(res){
+      this.getList();
+    }
+  }
+
+  onEnroll(element: any) {
+    
+  }
+}

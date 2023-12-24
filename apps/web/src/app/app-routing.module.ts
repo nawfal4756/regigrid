@@ -31,6 +31,7 @@ import { StudyPlanFormComponent } from './pages/admin/settings/studyPlan/study-p
 import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
 import { SemesterListComponent } from './pages/admin/settings/semester/semester-list/semester-list.component';
 import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
+import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
 
 const routes: Routes = [
   {path: 'login', component: LoginComponent},
@@ -51,6 +52,7 @@ const routes: Routes = [
   {path:'admin/settings/semester' , component:SemesterListComponent},
   {path:'admin/settings/studyPlan' , component:StudyPlanListComponent},
   {path:'admin/settings/courseSelect', component:CourseSelectListComponent},
+  {path:'admin/settings/courseRegistration' , component:CourseRegistrationListComponent},
 
   // form routes 
   {path:'admin/settings/batch/form' , component:BatchFormComponent},

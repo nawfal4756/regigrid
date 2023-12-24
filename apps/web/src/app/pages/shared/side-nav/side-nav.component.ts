@@ -44,6 +44,10 @@ export class SideNavComponent {
     this.router.navigate(['admin/settings/courseSelect']);
   }
 
+  SelectCourseRegistrationClicked(){
+    this.router.navigate(['admin/settings/courseRegistration']);
+  }
+
   BatchClicked(){
     // console.log('Batch Clicked');
     this.router.navigate(['admin/settings/batch']);

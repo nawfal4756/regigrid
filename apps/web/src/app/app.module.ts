@@ -74,6 +74,7 @@ import { SemesterDynamicTableComponent } from './pages/admin/settings/studyPlan/
 import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
 import { SemesterListComponent } from './pages/admin/settings/semester/semester-list/semester-list.component';
 import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
+import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
 
 
 @NgModule({
@@ -115,7 +116,8 @@ import { SemesterFormComponent } from './pages/admin/settings/semester/semester-
     CourseSelectionDialogueBoxComponent,
     CourseSelectListComponent,
     SemesterListComponent,
-    SemesterFormComponent
+    SemesterFormComponent,
+    CourseRegistrationListComponent
   ],
 
   imports: [
