@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { BatchModel, DomainModel, StudyPlanCourseModel } from 'types';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -25,6 +25,7 @@ export class StudyPlanFormComponent {
     private router: Router,
     private _admin: AdminService,
     private _mapping: AdminMappingService,
+    private _cdr: ChangeDetectorRef,
   ) {
     this.domainList = new MatTableDataSource<DomainModel>();
     this.batchList = new MatTableDataSource<BatchModel>();
@@ -75,6 +76,8 @@ export class StudyPlanFormComponent {
         console.log(this.studyPlanCourses);
         this.isEditMode = true;
         console.log(this.isEditMode);
+        this._admin.updatedValue.emit();
+        this._cdr.detectChanges();
       }
     } catch (error) {
       console.error('Error fetching study plan details:', error);

@@ -1,4 +1,12 @@
-import { Component, EventEmitter, Input, Output, Type } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  SimpleChanges,
+  Type,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AddStudyPlanCourseDialogueComponent } from '../add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';
 import { MatTableDataSource } from '@angular/material/table';
@@ -30,11 +38,19 @@ export class SemesterDynamicTableComponent {
     public dialog: MatDialog,
     private _admin: AdminService,
     private _mapping: AdminMappingService,
+    private _cdr: ChangeDetectorRef,
   ) {
     this.studyPlanCourseList = new MatTableDataSource<StudyPlanCourseModel>();
   }
 
   ngOnInit() {
+    this.filterData();
+    this._admin.updatedValue.subscribe((value) => {
+      this.filterData();
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
     this.filterData();
   }
 
@@ -60,11 +76,12 @@ export class SemesterDynamicTableComponent {
 
   filterData(): void {
     if (this.studyPlanCourses !== null) {
-      const filteredStudyPlanCourses = this.studyPlanCourses.filter(
+      const filteredStudyPlanCourses = this.studyPlanCourses?.filter(
         (item) => item.semesterNumber == this.semesterId,
       );
+
       this.studyPlanCourseList.data = filteredStudyPlanCourses;
-      console.log(this.studyPlanCourseList);
+      this._cdr.detectChanges();
     }
   }
 
@@ -88,6 +105,7 @@ export class SemesterDynamicTableComponent {
     );
     if (res) {
       console.log('Deleted');
+      this.studyPlanCourseUpdated.emit(Number(this.studyPlanId));
       //this.getList();
     }
   }
