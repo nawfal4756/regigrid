@@ -23,6 +23,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
+import {MatDialog,MatDialogRef,MatDialogActions,MatDialogClose,MatDialogTitle,MatDialogContent} from '@angular/material/dialog';
 
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
@@ -53,14 +54,14 @@ import { TeacherFormComponent } from './pages/admin/settings/teacher/teacher-for
 import { TeacherListComponent } from './pages/admin/settings/teacher/teacher-list/teacher-list.component';
 import { VenueFormComponent } from './pages/admin/settings/venue/venue-form/venue-form.component';
 import { VenueListComponent } from './pages/admin/settings/venue/venue-list/venue-list.component';
-
-
+import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
 //Services
 import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
 
 // nebula
 import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepickerModule } from '@nebular/theme';
+import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
 
 
 @NgModule({
@@ -94,7 +95,8 @@ import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepicke
     TeacherListComponent,
     VenueFormComponent,
     VenueListComponent,
-    
+    CourseSelectionDialogueBoxComponent,
+    CourseSelectListComponent
   ],
 
   imports: [
@@ -121,6 +123,14 @@ import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepicke
     MatListModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    // MatDialog,
+    // MatDialogRef,
+    // MatDialogActions,
+    // MatDialogClose,
+    // MatDialogActions,
+    // MatDialogTitle,
+    // MatDialogContent,
+
 
     // nebular
     NbThemeModule,

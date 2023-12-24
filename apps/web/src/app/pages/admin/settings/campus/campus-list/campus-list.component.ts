@@ -15,7 +15,13 @@ import { CampusModel } from 'types';
 export class CampusListComponent {
   displayedColumns: string[] = ['position', 'name','city','actions'];
   campusList: MatTableDataSource<CampusModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  
   constructor(
     private router: Router,
     private _admin: AdminService,

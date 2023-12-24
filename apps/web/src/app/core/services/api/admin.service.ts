@@ -436,4 +436,17 @@ export class AdminService {
 
     return this._http.put(`/api/admin/course/${code}`, body).pipe().toPromise();                                                                          
   }
+
+
+  // course semester 
+  async getCourseSemester(domainShortForm: string): Promise <any>{
+    if(domainShortForm){
+      return this._http.get(`/api/admin/coursesemester/${domainShortForm}`).pipe().toPromise();
+    }
+    return null ;
+  }
+
+  async deleteCourseSemester (courseCode: string): Promise <any>{
+    return this._http.delete(`/api/admin/coursesemester/${courseCode}`).pipe().toPromise();
+  }
 }

@@ -14,7 +14,12 @@ import { CityModel, VenueModel } from 'types';
 export class VenueListComponent {
   displayedColumns: string[] = ['position', 'name','building','campus','capacity','actions'];
   venueList: MatTableDataSource<VenueModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
   constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService)
   {
     this.venueList= new MatTableDataSource<VenueModel>();

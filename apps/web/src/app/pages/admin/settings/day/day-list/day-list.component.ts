@@ -15,7 +15,13 @@ import { DayModel } from 'types';
 export class DayListComponent {
   displayedColumns: string[] = ['position', 'name','campus','actions'];
   daysList: MatTableDataSource<DayModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  
   constructor(
     private router: Router,
     private _admin: AdminService,

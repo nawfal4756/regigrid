@@ -16,7 +16,12 @@ import { StudentModel } from 'types';
 export class StudentListComponent {
   displayedColumns: string[] = ['position','rollNumber', 'name','email','batch','cgpa','actions'];
   studentsList: MatTableDataSource<StudentModel>
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
   constructor(
     private router: Router,
     private _admin: AdminService,

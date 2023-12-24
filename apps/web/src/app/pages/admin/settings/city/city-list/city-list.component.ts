@@ -17,7 +17,13 @@ import { CityModel } from 'types';
 export class CityListComponent {
   displayedColumns: string[] = ['position', 'name','actions'];
   cityList: MatTableDataSource<CityModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  
   constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService)
   {
     this.cityList= new MatTableDataSource<CityModel>();

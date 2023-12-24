@@ -16,7 +16,12 @@ import { CourseModel } from 'types';
 export class CourseListComponent {
   displayedColumns: string[] = ['position','code', 'name','description','creditHours','courseType','actions'];
   coursesList: MatTableDataSource<CourseModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
 
   constructor(
     private router: Router,

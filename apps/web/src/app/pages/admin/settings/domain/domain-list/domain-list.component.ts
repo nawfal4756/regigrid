@@ -16,7 +16,13 @@ import { DomainModel } from 'types';
 export class DomainListComponent {
   displayedColumns: string[] = ['position', 'domainName','shortform','actions'];
   domainList: MatTableDataSource<DomainModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  
   constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService)
   {
     this.domainList= new MatTableDataSource<DomainModel>();

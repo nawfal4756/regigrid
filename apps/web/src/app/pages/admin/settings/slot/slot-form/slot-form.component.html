@@ -10,28 +10,29 @@
     </div>
     <div class="row">
 
-        <!-- <nb-card size="large">
-            <nb-card-body>
-              <input nbInput
-                     type="text"
-                     [nbTimepicker]="timepicker"/>
-              <nb-timepicker
-                #timepicker="nbTimepicker" twelveHoursFormat></nb-timepicker>
-            </nb-card-body>
-          </nb-card> -->
-        
         <mat-form-field class="col-4">
+            <nb-card size="large">
+                <nb-card-body>
+                <input nbInput
+                    type="text"
+                    [nbTimepicker]="timepicker"/>
+                    <nb-timepicker #timepicker="nbTimepicker" twelveHoursFormat></nb-timepicker>
+                </nb-card-body>
+            </nb-card>
+        </mat-form-field>
+
+        <!-- <mat-form-field class="col-4">
             <mat-label>Choose a date</mat-label>
             <input matInput formControlName="startDate" [matDatepicker]="picker">
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-datepicker #picker startView="year" [startAt]="sdate"></mat-datepicker>
-        </mat-form-field>
+        </mat-form-field> -->
         
         <div class="col-1"></div>
         <mat-form-field class="col-2" >
             <mat-label>Campus </mat-label>
             <mat-select formControlName="campus" required>
-                <mat-option *ngFor="let campus of campuses" [value]="campus">{{campus}}</mat-option>
+                <mat-option *ngFor="let campus of campusList.data" [value]="campus.id">{{campus.name}}</mat-option>
             </mat-select>
         </mat-form-field>
     </div>
@@ -45,7 +46,7 @@
         <mat-form-field class="col-2" >
             <mat-label>Day </mat-label>
             <mat-select formControlName="day" required>
-                <mat-option *ngFor="let day of days" [value]="day">{{day}}</mat-option>
+                <mat-option *ngFor="let day of daysList.data" [value]="day.id">{{day.name}}</mat-option>
             </mat-select>
         </mat-form-field>
 

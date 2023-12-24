@@ -14,7 +14,12 @@ import { RolesModel } from 'types';
 export class RolesListComponent {
   displayedColumns: string[] = ['position', 'name','adminRights','attendanceRights','timetableRights','teacherRecordEditRights','studentRecordEditRights','courseRegistrationRights','timetableRecordsRights','logViewRights','actions'];
   rolesList: MatTableDataSource<RolesModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
   constructor(
     private router: Router,
     private _admin: AdminService,

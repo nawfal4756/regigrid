@@ -17,7 +17,12 @@ import { SlotModel } from 'types';
 export class SlotListComponent {
   displayedColumns: string[] = ['position', 'name','startTime','endTime','campus','day','actions'];
   slotList: MatTableDataSource<SlotModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
   constructor(
     private router: Router,
     private _admin: AdminService,

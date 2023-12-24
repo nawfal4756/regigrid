@@ -26,6 +26,7 @@ import { DayFormComponent } from './pages/admin/settings/day/day-form/day-form.c
 import { DomainFormComponent } from './pages/admin/settings/domain/domain-form/domain-form.component';
 import { RolesFormComponent } from './pages/admin/settings/roles/roles-form/roles-form.component';
 import { SlotFormComponent } from './pages/admin/settings/slot/slot-form/slot-form.component';
+import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
 
 const routes: Routes = [
   {path: 'login', component: LoginComponent},
@@ -43,6 +44,7 @@ const routes: Routes = [
   {path:'admin/settings/domain' , component:DomainListComponent},
   {path:'admin/settings/roles' , component:RolesListComponent},
   {path:'admin/settings/slot' , component:SlotListComponent},
+  {path:'admin/settings/courseSelect', component:CourseSelectListComponent},
 
   // form routes 
   {path:'admin/settings/batch/form' , component:BatchFormComponent},
