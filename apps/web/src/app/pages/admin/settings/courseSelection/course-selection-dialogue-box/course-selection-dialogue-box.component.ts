@@ -34,33 +34,52 @@ export class CourseSelectionDialogueBoxComponent {
     private _mapping: AdminMappingService,
   ) {
     this.courseList = [];
+    
+  }
+
+  private _filterCourses(code: string): CourseModel[] {
+    const filterValue = code.toLowerCase();
+    return this.courseList.filter(
+      (course) =>
+        course.code.toLowerCase().includes(filterValue) ||
+        course.name.toLowerCase().includes(filterValue),
+    );
+  }
+
+  public filterCourses() {
     this.filteredCourses = this.addCourseDialog.controls[
       'courseId'
     ].valueChanges.pipe(
       startWith(''),
-      map((value) => (typeof value === 'string' ? value : value.code)),
+      map((value) =>
+        typeof value === 'string'
+          ? value
+          : value.code || typeof value === 'string'
+          ? value
+          : value.name,
+      ),
       map((code) =>
         code ? this._filterCourses(code) : this.courseList.slice(),
       ),
     );
   }
-
-  private _filterCourses(code: string): CourseModel[] {
-    const filterValue = code.toLowerCase();
-    return this.courseList.filter((course) =>
-      course.code.toLowerCase().includes(filterValue),
-    );
-  }
-
   async ngOnInit() {
+    console.log('initializer');
     await this.getList();
+    this.filterCourses();
   }
 
   addCourseDialog = new FormGroup({
     courseId: new FormControl(),
   });
 
+  public optionSelected(event: any) {
+    this.selectedCourseId = event.option.value;
+    this.addCourseDialog.controls['courseId'].setValue(this.selectedCourseId);
+  }
+
   async getList() {
+    console.log(this.data.studyPlanCourses);
     const res = await this._admin.getCourses();
     if (res) {
       const tempCourse: CourseModel[] = res.map((item) =>
@@ -70,17 +89,17 @@ export class CourseSelectionDialogueBoxComponent {
       this.courseList = this.courseList.filter(
         (course) =>
           !this.data.CourseSemester.some(
-            (Course) => Course.courseId === course.code,
+            (studyPlanCourse) => studyPlanCourse.courseId === course.code,
           ),
       );
     }
 
+    console.log(this.courseList);
   }
-
-  
 
   onCancelClick(): void {
     console.log(this.selectedCourseId);
     this.dialogRef.close();
   }
+
 }
