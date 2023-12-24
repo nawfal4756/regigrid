@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CourseModel, StudyPlanCourseModel, StudyPlanModel } from 'types';
+import { CourseModel, SemesterModel, StudyPlanCourseModel, StudyPlanModel } from 'types';
 import { TeacherModel } from 'types';
 import { DayModel } from 'types';
 import { RolesModel } from 'types';
@@ -231,5 +231,19 @@ export class AdminMappingService {
     }
 
     return isStudyPlanCourse;
+  }
+
+
+  mapSemester(res: any): SemesterModel {
+    const resData = res ? res : null;
+    const sem = new SemesterModel();
+
+    if (res) {
+      sem.id = resData.id ? resData.id : null;
+      sem.name = resData.name ? resData.name : null;
+      sem.active = resData.active ? resData.active : null ;
+    }
+
+    return sem;
   }
 }

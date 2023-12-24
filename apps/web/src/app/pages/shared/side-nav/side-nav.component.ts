@@ -50,6 +50,10 @@ export class SideNavComponent {
 
   }
 
+  SemesterClicked(){
+    this.router.navigate(['admin/settings/semester']);
+  }
+
   CampusClicked(){
     this.router.navigate(['admin/settings/campus']);
   }

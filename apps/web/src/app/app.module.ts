@@ -26,6 +26,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
+
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
 import { ToolbarComponent } from './pages/admin/toolbar/toolbar.component';
@@ -71,6 +72,8 @@ import {
 } from '@nebular/theme';
 import { SemesterDynamicTableComponent } from './pages/admin/settings/studyPlan/semester-dynamic-table/semester-dynamic-table.component';
 import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
+import { SemesterListComponent } from './pages/admin/settings/semester/semester-list/semester-list.component';
+import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
 
 
 @NgModule({
@@ -110,7 +113,9 @@ import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/stud
     SemesterDynamicTableComponent,
     AddStudyPlanCourseDialogueComponent,
     CourseSelectionDialogueBoxComponent,
-    CourseSelectListComponent
+    CourseSelectListComponent,
+    SemesterListComponent,
+    SemesterFormComponent
   ],
 
   imports: [

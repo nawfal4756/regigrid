@@ -29,6 +29,8 @@ import { RolesFormComponent } from './pages/admin/settings/roles/roles-form/role
 import { SlotFormComponent } from './pages/admin/settings/slot/slot-form/slot-form.component';
 import { StudyPlanFormComponent } from './pages/admin/settings/studyPlan/study-plan-form/study-plan-form.component';
 import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
+import { SemesterListComponent } from './pages/admin/settings/semester/semester-list/semester-list.component';
+import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
 
 const routes: Routes = [
   {path: 'login', component: LoginComponent},
@@ -46,6 +48,7 @@ const routes: Routes = [
   {path:'admin/settings/domain' , component:DomainListComponent},
   {path:'admin/settings/roles' , component:RolesListComponent},
   {path:'admin/settings/slot' , component:SlotListComponent},
+  {path:'admin/settings/semester' , component:SemesterListComponent},
   {path:'admin/settings/studyPlan' , component:StudyPlanListComponent},
   {path:'admin/settings/courseSelect', component:CourseSelectListComponent},
 
@@ -61,6 +64,7 @@ const routes: Routes = [
   {path:'admin/settings/domain/form' , component:DomainFormComponent},
   {path:'admin/settings/roles/form' , component:RolesFormComponent},
   {path:'admin/settings/slot/form' , component:SlotFormComponent},
+  {path:'admin/settings/semester/form' , component:SemesterFormComponent},
   {path:'admin/settings/studyPlan/form' , component:StudyPlanFormComponent},
 ];
 

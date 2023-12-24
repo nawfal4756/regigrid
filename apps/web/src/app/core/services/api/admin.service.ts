@@ -603,6 +603,39 @@ export class AdminService {
     };
     return this._http.post('/api/admin/coursesemester', body).pipe().toPromise();
   }
+
+
+  // semester 
+  async getSemester(): Promise<any> {
+    return this._http.get('/api/admin/semester').pipe().toPromise();
+  }
+
+  async getSemesterById(id: number): Promise<any> {
+    if (id) {
+      return this._http.get(`/api/admin/semester/${id}`).pipe().toPromise();
+    }
+    return null;
+  }
+
+  async addSemester(name: string , active: boolean ): Promise<any> {
+    let body = {
+      name: name ? name : null,
+      active: active ? active : false
+    };
+    return this._http.post('/api/admin/semester', body).pipe().toPromise();
+  }
+
+  async deleteSemester(id: number): Promise<any> {
+    return this._http.delete(`/api/admin/semester/${id}`).pipe().toPromise();
+  }
+
+  async updateSemester(id:number ,name: string , active: boolean ): Promise<any> {
+    let body = {
+      name: name ? name : null,
+      active : active ? active : false ,
+    };
+
+    return this._http.put(`/api/admin/semester/${id}`, body).pipe().toPromise();
+  }
 }
 
-//Study Plan Course
