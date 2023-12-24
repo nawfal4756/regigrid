@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output, Type } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AddStudyPlanCourseDialogueComponent } from '../add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';
 import { MatTableDataSource } from '@angular/material/table';
@@ -9,63 +9,86 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 @Component({
   selector: 'app-semester-dynamic-table',
   templateUrl: './semester-dynamic-table.component.html',
-  styleUrls: ['./semester-dynamic-table.component.scss']
+  styleUrls: ['./semester-dynamic-table.component.scss'],
 })
 export class SemesterDynamicTableComponent {
   courseId: string;
-  //displayedColumns: string[] = ['courseCode', 'courseName', 'creditHours', 'courseType', 'actions'];
-  displayedColumns: string[] = [];
+  studyPlanCourseList: MatTableDataSource<StudyPlanCourseModel>;
+  //displayedColumns: string[] = [
+  //'courseCode',
+  //'courseName',
+  //'creditHours',
+  //'courseType',
+  // 'actions',
+  //];
   @Input() semesterId: number;
+  @Input() studyPlanCourses: StudyPlanCourseModel[];
   @Input() studyPlanId: number;
-  @Input() studyPlanCourseList: any = [];
+  @Output() studyPlanCourseUpdated = new EventEmitter();
 
-  constructor(public dialog: MatDialog,
+  constructor(
+    public dialog: MatDialog,
     private _admin: AdminService,
-    private _mapping: AdminMappingService
-    ) {
-  
+    private _mapping: AdminMappingService,
+  ) {
+    this.studyPlanCourseList = new MatTableDataSource<StudyPlanCourseModel>();
   }
 
-  ngOnInit(){
-    this.getList();
-  }
-
-  async getList(){
-    const res = await this._admin.getStudyPlanCourse(this.studyPlanId);
-    console.log(res);
-    if (res) {
-      this.studyPlanCourseList = res;
-    }
-    console.log(this.studyPlanCourseList);
+  ngOnInit() {
+    this.filterData();
   }
 
   openDialog(): void {
     const dialogRef = this.dialog.open(AddStudyPlanCourseDialogueComponent, {
-      data: {courseId: this.courseId},
+      data: {
+        courseId: this.courseId,
+        studyPlanCourses: this.studyPlanCourses,
+      },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       console.log('The dialog was closed');
-      this.courseId = result;
-      this.AddNewStudyPlanCourse();
-      console.log(this.courseId);
+      console.log(result);
+      if (result !== undefined) {
+        this.courseId = result;
+        this.AddNewStudyPlanCourse();
+        console.log(this.courseId);
+        console.log(this.studyPlanId);
+      }
     });
   }
 
-  async AddNewStudyPlanCourse()
-  {
-    const res = await this._admin.addStudyPlanCourse(this.semesterId,this.studyPlanId, this.courseId);
-      if(res){
-        //this.router.navigate(['admin/settings/studyPlan']);
-      }
+  filterData(): void {
+    if (this.studyPlanCourses !== null) {
+      const filteredStudyPlanCourses = this.studyPlanCourses.filter(
+        (item) => item.semesterNumber == this.semesterId,
+      );
+      this.studyPlanCourseList.data = filteredStudyPlanCourses;
+      console.log(this.studyPlanCourseList);
+    }
   }
-  
+
+  async AddNewStudyPlanCourse() {
+    const res = await this._admin.addStudyPlanCourse(
+      this.semesterId,
+      Number(this.studyPlanId),
+      this.courseId,
+    );
+    if (res) {
+      console.log('Completed');
+      this.studyPlanCourseUpdated.emit(Number(this.studyPlanId));
+      //this.router.navigate(['admin/settings/studyPlan']);
+    }
+  }
+
   async onDelete(element: any) {
-    console.log(element);
-    //const res= await this._admin.deleteStudyPlan(element.id);
-    //if(res){
-    //  this.getList();
-    //} 
-  
+    const res = await this._admin.deleteStudyPlanCourse(
+      element.studyPlanId,
+      element.courseId,
+    );
+    if (res) {
+      console.log('Deleted');
+      //this.getList();
+    }
   }
 }

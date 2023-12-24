@@ -1,13 +1,42 @@
-<h1 mat-dialog-title>Select the Course</h1>
+<!--<h1 mat-dialog-title>Select the Course</h1>
 <div mat-dialog-content [formGroup] = "addCourseDialog">
   <mat-form-field>
     <mat-select formControlName="courseId" [(ngModel)]="selectedCourseId" required>
-        <mat-option *ngFor="let course of courseList.data" [value]="course.code">{{course.code}} "-" {{course.name}}</mat-option>
+        <mat-option *ngFor="let course of courseList" [value]="course.code">{{course.code}} "-" {{course.name}}</mat-option>
     </mat-select>
   </mat-form-field>
 </div>
 <div mat-dialog-actions>
   <button mat-button (click)="onCancelClick()">Cancel</button>
   <button mat-button [mat-dialog-close]= "selectedCourseId" cdkFocusInitial>Add</button>
+</div>-->
+<h1 mat-dialog-title>Select the Course</h1>
+<div mat-dialog-content [formGroup]="addCourseDialog">
+  <mat-form-field>
+    <input
+      type="text"
+      placeholder="Search for a course"
+      matInput
+      formControlName="courseId"
+      [matAutocomplete]="auto"
+    />
+    <mat-autocomplete #auto="matAutocomplete">
+      <mat-option
+        *ngFor="let course of filteredCourses | async"
+        [value]="course.code"
+      >
+        {{ course.code }} - {{ course.name }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
 </div>
-
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancelClick()">Cancel</button>
+  <button
+    mat-button
+    [mat-dialog-close]="addCourseDialog.controls['courseId'].value"
+    cdkFocusInitial
+  >
+    Add
+  </button>
+</div>

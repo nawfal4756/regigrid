@@ -21,9 +21,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import {MatDatepickerModule} from '@angular/material/datepicker';
-import {MatNativeDateModule} from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
@@ -58,13 +59,17 @@ import { RegisterCoursesComponent } from './pages/course_registration/register-c
 import { StudyPlanFormComponent } from './pages/admin/settings/studyPlan/study-plan-form/study-plan-form.component';
 import { StudyPlanListComponent } from './pages/admin/settings/studyPlan/study-plan-list/study-plan-list.component';
 
-
 //Services
 import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
-
 // nebula
-import { NbThemeModule, NbLayoutModule, NbCardModule, NbInputModule, NbTimepickerModule } from '@nebular/theme';
+import {
+  NbThemeModule,
+  NbLayoutModule,
+  NbCardModule,
+  NbInputModule,
+  NbTimepickerModule,
+} from '@nebular/theme';
 import { SemesterDynamicTableComponent } from './pages/admin/settings/studyPlan/semester-dynamic-table/semester-dynamic-table.component';
 import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';
 
@@ -103,7 +108,7 @@ import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/stud
     StudyPlanFormComponent,
     StudyPlanListComponent,
     SemesterDynamicTableComponent,
-    AddStudyPlanCourseDialogueComponent
+    AddStudyPlanCourseDialogueComponent,
   ],
 
   imports: [
@@ -131,13 +136,14 @@ import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/stud
     MatDatepickerModule,
     MatNativeDateModule,
     MatDialogModule,
+    MatAutocompleteModule,
 
     // nebular
     NbThemeModule,
     NbTimepickerModule,
     NbCardModule,
     NbLayoutModule,
-    NbInputModule
+    NbInputModule,
   ],
   providers: [EnvServiceProvider],
   bootstrap: [AppComponent],
