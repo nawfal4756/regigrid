@@ -595,6 +595,14 @@ export class AdminService {
   async deleteCourseSemester (courseCode: string): Promise <any>{
     return this._http.delete(`/api/admin/coursesemester/${courseCode}`).pipe().toPromise();
   }
+
+  async addCourseSemester (courseId:string , domainId : string ): Promise<any> {
+    let body = {
+      courseId: courseId ? courseId : null ,
+      domainId: domainId? domainId : null 
+    };
+    return this._http.post('/api/admin/coursesemester', body).pipe().toPromise();
+  }
 }
 
 //Study Plan Course

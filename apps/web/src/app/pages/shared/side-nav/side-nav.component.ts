@@ -40,8 +40,12 @@ export class SideNavComponent {
     }
   }
 
+  SelectCourseClicked(){
+    this.router.navigate(['admin/settings/courseSelect']);
+  }
+
   BatchClicked(){
-    console.log('Batch Clicked');
+    // console.log('Batch Clicked');
     this.router.navigate(['admin/settings/batch']);
 
   }

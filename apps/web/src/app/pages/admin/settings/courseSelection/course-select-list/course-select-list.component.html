@@ -16,7 +16,7 @@
     </mat-form-field>
   </div>
   <div class="col-2 d-flex justify-content-end">
-    <button mat-raised-button (click)="openDialog('3000ms', '1500ms')" color="primary">Add New</button>
+    <button mat-raised-button (click)="openDialog()" color="primary">New Course</button>
   </div>
   <div class="col-1"></div>
 </div>
@@ -26,7 +26,7 @@
   <!-- Position Column -->
   <ng-container matColumnDef="position" >
     <th mat-header-cell *matHeaderCellDef> No. </th>
-    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+    <td mat-cell *matCellDef="let element; let i = index"> {{count + i}} </td>
   </ng-container>
 
   <!-- code Column -->
