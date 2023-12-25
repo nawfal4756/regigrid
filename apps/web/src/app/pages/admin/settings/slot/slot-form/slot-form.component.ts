@@ -16,7 +16,13 @@ export class SlotFormComponent {
   
   campusList: MatTableDataSource<CampusModel>;
   daysList: MatTableDataSource<DayModel>;
-  constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService){
+  constructor
+  (
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping:AdminMappingService
+  )
+  {
     this.campusList= new MatTableDataSource<CampusModel>();
     this.daysList= new MatTableDataSource<DayModel>();
   }
