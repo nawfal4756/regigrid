@@ -19,6 +19,7 @@ export class StudyPlanFormComponent {
   isEditMode: boolean = false;
   studyPlanId: number;
   numberOfSemesters: number = 8;
+  formHeading: string;
 
   constructor(
     private route: ActivatedRoute,
@@ -30,6 +31,7 @@ export class StudyPlanFormComponent {
     this.domainList = new MatTableDataSource<DomainModel>();
     this.batchList = new MatTableDataSource<BatchModel>();
     this.studyPlanCourses = [];
+    this.formHeading = 'Add new study plan record';
   }
 
   studyPlanForm = new FormGroup({
@@ -63,6 +65,7 @@ export class StudyPlanFormComponent {
     try {
       const res = await this._admin.getStudyPlanById(id);
       if (res) {
+        this.formHeading = 'Edit study plan record';
         this.studyPlanDetails = this._mapping.mapStudyPlan(res);
         console.log(this.studyPlanDetails);
         this.studyPlanId = id;

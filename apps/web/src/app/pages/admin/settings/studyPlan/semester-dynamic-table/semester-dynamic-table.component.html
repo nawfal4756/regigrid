@@ -1,4 +1,4 @@
-<div class="container">
+<div class="container mt-5">
   <div class="row justify-content-end mt-5">
     <div class="col">
       <h2>Semester No. {{ semesterId }}</h2>
@@ -23,9 +23,15 @@
     <tbody>
       <tr *ngFor="let element of studyPlanCourseList.data">
         <td>{{ element?.courseId ? element?.courseId : "N/A" }}</td>
-        <td>N/A</td>
-        <td>N/A</td>
-        <td>N/A</td>
+        <td>{{ element?.course.name ? element?.course.name : "N/A" }}</td>
+        <td>
+          {{
+            element?.course.creditHours ? element?.course.creditHours : "N/A"
+          }}
+        </td>
+        <td>
+          {{ element?.course.courseType ? element?.course.courseType : "N/A" }}
+        </td>
         <td>
           <button
             mat-raised-button

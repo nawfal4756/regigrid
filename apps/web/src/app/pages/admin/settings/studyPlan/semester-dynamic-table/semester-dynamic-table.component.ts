@@ -22,13 +22,13 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 export class SemesterDynamicTableComponent {
   courseId: string;
   studyPlanCourseList: MatTableDataSource<StudyPlanCourseModel>;
-  //displayedColumns: string[] = [
-  //'courseCode',
-  //'courseName',
-  //'creditHours',
-  //'courseType',
-  // 'actions',
-  //];
+  displayedColumns: string[] = [
+    'courseCode',
+    'courseName',
+    'creditHours',
+    'courseType',
+    'actions',
+  ];
   @Input() semesterId: number;
   @Input() studyPlanCourses: StudyPlanCourseModel[];
   @Input() studyPlanId: number;
