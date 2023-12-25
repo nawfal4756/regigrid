@@ -11,16 +11,16 @@
     </div>
     <div class="row">
 
-        <!-- <mat-form-field class="col-4"> -->
-            <!-- <nb-card size="large">
-                <nb-card-body>
-                <input nbInput
-                    type="text"
-                    [nbTimepicker]="timepicker"/>
-                    <nb-timepicker #timepicker="nbTimepicker" twelveHoursFormat></nb-timepicker>
-                </nb-card-body>
-            </nb-card> -->
-        <!-- </mat-form-field> -->
+        <div class="form-group col-4">
+            <label class="col-4">Start Date</label>
+            <div class="col-4">
+                <div class="default-time-example">
+                    <input aria-label="default time" [ngxTimepicker]="defaultValue" [value]="'05:11 pm'"  readonly>
+                    <ngx-material-timepicker #defaultValue></ngx-material-timepicker>
+               </div>
+            </div>
+        </div>
+          
 
       
         <div class="col-1"></div>
@@ -33,10 +33,15 @@
     </div>
 
     <div class="row">
-        <mat-form-field class="col-4">
-            <mat-label>End Date </mat-label>
-            <input matInput type="number"  formControlName="endDate" required>
-        </mat-form-field>
+        <div class="form-group col-4">
+            <label class="col-4">End Date</label>
+            <div class="col-4">
+                <div class="default-time-example">
+                    <input aria-label="default time" [ngxTimepicker]="defaultValue" [value]="'05:11 pm'"  readonly>
+                    <ngx-material-timepicker #defaultValue></ngx-material-timepicker>
+               </div>
+            </div>
+        </div>
         <div class="col-1"></div>
         <mat-form-field class="col-2" >
             <mat-label>Day </mat-label>

@@ -27,6 +27,9 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 
+// ng components 
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
 import { ToolbarComponent } from './pages/admin/toolbar/toolbar.component';
@@ -153,6 +156,9 @@ import { CourseRegistrationListComponent } from './pages/admin/settings/courseRe
     NbCardModule,
     NbLayoutModule,
     NbInputModule,
+
+    // ng
+    NgxMaterialTimepickerModule
   ],
   providers: [EnvServiceProvider],
   bootstrap: [AppComponent],

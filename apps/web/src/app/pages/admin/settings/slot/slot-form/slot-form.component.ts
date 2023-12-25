@@ -27,7 +27,7 @@ export class SlotFormComponent {
     this.daysList= new MatTableDataSource<DayModel>();
   }
 
-  ngOninit(){
+  ngOnInit(){
     this.getCampus();
     this.getDays();
   }
