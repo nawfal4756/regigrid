@@ -27,7 +27,7 @@
         <mat-form-field class="col-2" >
             <mat-label>Campus </mat-label>
             <mat-select formControlName="campus" required>
-                <!-- <mat-option *ngFor="let campus of campusList.data" [value]="campus.id">{{campus.name}}</mat-option> -->
+                <mat-option *ngFor="let campus of campusList.data" [value]="campus.id">{{campus.name}}</mat-option>
             </mat-select>
         </mat-form-field>
     </div>
@@ -41,7 +41,7 @@
         <mat-form-field class="col-2" >
             <mat-label>Day </mat-label>
             <mat-select formControlName="day" required>
-                <!-- <mat-option *ngFor="let day of daysList.data" [value]="day.id">{{day.name}}</mat-option> -->
+                <mat-option *ngFor="let day of daysList.data" [value]="day.id">{{day.name}}</mat-option>
             </mat-select>
         </mat-form-field>
 
