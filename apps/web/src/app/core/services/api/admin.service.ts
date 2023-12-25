@@ -223,7 +223,7 @@ export class AdminService {
 
   async getRoleById(id: number): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/role/${id}`).pipe().toPromise();
+      return this._http.get(`/api/admin/roles/${id}`).pipe().toPromise();
     }
     return null;
   }
