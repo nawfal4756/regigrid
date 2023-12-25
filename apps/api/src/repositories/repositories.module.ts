@@ -15,6 +15,7 @@ import { SemesterRepository } from './semester.repository';
 import { CourseSemesterRepository } from './course-semester.repository';
 import { StudyPlanRepository } from './study-plan.repository';
 import { StudyPlanCourseRepository } from './study-plan-course.repository';
+import { CourseTypeRepository } from './course-type.repository';
 
 const repositories = [
   AdminRepository,
@@ -23,6 +24,7 @@ const repositories = [
   CityRepository,
   CourseRepository,
   CourseSemesterRepository,
+  CourseTypeRepository,
   DayRepository,
   DomainRepository,
   SemesterRepository,

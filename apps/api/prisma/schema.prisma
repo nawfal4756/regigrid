@@ -75,9 +75,9 @@ model Course {
   name                    String
   description             String
   creditHours             Int
-  courseType              CourseType
   labCourseId             String?
   minCreditHours          Int?
+  courseCourseType        CourseCourseType[]
   course                  Course?                    @relation(name: "labCourse", fields: [labCourseId], references: [code])
   labCourse               Course[]                   @relation(name: "labCourse")
   courseSemester          CourseSemester[]
@@ -90,6 +90,25 @@ model Course {
   courses                 StudyPlanCourse[]
   createdAt               DateTime                   @default(now())
   updatedAt               DateTime?                  @updatedAt
+}
+
+model CourseType {
+  id               Int                @id @default(autoincrement())
+  name             String
+  courseCourseType CourseCourseType[]
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime?          @updatedAt
+}
+
+model CourseCourseType {
+  courseId     String
+  courseTypeId Int
+  course       Course     @relation(fields: [courseId], references: [code], onDelete: Cascade)
+  courseType   CourseType @relation(fields: [courseTypeId], references: [id], onDelete: Restrict)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime?  @updatedAt
+
+  @@id([courseId, courseTypeId])
 }
 
 model CoursePreRequisite {
@@ -132,9 +151,9 @@ model CourseSemester {
 model StudyPlan {
   id             Int               @id @default(autoincrement())
   shortForm      String
-  domain         Domain            @relation(fields: [shortForm], references: [shortForm])
+  domain         Domain            @relation(fields: [shortForm], references: [shortForm], onDelete: Restrict)
   batchId        Int
-  batch          Batch             @relation(fields: [batchId], references: [id])
+  batch          Batch             @relation(fields: [batchId], references: [id], onDelete: Restrict)
   courses        StudyPlanCourse[]
   minCreditHours Int
   createdAt      DateTime          @default(now())
@@ -142,9 +161,9 @@ model StudyPlan {
 }
 
 model StudyPlanCourse {
-  studyPlan      StudyPlan @relation(fields: [studyPlanId], references: [id])
+  studyPlan      StudyPlan @relation(fields: [studyPlanId], references: [id], onDelete: Cascade)
   studyPlanId    Int
-  course         Course    @relation(fields: [courseId], references: [code])
+  course         Course    @relation(fields: [courseId], references: [code], onDelete: Restrict)
   courseId       String
   semesterNumber Int
   createdAt      DateTime  @default(now())
@@ -370,9 +389,4 @@ enum Status {
   PENDING
   APPROVED
   REJECTED
-}
-
-enum CourseType {
-  Core
-  Elective
 }

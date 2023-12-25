@@ -1,6 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { CourseTypes } from 'types';
 import { CourseModel } from 'types';
 
 export class CourseEntity implements CourseModel {
@@ -15,9 +14,6 @@ export class CourseEntity implements CourseModel {
 
   @ApiProperty()
   creditHours: number = null;
-
-  @ApiProperty()
-  courseType: CourseTypes = null;
 
   @ApiProperty()
   labCourseId: string = null;

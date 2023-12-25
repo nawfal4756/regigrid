@@ -20,18 +20,61 @@ export class CourseRepository implements BaseRepo<Course> {
   }
 
   add(data: CourseDTO) {
-    return this.prisma.course.create({
-      data,
+    return this.prisma.$transaction(async (tx) => {
+      const { courseTypeIds, ...otherData } = data;
+
+      const course = await tx.course.create({
+        data: otherData,
+      });
+
+      courseTypeIds?.forEach(async (courseTypeId) => {
+        await tx.courseCourseType.create({
+          data: {
+            courseTypeId,
+            courseId: course.code,
+          },
+        });
+      });
+      return course;
     });
+    // return this.prisma.course.create({
+    //   data,
+    // });
   }
 
   update(code: string, data: CourseDTO) {
-    return this.prisma.course.update({
-      where: {
-        code,
-      },
-      data,
+    return this.prisma.$transaction(async (tx) => {
+      const { courseTypeIds, ...otherData } = data;
+
+      const course = await tx.course.update({
+        where: {
+          code,
+        },
+        data: otherData,
+      });
+
+      await tx.courseCourseType.deleteMany({
+        where: {
+          courseId: code,
+        },
+      });
+
+      courseTypeIds?.forEach(async (courseTypeId) => {
+        await tx.courseCourseType.create({
+          data: {
+            courseTypeId,
+            courseId: course.code,
+          },
+        });
+      });
+      return course;
     });
+    // return this.prisma.course.update({
+    //   where: {
+    //     code,
+    //   },
+    //   data,
+    // });
   }
   delete(code: string) {
     return this.prisma.course.delete({

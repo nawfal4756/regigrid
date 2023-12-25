@@ -5,6 +5,7 @@ export * from './city/CityDTO.dto';
 export * from './course/CourseDTO.dto';
 export * from './courseregistration/CourseSemesterDTO.dto';
 export * from './courseregistration/CourseSemesterAddDTO.dto';
+export * from './coursetype/CourseType.dto';
 export * from './day/DayDTO.dto';
 export * from './domain/DomainDTO.dto';
 export * from './role/RoleDTO.dto';

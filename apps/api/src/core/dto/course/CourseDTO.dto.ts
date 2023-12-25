@@ -1,6 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
-import { CourseTypes } from 'types';
+import { IsArray, IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
 export class CourseDTO {
   @ApiProperty()
@@ -26,15 +25,16 @@ export class CourseDTO {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  courseType: CourseTypes = null;
-
-  @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
   labCourseId: string = null;
 
   @ApiProperty()
   @IsNumber()
   @IsNotEmpty()
   minCreditHours: number = null;
+
+  @ApiProperty()
+  @IsArray()
+  @IsNumber({}, { each: true })
+  @IsNotEmpty()
+  courseTypeIds: number[] = null;
 }

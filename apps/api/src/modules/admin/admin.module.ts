@@ -27,6 +27,8 @@ import { StudyPlanController } from './study-plan/study-plan.controller';
 import { StudyPlanService } from './study-plan/study-plan.service';
 import { StudyPlanCourseService } from './study-plan-course/study-plan-course.service';
 import { StudyPlanCourseController } from './study-plan-course/study-plan-course.controller';
+import { CourseTypeService } from './course-type/course-type.service';
+import { CourseTypeController } from './course-type/course-type.controller';
 
 @Module({
   providers: [
@@ -44,6 +46,7 @@ import { StudyPlanCourseController } from './study-plan-course/study-plan-course
     CourseSemesterService,
     StudyPlanService,
     StudyPlanCourseService,
+    CourseTypeService,
   ],
   controllers: [
     RolesController,
@@ -60,6 +63,7 @@ import { StudyPlanCourseController } from './study-plan-course/study-plan-course
     CourseSemesterController,
     StudyPlanController,
     StudyPlanCourseController,
+    CourseTypeController,
   ],
 })
 export class AdminModule {}
