@@ -431,8 +431,8 @@ export class AdminService {
 
   async addSlot(
     name: string,
-    startTime: Date,
-    endTime: Date,
+    startTime: string,
+    endTime: string,
     campusId: number,
     dayId: number,
   ): Promise<any> {

@@ -12,16 +12,15 @@
     <div class="row">
 
         <div class="form-group col-4">
-            <label class="col-4">Start Date</label>
+            <label class="col-4">Start Time</label>
             <div class="col-4">
-                <div class="default-time-example">
-                    <input aria-label="default time" [ngxTimepicker]="defaultValue" [value]="'05:11 pm'"  readonly>
-                    <ngx-material-timepicker #defaultValue></ngx-material-timepicker>
-               </div>
+              <div class="default-time-example">
+                <!-- Add form controls for start time -->
+                <input matInput [ngxTimepicker]="startTimePicker" formControlName="startTime" readonly>
+                <ngx-material-timepicker #startTimePicker></ngx-material-timepicker>
+              </div>
             </div>
         </div>
-          
-
       
         <div class="col-1"></div>
         <mat-form-field class="col-2" >
@@ -34,12 +33,12 @@
 
     <div class="row">
         <div class="form-group col-4">
-            <label class="col-4">End Date</label>
+            <label class="col-4">End Time</label>
             <div class="col-4">
-                <div class="default-time-example">
-                    <input aria-label="default time" [ngxTimepicker]="defaultValue" [value]="'05:11 pm'"  readonly>
-                    <ngx-material-timepicker #defaultValue></ngx-material-timepicker>
-               </div>
+              <div class="default-time-example">
+                <input matInput [ngxTimepicker]="endTimePicker" formControlName="endTime" readonly>
+                <ngx-material-timepicker #endTimePicker></ngx-material-timepicker>
+              </div>
             </div>
         </div>
         <div class="col-1"></div>

@@ -53,15 +53,24 @@ export class SlotFormComponent {
 
   Form = new FormGroup({
     name: new FormControl(),
-    startDate: new FormControl(),
-    endDate: new FormControl(),
+    startTime: new FormControl(),
+    endTime: new FormControl(),
     campus: new FormControl(),
     day: new FormControl(),
   });
 
   // add New Form Api
-  onSubmit() {
+  async onSubmit() {
     console.log(this.Form.value);
-    this.router.navigate(['admin/settings/slot']);
+    const res = await this._admin.addSlot(
+      this.Form.value.name,
+      this.Form.value.startTime,
+      this.Form.value.endTime,
+      this.Form.value.campus,
+      this.Form.value.day
+    );
+    if (res) {
+      this.router.navigate(['admin/settings/venue']);
+    }
   }
 }
