@@ -1,25 +1,39 @@
-<h2> Add New Campus </h2>
-<form [formGroup]="batchForm" (ngSubmit)="onSubmit()" class="mt-5">
+<div class="container mt-5">
+  <h2>{{ formHeading }}</h2>
+  <form [formGroup]="batchForm" (ngSubmit)="onSubmit()" class="mt-5">
+    <div class="row">
+      <mat-form-field class="col-4">
+        <mat-label>Campus Name</mat-label>
+        <input
+          [value]="campusDetails?.name"
+          matInput
+          id="campus"
+          name="campus"
+          formControlName="campus"
+          required
+        />
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field class="col-4">
+        <mat-label>Select City</mat-label>
+        <mat-select formControlName="cityId" required>
+          <mat-option *ngFor="let city of cityList.data" [value]="city.id">{{
+            city.name
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
 
-    <div class="row">
-        <mat-form-field class="col-4 ">
-            <mat-label>Campus Name</mat-label>
-            <input [value]="campusDetails?.name" matInput id="campus" name="campus" formControlName="campus" required>
-        </mat-form-field>      
-    </div>
-    <div class="row">
-        <mat-form-field class="col-4" >
-            <mat-label>Select City</mat-label>
-            <mat-select formControlName="cityId" required>
-                <mat-option *ngFor="let city of cityList.data" [value]="city.id">{{city.name}}</mat-option>
-            </mat-select>
-        </mat-form-field>
-    </div>
-    
-  
-    <p >
-      <button mat-raised-button color="primary" type="submit" [disabled]="batchForm.invalid">Submit</button>
+    <p>
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="batchForm.invalid"
+      >
+        Submit
+      </button>
     </p>
-  
-</form>
-  
+  </form>
+</div>

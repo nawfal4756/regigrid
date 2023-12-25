@@ -22,13 +22,13 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 export class SemesterDynamicTableComponent {
   courseId: string;
   studyPlanCourseList: MatTableDataSource<StudyPlanCourseModel>;
-  //displayedColumns: string[] = [
-  //'courseCode',
-  //'courseName',
-  //'creditHours',
-  //'courseType',
-  // 'actions',
-  //];
+  displayedColumns: string[] = [
+    'courseCode',
+    'courseName',
+    'creditHours',
+    'courseType',
+    'actions',
+  ];
   @Input() semesterId: number;
   @Input() studyPlanCourses: StudyPlanCourseModel[];
   @Input() studyPlanId: number;
@@ -65,7 +65,7 @@ export class SemesterDynamicTableComponent {
     dialogRef.afterClosed().subscribe((result) => {
       console.log('The dialog was closed');
       console.log(result);
-      if (result !== undefined) {
+      if (result !== undefined && result !== null) {
         this.courseId = result;
         this.AddNewStudyPlanCourse();
         console.log(this.courseId);

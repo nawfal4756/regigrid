@@ -20,7 +20,10 @@
       formControlName="courseId"
       [matAutocomplete]="auto"
     />
-    <mat-autocomplete #auto="matAutocomplete">
+    <mat-autocomplete
+      #auto="matAutocomplete"
+      (optionSelected)="optionSelected($event)"
+    >
       <mat-option
         *ngFor="let course of filteredCourses | async"
         [value]="course.code"
@@ -36,6 +39,8 @@
     mat-button
     [mat-dialog-close]="addCourseDialog.controls['courseId'].value"
     cdkFocusInitial
+    [disabled]="!selectedCourseId"
+    color="primary"
   >
     Add
   </button>

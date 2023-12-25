@@ -1,39 +1,55 @@
-<h2> Add New Teacher</h2>
-<form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
-
-    <div class="row">  
-        <mat-form-field class="col-4">
-            <mat-label>Teacher Name</mat-label>
-            <input matInput id="name" name="name" formControlName="name" required>
-        </mat-form-field>
-        <div class="col-1"></div> 
-        <mat-form-field class="col-2" >
-            <mat-label>Campus </mat-label>
-            <mat-select formControlName="campus" required>
-                <mat-option *ngFor="let campus of campuses" [value]="campus">{{campus}}</mat-option>
-            </mat-select>
-        </mat-form-field>
+<div class="container mt-5">
+  <h2>{{ formHeading }}</h2>
+  <form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
+    <div class="row">
+      <mat-form-field class="col-4">
+        <mat-label>Teacher Name</mat-label>
+        <input matInput id="name" name="name" formControlName="name" required />
+      </mat-form-field>
+      <div class="col-1"></div>
+      <mat-form-field class="col-2">
+        <mat-label>Campus </mat-label>
+        <mat-select formControlName="campus" required>
+          <mat-option *ngFor="let campus of campuses" [value]="campus">{{
+            campus
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
     </div>
     <div class="row">
-        <mat-form-field class="col-4">
-            <mat-label>Teacher Email</mat-label>
-            <input matInput id="email" name="email" formControlName="email" required>
-        </mat-form-field>
-        <div class="col-1"></div>
-        <mat-form-field class="col-2" >
-            <mat-label>Teacher Room </mat-label>
-            <mat-select formControlName="teacherRoom" required>
-                <mat-option *ngFor="let teacherRoom of teacherRooms" [value]="teacherRoom">{{teacherRoom}}</mat-option>
-            </mat-select>
-        </mat-form-field>
-        
+      <mat-form-field class="col-4">
+        <mat-label>Teacher Email</mat-label>
+        <input
+          matInput
+          id="email"
+          name="email"
+          formControlName="email"
+          required
+        />
+      </mat-form-field>
+      <div class="col-1"></div>
+      <mat-form-field class="col-2">
+        <mat-label>Teacher Room </mat-label>
+        <mat-select formControlName="teacherRoom" required>
+          <mat-option
+            *ngFor="let teacherRoom of teacherRooms"
+            [value]="teacherRoom"
+            >{{ teacherRoom }}</mat-option
+          >
+        </mat-select>
+      </mat-form-field>
     </div>
-    
-    
-  
-    <p >
-      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="Form.invalid">Submit</button>
+
+    <p>
+      <button
+        class="mt-5"
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="Form.invalid"
+      >
+        Submit
+      </button>
     </p>
-  
-</form>
-  
+  </form>
+</div>
