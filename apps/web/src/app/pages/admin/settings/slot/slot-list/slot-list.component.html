@@ -27,7 +27,7 @@
   <!-- Position Column -->
   <ng-container matColumnDef="position">
     <th mat-header-cell *matHeaderCellDef> No. </th>
-    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+    <td mat-cell *matCellDef="let element; let i = index"> {{count + i}} </td>
   </ng-container>
 
     <!-- Name Column -->

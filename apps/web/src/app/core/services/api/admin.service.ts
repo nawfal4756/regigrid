@@ -221,7 +221,7 @@ export class AdminService {
     return this._http.get('/api/admin/roles').pipe().toPromise();
   }
 
-  async getRoleById(id: string): Promise<any> {
+  async getRoleById(id: number): Promise<any> {
     if (id) {
       return this._http.get(`/api/admin/role/${id}`).pipe().toPromise();
     }
@@ -265,22 +265,40 @@ export class AdminService {
     return this._http.delete(`/api/admin/roles/${id}`).pipe().toPromise();
   }
 
-  async updateRole(
+  async updateRole
+  (
+    id:number , 
     name: string,
-    code: string,
-    description: string,
-    creditHours: number,
-    courseType: string,
+    adminRights: boolean,
+    attendanceEditRights: boolean,
+    courseRegistrationRights: boolean,
+    timetableRights: boolean,
+    studentRecordEditRights: boolean,
+    timetableRecordsRights: boolean,
+    logViewRights: boolean,
+    teacherRecordEditRights: boolean, 
   ): Promise<any> {
     let body = {
       name: name ? name : null,
-      code: code ? code : null,
-      description: description ? description : null,
-      creditHours: creditHours ? creditHours : null,
-      courseType: courseType ? courseType : null,
+      adminRights: adminRights ? adminRights : false,
+      attendanceEditRights: attendanceEditRights ? attendanceEditRights : false,
+      courseRegistrationRights: courseRegistrationRights
+        ? courseRegistrationRights
+        : false,
+      timetableRights: timetableRights ? timetableRights : false,
+      timetableRecordsRights: timetableRecordsRights
+        ? timetableRecordsRights
+        : false,
+      logViewRights: logViewRights ? logViewRights : false,
+      studentRecordEditRights: studentRecordEditRights
+        ? studentRecordEditRights
+        : false,
+      teacherRecordEditRights: teacherRecordEditRights
+        ? teacherRecordEditRights
+        : false,
     };
 
-    return this._http.put(`/api/admin/roles/${code}`, body).pipe().toPromise();
+    return this._http.put(`/api/admin/roles/${id}`, body).pipe().toPromise();
   }
 
   // days - getDay

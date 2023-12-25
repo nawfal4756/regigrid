@@ -61,6 +61,9 @@ export class RolesListComponent {
   }
 
   onEdit(element: any) {
-
+    console.log(element);
+    this.router.navigate(['admin/settings/roles/form'], {
+      queryParams: { id: element.id}
+    });
   }
 }

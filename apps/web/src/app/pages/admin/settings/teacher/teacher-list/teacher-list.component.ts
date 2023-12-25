@@ -32,6 +32,7 @@ const ELEMENT_DATA: PeriodicElement[] = [
   styleUrls: ['./teacher-list.component.scss']
 })
 export class TeacherListComponent {
+  count :number =1;
   displayedColumns: string[] = ['position', 'name','email','teacherRoom','campus','actions'];
   dataSource = new MatTableDataSource(ELEMENT_DATA);
 
