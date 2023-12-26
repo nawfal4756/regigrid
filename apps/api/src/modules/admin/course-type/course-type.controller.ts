@@ -11,7 +11,13 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { CourseTypeService } from './course-type.service';
-import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiOAuth2,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { CourseTypeDTO, CourseTypeEntity } from 'src/core';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
 import { AdminType } from 'types';
@@ -44,12 +50,14 @@ export class CourseTypeController {
 
   @Post('')
   @ApiResponse({ status: 200, type: CourseTypeEntity })
+  @ApiBody({ type: CourseTypeDTO })
   async add(@Body() data: CourseTypeDTO) {
     return new CourseTypeEntity(await this._courseTypeService.add(data));
   }
 
   @Put(':id')
   @ApiParam({ name: 'id', type: Number })
+  @ApiBody({ type: CourseTypeDTO })
   @ApiResponse({ status: 200, type: CourseTypeEntity })
   async update(
     @Param('id', ParseIntPipe) id: number,

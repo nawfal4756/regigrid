@@ -14,6 +14,19 @@ export class StudyPlanRepository implements BaseRepo<StudyPlan> {
     });
   }
 
+  getByDomainAndBatch(domainId: string, batchId: number) {
+    return this.prisma.studyPlan.findFirst({
+      where: {
+        shortForm: domainId,
+        batchId,
+      },
+      include: {
+        courses: true,
+        studyPlanElective: true,
+      },
+    });
+  }
+
   getById(id: number) {
     return this.prisma.studyPlan.findUnique({
       where: {

@@ -29,6 +29,7 @@ model Campus {
   courseSemester CourseSemester[]
   admins         Admin[]
   teachers       Teacher[]
+  students       Student[]
   days           Day[]
   slots          Slot[]
   venues         Venue[]
@@ -48,6 +49,7 @@ model Domain {
   shortForm String           @id
   name      String
   sections  Section[]
+  students  Student[]
   studyPlan StudyPlan[]
   courses   CourseSemester[]
   createdAt DateTime         @default(now())
@@ -61,6 +63,10 @@ model Student {
   batch                   Batch                      @relation(fields: [batchId], references: [id])
   batchId                 Int
   profilePicture          String?
+  campus                  Campus                     @relation(fields: [campusId], references: [id])
+  campusId                Int
+  domain                  Domain                     @relation(fields: [domainShortForm], references: [shortForm])
+  domainShortForm         String
   cgpa                    Float                      @default(0)
   students                StudentSemester[]
   studentRegisteredCourse StudentRegisteredCourse[]

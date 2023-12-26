@@ -13,8 +13,6 @@ export class CourseSemesterService {
 
   async getAll(user: Admin, domainShortForm: string) {
     const courseRegistration = new CourseSemesterDTO();
-    const semester = await this._semesterRepo.getActiveSemester();
-    courseRegistration.semesterId = semester.id;
     courseRegistration.campusId = user?.campusId;
     courseRegistration.domainId = domainShortForm;
     if (!courseRegistration.semesterId || !courseRegistration.campusId) {
@@ -30,6 +28,7 @@ export class CourseSemesterService {
     courseRegistration.semesterId = semester.id;
     courseRegistration.campusId = user.campusId;
     courseRegistration.courseId = data.courseId;
+    courseRegistration.domainId = data.domainId;
     return await this._courseSemesterRepo.add(courseRegistration);
   }
 

@@ -1,12 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { CourseSemesterDTO } from 'src/core';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
+import { SemesterRepository } from './semester.repository';
 
 @Injectable()
 export class CourseSemesterRepository {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private _semesterRepo: SemesterRepository,
+  ) {}
 
-  getAll(data: CourseSemesterDTO) {
+  async getAll(data: CourseSemesterDTO) {
+    const semester = await this._semesterRepo.getActiveSemester();
+    data.semesterId = semester.id;
     return this.prisma.courseSemester.findMany({
       where: {
         campusId: data.campusId,
@@ -14,7 +20,12 @@ export class CourseSemesterRepository {
         domainId: data.domainId,
       },
       include: {
-        course: true,
+        course: {
+          include: {
+            courseCourseType: true,
+            preReqForCourses: true,
+          },
+        },
         semester: true,
         campus: true,
       },
