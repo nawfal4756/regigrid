@@ -14,5 +14,6 @@ export * from './Slot.model';
 export * from './Student.model';
 export * from './StudyPlan.model';
 export * from './StudyPlanCourse.model';
+export * from './StudyPlanElective.model';
 export * from './Teacher.model';
 export * from './Venue.model';

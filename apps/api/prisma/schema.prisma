@@ -93,11 +93,12 @@ model Course {
 }
 
 model CourseType {
-  id               Int                @id @default(autoincrement())
-  name             String
-  courseCourseType CourseCourseType[]
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime?          @updatedAt
+  id                Int                 @id @default(autoincrement())
+  name              String
+  courseCourseType  CourseCourseType[]
+  studyPlanElective StudyPlanElective[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime?           @updatedAt
 }
 
 model CourseCourseType {
@@ -149,15 +150,18 @@ model CourseSemester {
 }
 
 model StudyPlan {
-  id             Int               @id @default(autoincrement())
-  shortForm      String
-  domain         Domain            @relation(fields: [shortForm], references: [shortForm], onDelete: Restrict)
-  batchId        Int
-  batch          Batch             @relation(fields: [batchId], references: [id], onDelete: Restrict)
-  courses        StudyPlanCourse[]
-  minCreditHours Int
-  createdAt      DateTime          @default(now())
-  updatedAt      DateTime?         @updatedAt
+  id                Int                 @id @default(autoincrement())
+  shortForm         String
+  domain            Domain              @relation(fields: [shortForm], references: [shortForm], onDelete: Restrict)
+  batchId           Int
+  batch             Batch               @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  courses           StudyPlanCourse[]
+  studyPlanElective StudyPlanElective[]
+  minCreditHours    Int
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime?           @updatedAt
+
+  @@unique([shortForm, batchId])
 }
 
 model StudyPlanCourse {
@@ -170,6 +174,18 @@ model StudyPlanCourse {
   updatedAt      DateTime? @updatedAt
 
   @@id([studyPlanId, courseId])
+}
+
+model StudyPlanElective {
+  studyPlanId    Int
+  studyPlan      StudyPlan  @relation(fields: [studyPlanId], references: [id], onDelete: Cascade)
+  courseTypeId   Int
+  courseType     CourseType @relation(fields: [courseTypeId], references: [id], onDelete: Restrict)
+  semesterNumber Int
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime?  @updatedAt
+
+  @@id([studyPlanId, courseTypeId])
 }
 
 model Roles {

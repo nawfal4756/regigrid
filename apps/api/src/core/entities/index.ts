@@ -14,4 +14,5 @@ export * from './Slot.entity';
 export * from './Student.entity';
 export * from './StudyPlan.entity';
 export * from './StudyPlanCourse.entity';
+export * from './StudyPlanElective.entity';
 export * from './Venue.entity';

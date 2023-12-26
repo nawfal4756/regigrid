@@ -14,6 +14,7 @@ export * from './slot/SlotDTO.dto';
 export * from './student/StudentDTO.dto';
 export * from './studyplan/StudyPlan.dto';
 export * from './studyplancourse/StudyPlanCourse.dto';
+export * from './studyplanelective/StudyPlanElective.dto';
 export * from './teacher/TeacherDTO.dto';
 export * from './user/UserDTO.dto';
 export * from './venue/VenueDTO.dto';
