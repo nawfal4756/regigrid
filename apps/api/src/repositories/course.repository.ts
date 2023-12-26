@@ -77,10 +77,22 @@ export class CourseRepository implements BaseRepo<Course> {
     // });
   }
   delete(code: string) {
-    return this.prisma.course.delete({
-      where: {
-        code,
-      },
+    return this.prisma.$transaction(async (tx) => {
+      await tx.courseCourseType.deleteMany({
+        where: {
+          courseId: code,
+        },
+      });
+      return tx.course.delete({
+        where: {
+          code,
+        },
+      });
     });
+    // return this.prisma.course.delete({
+    //   where: {
+    //     code,
+    //   },
+    // });
   }
 }
