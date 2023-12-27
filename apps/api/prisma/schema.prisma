@@ -239,10 +239,10 @@ model StudentSemester {
   semesterId             Int
   student                Student                  @relation(fields: [studentRollNumber], references: [rollNumber])
   semester               Semester                 @relation(fields: [semesterId], references: [id])
-  sgpa                   Float
-  cgpa                   Float
-  creditHoursAttempted   Int
-  creditHoursEarned      Int
+  sgpa                   Float                    @default(0)
+  cgpa                   Float                    @default(0)
+  creditHoursAttempted   Int                      @default(0)
+  creditHoursEarned      Int                      @default(0)
   studentSemesterCourses StudentSemesterCourses[]
   createdAt              DateTime                 @default(now())
   updatedAt              DateTime?                @updatedAt

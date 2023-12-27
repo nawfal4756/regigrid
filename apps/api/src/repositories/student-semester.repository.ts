@@ -15,4 +15,25 @@ export class StudentSemesterRepository {
       },
     });
   }
+
+  getByStudentIdAndSemester(studentId: string, semesterId: number) {
+    return this.prisma.studentSemester.findFirst({
+      where: {
+        studentRollNumber: studentId,
+        semesterId,
+      },
+      include: {
+        studentSemesterCourses: true,
+      },
+    });
+  }
+
+  add(studentId: string, semesterId: number) {
+    return this.prisma.studentSemester.create({
+      data: {
+        studentRollNumber: studentId,
+        semesterId,
+      },
+    });
+  }
 }

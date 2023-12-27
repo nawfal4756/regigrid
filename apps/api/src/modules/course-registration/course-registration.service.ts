@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Student } from '@prisma/client';
 import { CourseSemesterDTO } from 'src/core';
 import { CourseSemesterRepository } from 'src/repositories/course-semester.repository';
+import { SemesterRepository } from 'src/repositories/semester.repository';
 import { StudentSemesterRepository } from 'src/repositories/student-semester.repository';
 import { StudyPlanRepository } from 'src/repositories/study-plan.repository';
 
@@ -11,6 +12,7 @@ export class CourseRegistrationService {
     private _courseSemesterRepo: CourseSemesterRepository,
     private _studyPlanRepo: StudyPlanRepository,
     private _studentSemesterRepo: StudentSemesterRepository,
+    private _semesterRepo: SemesterRepository,
   ) {}
 
   async getCourses(user: Student) {
@@ -57,10 +59,32 @@ export class CourseRegistrationService {
 
       if (!studentCourse) return true;
 
-      if (studentCourse.grade === 'F' || studentCourse.grade === 'I')
+      if (
+        studentCourse.grade === 'F' ||
+        studentCourse.grade === 'I' ||
+        studentCourse.grade === 'W'
+      )
         return true;
     });
 
     return finalCourses;
+  }
+
+  async registerCourse(user: Student, courseCodes: string[]) {
+    const { rollNumber } = user;
+
+    const sesmester = await this._semesterRepo.getActiveSemester();
+
+    if (!sesmester) throw new Error('No active semester found');
+
+    const studentSemester =
+      await this._studentSemesterRepo.getByStudentIdAndSemester(
+        rollNumber,
+        sesmester.id,
+      );
+
+    if (!studentSemester) {
+      await this._studentSemesterRepo.add(rollNumber, sesmester.id);
+    }
   }
 }
