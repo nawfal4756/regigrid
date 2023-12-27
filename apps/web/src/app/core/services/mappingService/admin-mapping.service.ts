@@ -76,7 +76,7 @@ export class AdminMappingService {
         resData.courseCourseTypes.forEach((courseCourseType: any) => {
           isC.push(this.mapCourseCourseType(courseCourseType));
         });
-        isCourse.
+        isCourse.courseCourseType = isC;
       }
     }
 
