@@ -1,8 +1,15 @@
 import { Injectable } from '@angular/core';
-import { CourseModel, SemesterModel, StudyPlanCourseModel, StudyPlanModel } from 'types';
+import {
+  CourseModel,
+  SemesterModel,
+  StudyPlanCourseModel,
+  StudyPlanModel,
+} from 'types';
 import { TeacherModel } from 'types';
 import { DayModel } from 'types';
 import { RolesModel } from 'types';
+import { CourseCourseTypeModel } from 'types';
+import { CourseTypeModel } from 'types';
 import { SlotModel } from 'types';
 import { DomainModel } from 'types';
 import { VenueModel } from 'types';
@@ -63,10 +70,46 @@ export class AdminMappingService {
       isCourse.name = resData.name ? resData.name : null;
       isCourse.description = resData.description ? resData.description : null;
       isCourse.creditHours = resData.creditHours ? resData.creditHours : null;
-      isCourse.courseType = resData.courseType ? resData.courseType : null;
+
+      const isC: CourseCourseTypeModel[] = [];
+      if (resData.courseCourseTypes) {
+        resData.courseCourseTypes.forEach((courseCourseType: any) => {
+          isC.push(this.mapCourseCourseType(courseCourseType));
+        });
+        isCourse.
+      }
     }
 
     return isCourse;
+  }
+
+  mapCourseCourseType(res: any): CourseCourseTypeModel {
+    const resData = res ? res : null;
+    const isCCtype = new CourseCourseTypeModel();
+
+    if (res) {
+      isCCtype.courseId = resData.courseId ? resData.courseId : null;
+      isCCtype.courseTypeId = resData.courseTypeId
+        ? resData.courseTypeId
+        : null;
+      isCCtype.courseType = resData.courseType
+        ? this.mapCourseType(resData.courseType)
+        : null;
+    }
+
+    return isCCtype;
+  }
+
+  mapCourseType(res: any): CourseTypeModel {
+    const resData = res ? res : null;
+    const isCtype = new CourseTypeModel();
+
+    if (res) {
+      isCtype.id = resData.id ? resData.id : null;
+      isCtype.name = resData.name ? resData.name : null;
+    }
+
+    return isCtype;
   }
 
   mapStudent(res: any): StudentModel {
@@ -233,7 +276,6 @@ export class AdminMappingService {
     return isStudyPlanCourse;
   }
 
-
   mapSemester(res: any): SemesterModel {
     const resData = res ? res : null;
     const sem = new SemesterModel();
@@ -241,7 +283,7 @@ export class AdminMappingService {
     if (res) {
       sem.id = resData.id ? resData.id : null;
       sem.name = resData.name ? resData.name : null;
-      sem.active = resData.active ? resData.active : null ;
+      sem.active = resData.active ? resData.active : null;
     }
 
     return sem;
