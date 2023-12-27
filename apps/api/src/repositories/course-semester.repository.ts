@@ -22,8 +22,10 @@ export class CourseSemesterRepository {
       include: {
         course: {
           include: {
-            courseCourseType: true,
-            preReqForCourses: true,
+            courseCourseType: {
+              include: { courseType: true },
+            },
+            coursesPreReq: true,
           },
         },
         semester: true,

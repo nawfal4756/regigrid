@@ -40,7 +40,11 @@ async function bootstrap() {
       store: redisStore,
     }),
   );
-
+  app.enableCors({
+    origin: configService.get<string>('CORS_ORIGIN').split(' '),
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true,
+  });
   app.use(passport.initialize());
   app.use(passport.session());
 

@@ -4,7 +4,6 @@
   "scripts": {
     "ng": "ng",
     "dev": "ng serve",
-    "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "start": "ng serve"
@@ -35,7 +34,7 @@
     "tsconfig": "*",
     "tslib": "^2.3.0",
     "zone.js": "~0.13.0",
-    "types": "*" 
+    "types": "*"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^16.2.7",

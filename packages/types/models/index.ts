@@ -12,6 +12,8 @@ export * from './Roles.model';
 export * from './Semester.model';
 export * from './Slot.model';
 export * from './Student.model';
+export * from './StudentSemester.model';
+export * from './StudentSemesterCourses.model';
 export * from './StudyPlan.model';
 export * from './StudyPlanCourse.model';
 export * from './StudyPlanElective.model';

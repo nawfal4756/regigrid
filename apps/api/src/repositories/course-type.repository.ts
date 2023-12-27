@@ -2,7 +2,9 @@ import { CourseType } from '@prisma/client';
 import { BaseRepo } from './BaseRepo';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
 import { CourseTypeDTO } from 'src/core';
+import { Injectable } from '@nestjs/common';
 
+@Injectable()
 export class CourseTypeRepository implements BaseRepo<CourseType> {
   constructor(private prisma: PrismaService) {}
 

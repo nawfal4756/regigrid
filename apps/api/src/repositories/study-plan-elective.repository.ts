@@ -1,6 +1,8 @@
 import { PrismaService } from 'src/utils/prisma/prisma.service';
 import { StudyPlanElectiveDTO } from 'src/core';
+import { Injectable } from '@nestjs/common';
 
+@Injectable()
 export class StudyPlanElectiveRepository {
   constructor(private prisma: PrismaService) {}
 
