@@ -12,87 +12,49 @@ export class CourseRepository implements BaseRepo<Course> {
       where: {
         code,
       },
+      include: {
+        courseCourseType: {
+          include: {
+            courseType: true,
+          },
+        },
+        coursesPreReq: true,
+      },
     });
   }
 
   getAll() {
-    return this.prisma.course.findMany();
+    return this.prisma.course.findMany({
+      include: {
+        courseCourseType: {
+          include: {
+            courseType: true,
+          },
+        },
+        coursesPreReq: true,
+      },
+    });
   }
 
   add(data: CourseDTO) {
-    return this.prisma.$transaction(async (tx) => {
-      const { courseTypeIds, ...otherData } = data;
-
-      const course = await tx.course.create({
-        data: otherData,
-      });
-
-      courseTypeIds?.forEach(async (courseTypeId) => {
-        await tx.courseCourseType.create({
-          data: {
-            courseTypeId,
-            courseId: course.code,
-          },
-        });
-      });
-      return course;
+    return this.prisma.course.create({
+      data,
     });
-    // return this.prisma.course.create({
-    //   data,
-    // });
   }
 
   update(code: string, data: CourseDTO) {
-    return this.prisma.$transaction(async (tx) => {
-      const { courseTypeIds, ...otherData } = data;
-
-      const course = await tx.course.update({
-        where: {
-          code,
-        },
-        data: otherData,
-      });
-
-      await tx.courseCourseType.deleteMany({
-        where: {
-          courseId: code,
-        },
-      });
-
-      courseTypeIds?.forEach(async (courseTypeId) => {
-        await tx.courseCourseType.create({
-          data: {
-            courseTypeId,
-            courseId: course.code,
-          },
-        });
-      });
-      return course;
+    return this.prisma.course.update({
+      where: {
+        code,
+      },
+      data,
     });
-    // return this.prisma.course.update({
-    //   where: {
-    //     code,
-    //   },
-    //   data,
-    // });
   }
   delete(code: string) {
-    return this.prisma.$transaction(async (tx) => {
-      await tx.courseCourseType.deleteMany({
-        where: {
-          courseId: code,
-        },
-      });
-      return tx.course.delete({
-        where: {
-          code,
-        },
-      });
+    return this.prisma.course.delete({
+      where: {
+        code,
+      },
     });
-    // return this.prisma.course.delete({
-    //   where: {
-    //     code,
-    //   },
-    // });
   }
 }
