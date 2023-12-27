@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { Student } from '@prisma/client';
+import { Student, StudentSemester } from '@prisma/client';
 import { CourseSemesterDTO } from 'src/core';
 import { CourseSemesterRepository } from 'src/repositories/course-semester.repository';
 import { SemesterRepository } from 'src/repositories/semester.repository';
+import { StudentSemesterCoursesRepository } from 'src/repositories/student-semester-courses.repository';
 import { StudentSemesterRepository } from 'src/repositories/student-semester.repository';
 import { StudyPlanRepository } from 'src/repositories/study-plan.repository';
 
@@ -13,6 +14,7 @@ export class CourseRegistrationService {
     private _studyPlanRepo: StudyPlanRepository,
     private _studentSemesterRepo: StudentSemesterRepository,
     private _semesterRepo: SemesterRepository,
+    private _studentSemesterCoursesRepo: StudentSemesterCoursesRepository,
   ) {}
 
   async getCourses(user: Student) {
@@ -74,17 +76,30 @@ export class CourseRegistrationService {
     const { rollNumber } = user;
 
     const sesmester = await this._semesterRepo.getActiveSemester();
+    const coursesList = await this.getCourses(user);
 
     if (!sesmester) throw new Error('No active semester found');
 
-    const studentSemester =
+    let studentSemester: StudentSemester =
       await this._studentSemesterRepo.getByStudentIdAndSemester(
         rollNumber,
         sesmester.id,
       );
 
     if (!studentSemester) {
-      await this._studentSemesterRepo.add(rollNumber, sesmester.id);
+      studentSemester = await this._studentSemesterRepo.add(
+        rollNumber,
+        sesmester.id,
+      );
     }
+
+    courseCodes.forEach(async (courseCode) => {
+      if (coursesList.find((c) => c.courseId === courseCode) != undefined) {
+        await this._studentSemesterCoursesRepo.add(
+          studentSemester.id,
+          courseCode,
+        );
+      }
+    });
   }
 }
