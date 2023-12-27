@@ -1,5 +1,6 @@
-<h2> Add New Day</h2>
-<form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
+<div class="container mt-5">
+<h2> {{ formHeading }}</h2>
+<form [formGroup]="dayForm" (ngSubmit)="onSubmit()" class="mt-5">
 
     <div class="row">  
         <mat-form-field class="col-4">
@@ -19,8 +20,8 @@
     
   
     <p >
-      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="Form.invalid">Submit</button>
+      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="dayForm.invalid">Submit</button>
     </p>
   
 </form>
-  
+</div>  

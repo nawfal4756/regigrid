@@ -40,10 +40,22 @@ export class SideNavComponent {
     }
   }
 
+  SelectCourseClicked(){
+    this.router.navigate(['admin/settings/courseSelect']);
+  }
+
+  SelectCourseRegistrationClicked(){
+    this.router.navigate(['admin/settings/courseRegistration']);
+  }
+
   BatchClicked(){
-    console.log('Batch Clicked');
+    // console.log('Batch Clicked');
     this.router.navigate(['admin/settings/batch']);
 
+  }
+
+  SemesterClicked(){
+    this.router.navigate(['admin/settings/semester']);
   }
 
   CampusClicked(){
@@ -84,5 +96,9 @@ export class SideNavComponent {
 
   SlotClicked(){
     this.router.navigate(['admin/settings/slot']);
+  }
+
+  StudyPlanClicked(){
+    this.router.navigate(['admin/settings/studyPlan']);
   }
 }

@@ -4,6 +4,10 @@ import { Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
 import { BatchModel } from 'types'; // Assuming BatchModel structure
+import {FormsModule} from '@angular/forms';
+import {ProgressSpinnerMode, MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { ThemePalette } from '@angular/material/core';
+
 
 @Component({
   selector: 'app-batch-list',
@@ -11,9 +15,17 @@ import { BatchModel } from 'types'; // Assuming BatchModel structure
   styleUrls: ['./batch-list.component.scss']
 })
 export class BatchListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = ['position', 'name', 'actions'];
   batchesList: MatTableDataSource<BatchModel>;
-  itemCount:number = 100;
+  count: number = 1; // Start from 1 or any initial count
+
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
 
   constructor(
     private router: Router,

@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
@@ -14,9 +16,17 @@ import { CourseModel } from 'types';
 })
 
 export class CourseListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = ['position','code', 'name','description','creditHours','courseType','actions'];
   coursesList: MatTableDataSource<CourseModel>;
+  count: number = 1; // Start from 1 or any initial count
 
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
 
   constructor(
     private router: Router,
@@ -32,6 +42,7 @@ export class CourseListComponent {
 
   async getList() {
     const res = await this._admin.getCourses();
+    console.log(res);
     if (res) {
       const tempCourse: CourseModel[] = res.map(item => this._mapping.mapCourse(item));
       this.coursesList.data = tempCourse;

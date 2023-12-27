@@ -1,14 +1,27 @@
-<h2> Add New Batch </h2>
-<form [formGroup]="batchForm" (ngSubmit)="onSubmit()" class="row mt-5">
-
+<div class="container mt-5">
+  <h2>{{ formHeading }}</h2>
+  <form [formGroup]="batchForm" (ngSubmit)="onSubmit()" class="row mt-5">
     <mat-form-field class="col-6">
       <mat-label>Batch Name</mat-label>
-      <input matInput [value]="batchDetails?.name" id="batch" name="batch" formControlName="batch" required>
+      <input
+        matInput
+        [value]="batchDetails?.name"
+        id="batch"
+        name="batch"
+        formControlName="batch"
+        required
+      />
     </mat-form-field>
-  
+
     <p>
-      <button mat-raised-button color="primary" type="submit" [disabled]="batchForm.invalid">Submit</button>
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="batchForm.invalid"
+      >
+        Submit
+      </button>
     </p>
-  
-</form>
-  
+  </form>
+</div>

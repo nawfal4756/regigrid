@@ -1,0 +1,30 @@
+<h2> Add New Semester</h2>
+<form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
+
+    <div class="row">  
+        <mat-form-field class="col-4">
+            <mat-label>Semester Name</mat-label>
+            <input matInput [value]="SemesterDetails?.name" id="name" name="name" formControlName="name" required>
+        </mat-form-field>
+        <div class="col-1"></div> 
+        
+    </div>
+    <div class="row">
+        <div class="col-4 ">
+            <mat-label class="mr-10px">Activate Semester </mat-label>
+            <mat-slide-toggle [(ngModel)]="isChecked" [formControl]="Form.controls['active']"></mat-slide-toggle>
+
+        </div>
+        <div class="col-1"></div>
+        
+        
+    </div>
+    
+    
+  
+    <p >
+      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="Form.invalid">Submit</button>
+    </p>
+  
+</form>
+  

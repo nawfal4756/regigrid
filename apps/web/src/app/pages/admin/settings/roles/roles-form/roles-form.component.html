@@ -1,51 +1,71 @@
-<h2> Add New Role</h2>
-<form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
-
-    <div class="row">  
-        <mat-form-field class="col-5">
-            <mat-label>Role Name</mat-label>
-            <input matInput id="name" name="name" formControlName="name" required>
-        </mat-form-field>
-        <div class="col-1"></div> 
+<div class="container mt-5">
+  <h2>{{ formHeading }}</h2>
+  <form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
+    <div class="row">
+      <mat-form-field class="col-5">
+        <mat-label>Role Name</mat-label>
+        <input matInput [value]="rolesDetails?.name" id="name" name="name" formControlName="name" required />
+      </mat-form-field>
+      <div class="col-1"></div>
     </div>
     <div class="row">
-        <div class="col-3">
-            <mat-checkbox formControlName="adminRights" > <span class="text-15px"> Admin Rights</span> </mat-checkbox>
-        </div>
-        <div class="col-3">
-            <mat-checkbox formControlName="attendanceEditRights" > <span > Attendance Edit Rights</span> </mat-checkbox>
-        </div>
-        <div class="col-3">
-            <mat-checkbox formControlName="timetableRights" > <span > Timetable Rights</span> </mat-checkbox>
-        </div>
+      <div class="col-3">
+        <mat-checkbox  formControlName="adminRights">
+          <span class="text-15px"> Admin Rights</span>
+        </mat-checkbox>
+      </div>
+      <div class="col-3">
+        <mat-checkbox  formControlName="attendanceEditRights">
+          <span> Attendance Edit Rights</span>
+        </mat-checkbox>
+      </div>
+      <div class="col-3">
+        <mat-checkbox  formControlName="timetableRights">
+          <span> Timetable Rights</span>
+        </mat-checkbox>
+      </div>
     </div>
     <!-- row2 -->
     <div class="row mt-5">
-        <div class="col-3">
-            <mat-checkbox formControlName="teacherRecordEditRights" > <span class="text-15px"> Teacher Record Edit Rights</span> </mat-checkbox>
-        </div>
-        <div class="col-3">
-            <mat-checkbox formControlName="studentRecordEditRights" > <span > Student Record Edit Rights</span> </mat-checkbox>
-        </div>
-        <div class="col-3">
-            <mat-checkbox formControlName="courseRegistrationRights" > <span >Course Registration Rights</span> </mat-checkbox>
-        </div>
-    </div>   
+      <div class="col-3">
+        <mat-checkbox formControlName="teacherRecordEditRights">
+          <span class="text-15px"> Teacher Record Edit Rights</span>
+        </mat-checkbox>
+      </div>
+      <div class="col-3">
+        <mat-checkbox  formControlName="studentRecordEditRights">
+          <span> Student Record Edit Rights</span>
+        </mat-checkbox>
+      </div>
+      <div class="col-3">
+        <mat-checkbox  formControlName="courseRegistrationRights">
+          <span>Course Registration Rights</span>
+        </mat-checkbox>
+      </div>
+    </div>
     <!--row 3  -->
     <div class="row mt-5">
-        <div class="col-3">
-            <mat-checkbox formControlName="timetableRecordsRights" > <span class="text-15px"> Time Table Record Rights</span> </mat-checkbox>
-        </div>
-        <div class="col-3">
-            <mat-checkbox formControlName="logViewRights" > <span>Log View Rights</span> </mat-checkbox>
-        </div>
-        
-    </div> 
-    
-  
-    <p >
-      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="Form.invalid">Submit</button>
+      <div class="col-3">
+        <mat-checkbox  formControlName="timetableRecordsRights">
+          <span class="text-15px"> Time Table Record Rights</span>
+        </mat-checkbox>
+      </div>
+      <div class="col-3">
+        <mat-checkbox  formControlName="logViewRights">
+          <span>Log View Rights</span>
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <p>
+      <button
+        class="mt-5"
+        mat-raised-button
+        color="primary"
+        type="submit"
+      >
+        Submit
+      </button>
     </p>
-  
-</form>
-  
+  </form>
+</div>
