@@ -42,6 +42,7 @@ export class CourseListComponent {
 
   async getList() {
     const res = await this._admin.getCourses();
+    console.log(res);
     if (res) {
       const tempCourse: CourseModel[] = res.map(item => this._mapping.mapCourse(item));
       this.coursesList.data = tempCourse;

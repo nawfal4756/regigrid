@@ -13,3 +13,25 @@
     margin-top: 10;
     display: block; /* Ensures proper block-level display */
   }
+
+  
+  
+  .text-white {
+    color: white;
+    font-size: 18px; /* Adjust the font size as needed */
+  }
+  .example-card {
+    max-width: 150px;
+    max-height: 30px;
+    margin-left: 10px;
+    background-color: red;
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    
+  }
+  .card-content{
+    color: white;
+    font-size: larger;
+  }
+  

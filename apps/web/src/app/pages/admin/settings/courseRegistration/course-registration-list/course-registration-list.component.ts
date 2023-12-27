@@ -16,6 +16,7 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./course-registration-list.component.scss']
 })
 export class CourseRegistrationListComponent {
+  activity:string;
   color: ThemePalette = 'primary';
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
@@ -40,6 +41,7 @@ export class CourseRegistrationListComponent {
     private _mapping: AdminMappingService
   ) {
     this.coursesList = new MatTableDataSource<CourseModel>();
+    this.activity='ACTIVE'
   }
 
   async ngOnInit() {
@@ -72,6 +74,10 @@ export class CourseRegistrationListComponent {
   }
 
   onEnroll(element: any) {
+    
+  }
+
+  onDrop(element: any ){
     
   }
 
