@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
@@ -14,6 +16,9 @@ import { StudentModel } from 'types';
   styleUrls: ['./student-list.component.scss']
 })
 export class StudentListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = ['position','rollNumber', 'name','email','batch','cgpa','actions'];
   studentsList: MatTableDataSource<StudentModel>
   count: number = 1; // Start from 1 or any initial count

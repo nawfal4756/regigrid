@@ -74,8 +74,10 @@ export class CourseSelectionDialogueBoxComponent {
   });
 
   public optionSelected(event: any) {
+    // console.log(event.option.value)
     this.selectedCourseId = event.option.value;
     this.addCourseDialog.controls['courseId'].setValue(this.selectedCourseId);
+    
   }
 
   async getList() {

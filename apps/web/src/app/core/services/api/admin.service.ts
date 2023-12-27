@@ -1,22 +1,24 @@
 import { HttpClient } from '@angular/common/http';
 import { EventEmitter, Injectable } from '@angular/core';
+import { EnvService } from '../env/env.service';
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class AdminService {
   updatedValue: EventEmitter<any> = new EventEmitter();
-  constructor(private _http: HttpClient) {}
+  constructor(private _http: HttpClient, private envService: EnvService) {}
 
   // batches
   async getBatches(): Promise<any> {
-    return this._http.get('/api/admin/batch').pipe().toPromise();
+    return this._http.get( this.envService.apiBaseUrl + '/api/admin/batch').pipe().toPromise();
   }
 
   // get batch by Id
   async getBatchById(id: string): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/batch/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/batch/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -26,11 +28,11 @@ export class AdminService {
     let body = {
       name: name ? name : null,
     };
-    return this._http.post('/api/admin/batch', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/batch', body).pipe().toPromise();
   }
 
   async deleteBatch(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/batch/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/batch/${id}`).pipe().toPromise();
   }
 
   async updateBatch(id: number, name: string): Promise<any> {
@@ -38,17 +40,17 @@ export class AdminService {
       name: name ? name : null,
     };
 
-    return this._http.put(`/api/admin/batch/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/batch/${id}`, body).pipe().toPromise();
   }
 
   // campus
   async getCampus(): Promise<any> {
-    return this._http.get('/api/admin/campus').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/campus').pipe().toPromise();
   }
 
   async getCampusById(id: string): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/campus/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/campus/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -59,11 +61,11 @@ export class AdminService {
       name: name ? name : null,
       cityId: cityId ? cityId : null,
     };
-    return this._http.post('/api/admin/campus', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/campus', body).pipe().toPromise();
   }
 
   async deleteCampus(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/campus/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/campus/${id}`).pipe().toPromise();
   }
 
   async updateCampus(id: number, name: string, cityId: number): Promise<any> {
@@ -71,17 +73,17 @@ export class AdminService {
       name: name ? name : null,
       cityId: cityId ? cityId : null,
     };
-    return this._http.put(`/api/admin/campus/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/campus/${id}`, body).pipe().toPromise();
   }
 
   // city
   async getCity(): Promise<any> {
-    return this._http.get('/api/admin/city').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/city').pipe().toPromise();
   }
 
   async getCityById(id: string): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/city/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/city/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -91,11 +93,11 @@ export class AdminService {
     let body = {
       name: name ? name : null,
     };
-    return this._http.post('/api/admin/city', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/city', body).pipe().toPromise();
   }
 
   async deleteCity(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/city/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/city/${id}`).pipe().toPromise();
   }
 
   async updateCity(id: number, name: string): Promise<any> {
@@ -103,17 +105,17 @@ export class AdminService {
       name: name ? name : null,
     };
 
-    return this._http.put(`/api/admin/city/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/city/${id}`, body).pipe().toPromise();
   }
 
   // courses -getCourses
   async getCourses(): Promise<any> {
-    return this._http.get('/api/admin/course').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/course').pipe().toPromise();
   }
 
   async getCourseById(code: string): Promise<any> {
     if (code) {
-      return this._http.get(`/api/admin/course/${code}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/course/${code}`).pipe().toPromise();
     }
     return null;
   }
@@ -132,11 +134,11 @@ export class AdminService {
       creditHours: creditHours ? creditHours : null,
       courseType: courseType ? courseType : null,
     };
-    return this._http.post('/api/admin/course', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/course', body).pipe().toPromise();
   }
 
   async deleteCourse(code: number): Promise<any> {
-    return this._http.delete(`/api/admin/course/${code}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/course/${code}`).pipe().toPromise();
   }
 
   async updateCourse(
@@ -162,17 +164,17 @@ export class AdminService {
       courseType: courseType ? courseType : null,
     };
 
-    return this._http.put(`/api/admin/course/${code}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/course/${code}`, body).pipe().toPromise();
   }
 
   // student
   async getStudents(): Promise<any> {
-    return this._http.get('/api/student').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/student').pipe().toPromise();
   }
 
   async getStudentById(id: string): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/student/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/student/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -191,11 +193,11 @@ export class AdminService {
       creditHours: creditHours ? creditHours : null,
       courseType: courseType ? courseType : null,
     };
-    return this._http.post('/api/admin/course', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/course', body).pipe().toPromise();
   }
 
   async deleteStudent(code: number): Promise<any> {
-    return this._http.delete(`/api/admin/course/${code}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/course/${code}`).pipe().toPromise();
   }
 
   async updateStudent(
@@ -213,17 +215,17 @@ export class AdminService {
       courseType: courseType ? courseType : null,
     };
 
-    return this._http.put(`/api/admin/course/${code}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/course/${code}`, body).pipe().toPromise();
   }
 
   // roles - getRoles
   async getRoles(): Promise<any> {
-    return this._http.get('/api/admin/roles').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/roles').pipe().toPromise();
   }
 
   async getRoleById(id: number): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/roles/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/roles/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -258,11 +260,11 @@ export class AdminService {
         ? teacherRecordEditRights
         : false,
     };
-    return this._http.post('/api/admin/roles', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/roles', body).pipe().toPromise();
   }
 
   async deleteRole(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/roles/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/roles/${id}`).pipe().toPromise();
   }
 
   async updateRole
@@ -298,17 +300,17 @@ export class AdminService {
         : false,
     };
 
-    return this._http.put(`/api/admin/roles/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/roles/${id}`, body).pipe().toPromise();
   }
 
   // days - getDay
   async getdays(): Promise<any> {
-    return this._http.get('/api/admin/day').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/day').pipe().toPromise();
   }
 
   async getDayById(id: string): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/day/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/day/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -318,11 +320,11 @@ export class AdminService {
       name: name ? name : null,
       campusId: campusId ? campusId : null,
     };
-    return this._http.post('/api/admin/day', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/day', body).pipe().toPromise();
   }
 
   async deleteDay(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/day/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/day/${id}`).pipe().toPromise();
   }
 
   async updateDay(id: number, name: string, campusId: number): Promise<any> {
@@ -330,17 +332,17 @@ export class AdminService {
       name: name ? name : null,
       campusId: campusId ? campusId : null,
     };
-    return this._http.put(`/api/admin/day/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/day/${id}`, body).pipe().toPromise();
   }
 
   // venue
   async getVenue(): Promise<any> {
-    return this._http.get('/api/admin/venue').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/venue').pipe().toPromise();
   }
 
   async getVenueById(id: string): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/venue/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/venue/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -356,11 +358,11 @@ export class AdminService {
       capacity: capacity ? capacity : null,
       building: building ? building : null,
     };
-    return this._http.post('/api/admin/venue', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/venue', body).pipe().toPromise();
   }
 
   async deleteVenue(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/venue/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/venue/${id}`).pipe().toPromise();
   }
 
   async updateVenue(
@@ -384,17 +386,17 @@ export class AdminService {
       capacity: capacity ? capacity : null,
       campusId: campusId ? campusId : null,
     };
-    return this._http.put(`/api/admin/venue/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/venue/${id}`, body).pipe().toPromise();
   }
 
   // domain
   async getDomain(): Promise<any> {
-    return this._http.get('/api/admin/domain').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/domain').pipe().toPromise();
   }
 
   async getDomainById(code: string): Promise<any> {
     if (code) {
-      return this._http.get(`/api/admin/domain/${code}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/domain/${code}`).pipe().toPromise();
     }
     return null;
   }
@@ -404,11 +406,11 @@ export class AdminService {
       name: name ? name : null,
       shortForm: shortForm ? shortForm : null,
     };
-    return this._http.post('/api/admin/domain', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/domain', body).pipe().toPromise();
   }
 
   async deleteDomain(code: string): Promise<any> {
-    return this._http.delete(`/api/admin/domain/${code}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/domain/${code}`).pipe().toPromise();
   }
 
   async updateDomain(
@@ -421,21 +423,22 @@ export class AdminService {
       name: name ? name : null,
       shortForm: shortForm ? shortForm : null,
     };
-    return this._http.put(`/api/admin/domain/${code}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/domain/${code}`, body).pipe().toPromise();
   }
 
   // slot
   async getSlot(): Promise<any> {
-    return this._http.get('/api/admin/slot').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/slot').pipe().toPromise();
   }
 
   async addSlot(
     name: string,
-    startTime: string,
-    endTime: string,
+    startTime: Date,
+    endTime: Date,
     campusId: number,
     dayId: number,
   ): Promise<any> {
+    console.log(dayId);
     let body = {
       name: name ? name : null,
       startTime: startTime ? startTime : null,
@@ -443,11 +446,11 @@ export class AdminService {
       campusId: campusId ? campusId : null,
       dayid: dayId ? dayId : null,
     };
-    return this._http.post('/api/admin/slot', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/slot', body).pipe().toPromise();
   }
 
   async deleteSlot(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/slot/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/slot/${id}`).pipe().toPromise();
   }
 
   async updateSlot(
@@ -466,13 +469,13 @@ export class AdminService {
       campusId: campusId ? campusId : null,
       dayid: dayId ? dayId : null,
     };
-    return this._http.put(`/api/admin/domain/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/domain/${id}`, body).pipe().toPromise();
   }
 
   // teacherr
   // student
   async getTeacher(): Promise<any> {
-    return this._http.get('/api/teacher').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/teacher').pipe().toPromise();
   }
 
   async addTeacher(
@@ -489,11 +492,11 @@ export class AdminService {
       creditHours: creditHours ? creditHours : null,
       courseType: courseType ? courseType : null,
     };
-    return this._http.post('/api/admin/course', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/course', body).pipe().toPromise();
   }
 
   async deleteTeacher(code: number): Promise<any> {
-    return this._http.delete(`/api/admin/course/${code}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/course/${code}`).pipe().toPromise();
   }
 
   async updateTeacher(
@@ -511,13 +514,13 @@ export class AdminService {
       courseType: courseType ? courseType : null,
     };
 
-    return this._http.put(`/api/admin/course/${code}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/course/${code}`, body).pipe().toPromise();
   }
 
   //study Plan
   async getStudyPlanById(id: number): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/studyPlan/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/studyPlan/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -532,7 +535,7 @@ export class AdminService {
       batchId: batchId ? batchId : null,
       minCreditHours: minCreditHours ? minCreditHours : null,
     };
-    return this._http.post('/api/admin/studyplan', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/studyplan', body).pipe().toPromise();
   }
 
   async updateStudyPlan(
@@ -549,24 +552,24 @@ export class AdminService {
     };
 
     return this._http
-      .put(`/api/admin/studyplan/${id}`, body)
+      .put(this.envService.apiBaseUrl +`/api/admin/studyplan/${id}`, body)
       .pipe()
       .toPromise();
   }
 
   async deleteStudyPlan(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/studyplan/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/studyplan/${id}`).pipe().toPromise();
   }
 
   async getStudyPlan(): Promise<any> {
-    return this._http.get('/api/admin/studyplan').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/studyplan').pipe().toPromise();
   }
 
   //Study Plan Course
   async getStudyPlanCourse(studyPlanId: number): Promise<any> {
     if (studyPlanId) {
       return this._http
-        .get(`/api/admin/studyplancourse/${studyPlanId}`)
+        .get(this.envService.apiBaseUrl +`/api/admin/studyplancourse/${studyPlanId}`)
         .pipe()
         .toPromise();
     }
@@ -584,7 +587,7 @@ export class AdminService {
       courseId: courseId ? courseId : null,
     };
     return this._http
-      .post('/api/admin/studyplancourse', body)
+      .post(this.envService.apiBaseUrl +'/api/admin/studyplancourse', body)
       .pipe()
       .toPromise();
   }
@@ -594,7 +597,7 @@ export class AdminService {
     courseId: string,
   ): Promise<any> {
     return this._http
-      .delete(
+      .delete(this.envService.apiBaseUrl +
         `/api/admin/studyplancourse/studyplan/${studyPlanId}/course/${courseId}`,
       )
       .pipe()
@@ -605,13 +608,13 @@ export class AdminService {
   // course semester 
   async getCourseSemester(domainShortForm: string): Promise <any>{
     if(domainShortForm){
-      return this._http.get(`/api/admin/coursesemester/${domainShortForm}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/coursesemester/${domainShortForm}`).pipe().toPromise();
     }
     return null ;
   }
 
   async deleteCourseSemester (courseCode: string): Promise <any>{
-    return this._http.delete(`/api/admin/coursesemester/${courseCode}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/coursesemester/${courseCode}`).pipe().toPromise();
   }
 
   async addCourseSemester (courseId:string , domainId : string ): Promise<any> {
@@ -619,18 +622,18 @@ export class AdminService {
       courseId: courseId ? courseId : null ,
       domainId: domainId? domainId : null 
     };
-    return this._http.post('/api/admin/coursesemester', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/coursesemester', body).pipe().toPromise();
   }
 
 
   // semester 
   async getSemester(): Promise<any> {
-    return this._http.get('/api/admin/semester').pipe().toPromise();
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/semester').pipe().toPromise();
   }
 
   async getSemesterById(id: number): Promise<any> {
     if (id) {
-      return this._http.get(`/api/admin/semester/${id}`).pipe().toPromise();
+      return this._http.get(this.envService.apiBaseUrl +`/api/admin/semester/${id}`).pipe().toPromise();
     }
     return null;
   }
@@ -640,11 +643,11 @@ export class AdminService {
       name: name ? name : null,
       active: active ? active : false
     };
-    return this._http.post('/api/admin/semester', body).pipe().toPromise();
+    return this._http.post(this.envService.apiBaseUrl +'/api/admin/semester', body).pipe().toPromise();
   }
 
   async deleteSemester(id: number): Promise<any> {
-    return this._http.delete(`/api/admin/semester/${id}`).pipe().toPromise();
+    return this._http.delete(this.envService.apiBaseUrl +`/api/admin/semester/${id}`).pipe().toPromise();
   }
 
   async updateSemester(id:number ,name: string , active: boolean ): Promise<any> {
@@ -653,7 +656,7 @@ export class AdminService {
       active : active ? active : false ,
     };
 
-    return this._http.put(`/api/admin/semester/${id}`, body).pipe().toPromise();
+    return this._http.put(this.envService.apiBaseUrl +`/api/admin/semester/${id}`, body).pipe().toPromise();
   }
 }
 

@@ -57,7 +57,7 @@ export class RolesFormComponent {
 
   // add New Form Api
   async onSubmit() {
-    console.log(this.Form.value);
+    console.log("THese are the roles i submitted",this.Form.value);
     if(this.rolesDetails){
       const res = await this._admin.updateRole(
         this.rolesDetails.id ,

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
@@ -16,26 +16,31 @@ export class CampusFormComponent {
   campusDetails: any;
   formHeading: string;
 
+  batchForm: FormGroup;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private formBuilder: FormBuilder,
     private _admin: AdminService,
     private _mapping: AdminMappingService,
   ) {
     this.cityList = new MatTableDataSource<CityModel>();
     this.formHeading = 'Add new campus record';
+
+    // Initialize the form with FormBuilder
+    this.batchForm = this.formBuilder.group({
+      campus: [''],
+      cityId: ['', Validators.required], // Required field
+    });
   }
 
-  batchForm = new FormGroup({
-    campus: new FormControl(),
-    cityId: new FormControl(),
-  });
-
-  async ngOnInit() {
-    await this.getList();
+  ngOnInit() {
+    this.getList();
     this.route.queryParams.subscribe(async (params) => {
       if (params) {
-        this.getCampus(params['id']);
+        await this.getCampus(params['id']);
+        this.setDefaultCity(); // Set default city after getting campus details
       }
     });
   }
@@ -46,7 +51,6 @@ export class CampusFormComponent {
       if (res) {
         this.formHeading = 'Edit campus record';
         this.campusDetails = this._mapping.mapCampus(res);
-        console.log(this.campusDetails);
       }
     } catch (error) {
       console.error('Error fetching batch details:', error);
@@ -61,7 +65,12 @@ export class CampusFormComponent {
       );
       this.cityList.data = tempCity;
     }
-    console.log(this.cityList.data);
+  }
+
+  setDefaultCity() {
+    if (this.campusDetails && this.campusDetails.cityId) {
+      this.batchForm.patchValue({ cityId: this.campusDetails.cityId });
+    }
   }
 
   // add New Form Api

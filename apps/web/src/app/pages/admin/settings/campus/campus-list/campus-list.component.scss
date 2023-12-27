@@ -7,3 +7,9 @@ table {
   font-size: 14px;
   width: 100%;
 }
+.custom-spinner {
+   
+  margin: 0 auto; /* Centers the spinner horizontally */
+  margin-top: 10;
+  display: block; /* Ensures proper block-level display */
+}

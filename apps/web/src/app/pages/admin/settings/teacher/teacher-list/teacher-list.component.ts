@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
 
@@ -32,6 +34,9 @@ const ELEMENT_DATA: PeriodicElement[] = [
   styleUrls: ['./teacher-list.component.scss']
 })
 export class TeacherListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   count :number =1;
   displayedColumns: string[] = ['position', 'name','email','teacherRoom','campus','actions'];
   dataSource = new MatTableDataSource(ELEMENT_DATA);

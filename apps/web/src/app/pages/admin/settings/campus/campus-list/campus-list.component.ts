@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
 import { elementAt } from 'rxjs';
@@ -13,6 +15,9 @@ import { CampusModel } from 'types';
   styleUrls: ['./campus-list.component.scss']
 })
 export class CampusListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = ['position', 'name','city','actions'];
   campusList: MatTableDataSource<CampusModel>;
   count: number = 1; // Start from 1 or any initial count

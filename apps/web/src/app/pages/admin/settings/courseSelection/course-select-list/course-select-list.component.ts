@@ -6,6 +6,8 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 import { CourseModel, DomainModel } from 'types';
 import { CourseSelectionDialogueBoxComponent } from '../course-selection-dialogue-box/course-selection-dialogue-box.component';
 import { MatDialog } from '@angular/material/dialog';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-course-select-list',
@@ -13,6 +15,9 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./course-select-list.component.scss'],
 })
 export class CourseSelectListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = [
     'position',
     'Course code',

@@ -10,17 +10,17 @@
     </div>
     <div class="row">
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.adminRights" formControlName="adminRights">
+        <mat-checkbox  formControlName="adminRights">
           <span class="text-15px"> Admin Rights</span>
         </mat-checkbox>
       </div>
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.attendanceEditRights" formControlName="attendanceEditRights">
+        <mat-checkbox  formControlName="attendanceEditRights">
           <span> Attendance Edit Rights</span>
         </mat-checkbox>
       </div>
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.timetableRights" formControlName="timetableRights">
+        <mat-checkbox  formControlName="timetableRights">
           <span> Timetable Rights</span>
         </mat-checkbox>
       </div>
@@ -28,17 +28,17 @@
     <!-- row2 -->
     <div class="row mt-5">
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.teacherRecordEditRights" formControlName="teacherRecordEditRights">
+        <mat-checkbox formControlName="teacherRecordEditRights">
           <span class="text-15px"> Teacher Record Edit Rights</span>
         </mat-checkbox>
       </div>
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.studentRecordEditRights" formControlName="studentRecordEditRights">
+        <mat-checkbox  formControlName="studentRecordEditRights">
           <span> Student Record Edit Rights</span>
         </mat-checkbox>
       </div>
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.courseRegistrationRights" formControlName="courseRegistrationRights">
+        <mat-checkbox  formControlName="courseRegistrationRights">
           <span>Course Registration Rights</span>
         </mat-checkbox>
       </div>
@@ -46,12 +46,12 @@
     <!--row 3  -->
     <div class="row mt-5">
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.timetableRecordsRights" formControlName="timetableRecordsRights">
+        <mat-checkbox  formControlName="timetableRecordsRights">
           <span class="text-15px"> Time Table Record Rights</span>
         </mat-checkbox>
       </div>
       <div class="col-3">
-        <mat-checkbox [checked]="rolesDetails?.logViewRights" formControlName="logViewRights">
+        <mat-checkbox  formControlName="logViewRights">
           <span>Log View Rights</span>
         </mat-checkbox>
       </div>
@@ -63,7 +63,6 @@
         mat-raised-button
         color="primary"
         type="submit"
-        [disabled]="Form.invalid"
       >
         Submit
       </button>

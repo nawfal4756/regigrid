@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
@@ -15,6 +17,9 @@ export class VenueListComponent {
   displayedColumns: string[] = ['position', 'name','building','campus','capacity','actions'];
   venueList: MatTableDataSource<VenueModel>;
   count: number = 1; // Start from 1 or any initial count
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
 
   // Function to increment count
   incrementCount(): void {
@@ -56,6 +61,7 @@ export class VenueListComponent {
   }
 
   onEdit(element: any) {
+    console.log(element);
     this.router.navigate(['admin/settings/venue/form'], {
       queryParams: { id: element.id }
     });

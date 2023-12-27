@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
@@ -12,6 +14,9 @@ import { DomainModel, SemesterModel } from 'types';
   styleUrls: ['./semester-list.component.scss']
 })
 export class SemesterListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = ['position', 'Name','Active','actions'];
   semesterList: MatTableDataSource<SemesterModel>;
   count: number = 1; 

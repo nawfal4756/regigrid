@@ -1,0 +1,15 @@
+.button-container {
+    // display: flex;
+    align-items: center; /* Align items vertically */
+  }
+  
+  .button-group {
+    display: flex;
+    gap: 10px; /* Adjust the spacing between buttons */
+  }
+  .custom-spinner {
+   
+    margin: 0 auto; /* Centers the spinner horizontally */
+    margin-top: 10;
+    display: block; /* Ensures proper block-level display */
+  }

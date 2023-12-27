@@ -25,10 +25,18 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import {
+  ProgressSpinnerMode,
+  MatProgressSpinnerModule,
+} from '@angular/material/progress-spinner';
+import { MatSliderModule } from '@angular/material/slider';
+import { FormsModule } from '@angular/forms';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatCardModule } from '@angular/material/card';
+import {MatDialog,MatDialogActions,MatDialogClose,MatDialogContent,MatDialogTitle} from '@angular/material/dialog';
 
-
-// ng components 
-import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+// ng components
+import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
 
 //Components
 import { AdminComponent } from './pages/admin/admin.component';
@@ -61,7 +69,8 @@ import { VenueFormComponent } from './pages/admin/settings/venue/venue-form/venu
 import { VenueListComponent } from './pages/admin/settings/venue/venue-list/venue-list.component';
 import { RegisterCoursesComponent } from './pages/course_registration/register-courses/register-courses.component';
 import { StudyPlanFormComponent } from './pages/admin/settings/studyPlan/study-plan-form/study-plan-form.component';
-import { StudyPlanListComponent } from './pages/admin/settings/studyPlan/study-plan-list/study-plan-list.component';import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
+import { StudyPlanListComponent } from './pages/admin/settings/studyPlan/study-plan-list/study-plan-list.component';
+import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
 //Services
 import { EnvServiceProvider } from './core/services/env/env.service.provider';
 
@@ -74,11 +83,12 @@ import {
   NbTimepickerModule,
 } from '@nebular/theme';
 import { SemesterDynamicTableComponent } from './pages/admin/settings/studyPlan/semester-dynamic-table/semester-dynamic-table.component';
-import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
+import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';
+import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
 import { SemesterListComponent } from './pages/admin/settings/semester/semester-list/semester-list.component';
 import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
 import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
-
+import { RegistrationDialogBoxComponent } from './pages/admin/settings/courseRegistration/registration-dialog-box/registration-dialog-box.component';
 
 @NgModule({
   declarations: [
@@ -120,7 +130,8 @@ import { CourseRegistrationListComponent } from './pages/admin/settings/courseRe
     CourseSelectListComponent,
     SemesterListComponent,
     SemesterFormComponent,
-    CourseRegistrationListComponent
+    CourseRegistrationListComponent,
+    RegistrationDialogBoxComponent,
   ],
 
   imports: [
@@ -149,6 +160,12 @@ import { CourseRegistrationListComponent } from './pages/admin/settings/courseRe
     MatNativeDateModule,
     MatDialogModule,
     MatAutocompleteModule,
+    MatProgressSpinnerModule,
+    MatAutocompleteModule,
+    MatSliderModule,
+    MatCardModule,
+    MatRadioModule,
+    
 
     // nebular
     NbThemeModule,
@@ -158,7 +175,7 @@ import { CourseRegistrationListComponent } from './pages/admin/settings/courseRe
     NbInputModule,
 
     // ng
-    NgxMaterialTimepickerModule
+    NgxMaterialTimepickerModule,
   ],
   providers: [EnvServiceProvider],
   bootstrap: [AppComponent],

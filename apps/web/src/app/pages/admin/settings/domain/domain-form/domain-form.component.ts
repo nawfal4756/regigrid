@@ -52,7 +52,7 @@ export class DomainFormComponent {
   async onSubmit() {
     if (this.domainDetails) {
       const res = await this._admin.updateDomain(
-        this.domainDetails.code,
+        this.domainDetails.shortForm,
         this.Form.value.domainName,
         this.Form.value.shortForm,
       );
