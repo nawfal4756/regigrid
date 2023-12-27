@@ -257,7 +257,7 @@ model StudentSemesterCourses {
   courseCode        String
   course            Course              @relation(fields: [courseCode], references: [code])
   grade             String              @default("I")
-  gpa               Float
+  gpa               Float               @default(0)
   studentAttendance StudentAttendance[]
   createdAt         DateTime            @default(now())
   updatedAt         DateTime?           @updatedAt
