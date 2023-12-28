@@ -37,6 +37,10 @@ export class SlotListComponent {
     this.slotList = new MatTableDataSource<SlotModel>();
   }
 
+  data=[
+    {id:1,name:'IS-7A' ,startTime:'12:10 PM' , endTime:'01:10 PM' , campus:'Main Campus', day:'Monday' }
+  ];
+
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;

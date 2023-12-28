@@ -24,7 +24,9 @@ export class SemesterListComponent {
   incrementCount(): void {
     this.count++;
   }
-  
+  data =[
+    {id:1,name:'Summer Semester' , active:true}
+  ];
   constructor
   (
     private router: Router,
