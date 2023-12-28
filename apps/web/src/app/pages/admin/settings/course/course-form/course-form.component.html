@@ -55,9 +55,9 @@
         <mat-label>Course Type </mat-label>
         <mat-select formControlName="courseType" required>
           <mat-option
-            *ngFor="let courseType of courseTypes"
-            [value]="courseType"
-            >{{ courseType }}</mat-option
+            *ngFor="let courseType of courseTypeList.data"
+            [value]="courseType.id"
+            >{{ courseType.name }}</mat-option
           >
         </mat-select>
       </mat-form-field>

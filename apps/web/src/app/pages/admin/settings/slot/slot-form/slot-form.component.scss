@@ -1,0 +1,7 @@
+/* Change button color to blue */
+::ng-deep .ngx-material-timepicker-dial button {
+    background-color: blue !important;
+    color: white !important; /* Text color */
+    /* Add any other styles as needed */
+  }
+  

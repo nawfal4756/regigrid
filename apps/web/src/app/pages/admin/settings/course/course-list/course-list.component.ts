@@ -22,6 +22,7 @@ export class CourseListComponent {
   displayedColumns: string[] = ['position','code', 'name','description','creditHours','courseType','actions'];
   coursesList: MatTableDataSource<CourseModel>;
   count: number = 1; // Start from 1 or any initial count
+  data: any ;
 
   // Function to increment count
   incrementCount(): void {
@@ -47,6 +48,8 @@ export class CourseListComponent {
       const tempCourse: CourseModel[] = res.map(item => this._mapping.mapCourse(item));
       this.coursesList.data = tempCourse;
     }
+    
+    
   }
 
   applyFilter(event: Event) {

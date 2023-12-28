@@ -245,20 +245,22 @@ export class AdminService {
       name: name ? name : null,
       adminRights: adminRights ? adminRights : false,
       attendanceEditRights: attendanceEditRights ? attendanceEditRights : false,
-      courseRegistrationRights: courseRegistrationRights
-        ? courseRegistrationRights
-        : false,
       timetableRights: timetableRights ? timetableRights : false,
-      timetableRecordsRights: timetableRecordsRights
-        ? timetableRecordsRights
-        : false,
-      logViewRights: logViewRights ? logViewRights : false,
-      studentRecordEditRights: studentRecordEditRights
-        ? studentRecordEditRights
-        : false,
+      
       teacherRecordEditRights: teacherRecordEditRights
         ? teacherRecordEditRights
         : false,
+      studentRecordEditRights: studentRecordEditRights
+        ? studentRecordEditRights
+        : false,
+        courseRegistrationRights: courseRegistrationRights
+        ? courseRegistrationRights
+        : false,
+        timetableRecordsRights: timetableRecordsRights
+        ? timetableRecordsRights
+        : false,
+        logViewRights: logViewRights ? logViewRights : false,
+      
     };
     return this._http.post(this.envService.apiBaseUrl +'/api/admin/roles', body).pipe().toPromise();
   }
@@ -657,6 +659,12 @@ export class AdminService {
     };
 
     return this._http.put(this.envService.apiBaseUrl +`/api/admin/semester/${id}`, body).pipe().toPromise();
+  }
+
+
+  // get all courseTypes 
+  async getCourseTypes():Promise<any>{
+    return this._http.get(this.envService.apiBaseUrl +'/api/admin/coursetype').pipe().toPromise();
   }
 }
 
