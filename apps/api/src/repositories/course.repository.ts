@@ -12,11 +12,28 @@ export class CourseRepository implements BaseRepo<Course> {
       where: {
         code,
       },
+      include: {
+        courseCourseType: {
+          include: {
+            courseType: true,
+          },
+        },
+        coursesPreReq: true,
+      },
     });
   }
 
   getAll() {
-    return this.prisma.course.findMany();
+    return this.prisma.course.findMany({
+      include: {
+        courseCourseType: {
+          include: {
+            courseType: true,
+          },
+        },
+        coursesPreReq: true,
+      },
+    });
   }
 
   add(data: CourseDTO) {

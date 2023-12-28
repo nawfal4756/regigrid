@@ -1,16 +1,17 @@
-<h2> Add New Day</h2>
-<form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
+<div class="container mt-5">
+<h2> {{ formHeading }}</h2>
+<form [formGroup]="dayForm" (ngSubmit)="onSubmit()" class="mt-5">
 
     <div class="row">  
         <mat-form-field class="col-4">
             <mat-label>Name</mat-label>
-            <input matInput id="name" name="name" formControlName="name" required>
+            <input [value]="dayDetails?.name" matInput id="name" name="name" formControlName="name" required>
         </mat-form-field>
         <div class="col-1"></div> 
         <mat-form-field class="col-2" >
             <mat-label>Campus </mat-label>
             <mat-select formControlName="campus" required>
-                <mat-option *ngFor="let campus of campuses" [value]="campus">{{campus}}</mat-option>
+                <mat-option *ngFor="let campus of campusList.data" [value]="campus.id">{{campus.name}}</mat-option>
             </mat-select>
         </mat-form-field>
     </div>
@@ -19,8 +20,8 @@
     
   
     <p >
-      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="Form.invalid">Submit</button>
+      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="dayForm.invalid">Submit</button>
     </p>
   
 </form>
-  
+</div>  

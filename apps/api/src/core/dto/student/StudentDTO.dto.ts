@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsNumber, IsString } from 'class-validator';
 
 export class StudentDTO {
   @ApiProperty()
@@ -21,4 +21,14 @@ export class StudentDTO {
   @IsString()
   @IsNotEmpty()
   batchId: number = null;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  domainShortForm: string = null;
+
+  @ApiProperty()
+  @IsNumber()
+  @IsNotEmpty()
+  campusId: number = null;
 }

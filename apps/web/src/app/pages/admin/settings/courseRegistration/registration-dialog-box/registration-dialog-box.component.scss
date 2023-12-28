@@ -1,0 +1,10 @@
+/* Set width of the dialog content */
+.mat-dialog-container {
+    max-width: 40vw; /* 40% of the viewport width */
+  }
+  
+  /* Style the mat-dialog-title heading as bold */
+  h1.mat-dialog-title {
+    font-weight: bold;
+  }
+  

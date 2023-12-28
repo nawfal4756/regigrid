@@ -1,6 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { AdminModel, CampusModel, RolesModel } from 'types';
+import { AdminModel } from 'types';
+import { RoleEntity } from './Role.entity';
+import { CampusEntity } from './Campus.entity';
 
 export class AdminEntity implements AdminModel {
   @ApiProperty()
@@ -16,19 +18,19 @@ export class AdminEntity implements AdminModel {
   roleId: number = null;
 
   @ApiProperty()
+  role?: RoleEntity = null;
+
+  @ApiProperty()
   campusId: number = null;
+
+  @ApiProperty()
+  campus?: CampusEntity = null;
 
   @Exclude()
   createdAt: Date;
 
   @Exclude()
   updatedAt: Date;
-
-  @ApiProperty()
-  role: RolesModel = null;
-
-  @ApiProperty()
-  campus: CampusModel = null;
 
   constructor(partial: Partial<AdminEntity>) {
     Object.assign(this, partial);

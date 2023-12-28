@@ -7,7 +7,7 @@ export class VenueModel implements Venue {
   building: string = null;
   capacity: number = null;
   campusId: number = null;
-  campus: CampusModel = null;
+  campus?: CampusModel = null;
   createdAt: Date = null;
   updatedAt: Date = null;
 }

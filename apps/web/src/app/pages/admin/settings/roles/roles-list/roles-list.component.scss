@@ -13,3 +13,10 @@ table {
     background-color: rgb(216, 23, 23);
     border-radius: 50px;
   }
+  .custom-spinner {
+   
+    margin: 0 auto; /* Centers the spinner horizontally */
+    margin-top: 10;
+    margin-left: 500;
+    display: block; /* Ensures proper block-level display */
+  }

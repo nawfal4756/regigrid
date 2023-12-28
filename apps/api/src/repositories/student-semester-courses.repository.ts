@@ -1,0 +1,16 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from 'src/utils/prisma/prisma.service';
+
+@Injectable()
+export class StudentSemesterCoursesRepository {
+  constructor(private prisma: PrismaService) {}
+
+  add(studentSemesterId: number, courseCode: string) {
+    return this.prisma.studentSemesterCourses.create({
+      data: {
+        studentSemesterId,
+        courseCode,
+      },
+    });
+  }
+}

@@ -1,7 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { DayModel } from 'types';
-import { CampusModel, SlotModel } from 'types';
+import { SlotModel } from 'types';
+import { CampusEntity } from './Campus.entity';
+import { DayEntity } from './Day.entity';
 
 export class SlotEntity implements SlotModel {
   @ApiProperty()
@@ -20,13 +21,13 @@ export class SlotEntity implements SlotModel {
   campusId: number = null;
 
   @ApiProperty()
-  campus: CampusModel = null;
+  campus?: CampusEntity = null;
 
   @ApiProperty()
   dayId: number = null;
 
   @ApiProperty()
-  day: DayModel = null;
+  day?: DayEntity = null;
 
   @Exclude()
   createdAt: Date = null;

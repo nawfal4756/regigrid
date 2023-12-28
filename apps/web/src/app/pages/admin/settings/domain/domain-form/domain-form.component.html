@@ -1,29 +1,45 @@
-<h2> Add New Domain</h2>
-<form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
-
-    <div class="row">  
-        <mat-form-field class="col-4">
-            <mat-label>Domain Name</mat-label>
-            <input matInput id="domainName" name="domainName" formControlName="domainName" required>
-        </mat-form-field>
-        <div class="col-1"></div> 
-        
+<div class="container mt-5">
+  <h2>{{ formHeading }}</h2>
+  <form [formGroup]="Form" (ngSubmit)="onSubmit()" class="mt-5">
+    <div class="row">
+      <mat-form-field class="col-4">
+        <mat-label>Domain Name</mat-label>
+        <input
+          matInput
+          [value]="domainDetails?.name"
+          id="domainName"
+          name="domainName"
+          formControlName="domainName"
+          required
+        />
+      </mat-form-field>
+      <div class="col-1"></div>
     </div>
     <div class="row">
-        <mat-form-field class="col-4">
-            <mat-label>Short Form</mat-label>
-            <input matInput  id="shortForm" name="shortForm" formControlName="shortForm" required>
-        </mat-form-field>
-        <div class="col-1"></div>
-        
-        
+      <mat-form-field class="col-4">
+        <mat-label>Short Form</mat-label>
+        <input
+          matInput
+          [value]="domainDetails?.shortForm"
+          id="shortForm"
+          name="shortForm"
+          formControlName="shortForm"
+          required
+        />
+      </mat-form-field>
+      <div class="col-1"></div>
     </div>
-    
-    
-  
-    <p >
-      <button class="mt-5" mat-raised-button color="primary" type="submit" [disabled]="Form.invalid">Submit</button>
+
+    <p>
+      <button
+        class="mt-5"
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="Form.invalid"
+      >
+        Submit
+      </button>
     </p>
-  
-</form>
-  
+  </form>
+</div>

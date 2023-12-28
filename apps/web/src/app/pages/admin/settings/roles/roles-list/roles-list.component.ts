@@ -1,29 +1,12 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { RolesModel } from 'types';
 
-
-export interface PeriodicElement {
-  position:number ; 
-  name: string;
-  adminRights: boolean;
-  attendanceRights: boolean ;
-  timetableRights: boolean ;
-  teacherRecordEditRights: boolean;
-  studentRecordEditRights: boolean;
-  courseRegistrationRights: boolean;
-  timetableRecordsRights: boolean;
-  logViewRights: boolean;
-};
-
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, name: 'Role 1', adminRights: true, attendanceRights: false, timetableRights: true, teacherRecordEditRights: true, studentRecordEditRights: false, courseRegistrationRights: true, timetableRecordsRights: false, logViewRights: true },
-  { position: 2, name: 'Role 2', adminRights: false, attendanceRights: true, timetableRights: false, teacherRecordEditRights: false, studentRecordEditRights: true, courseRegistrationRights: true, timetableRecordsRights: true, logViewRights: false },
-  { position: 3, name: 'Role 3', adminRights: true, attendanceRights: true, timetableRights: false, teacherRecordEditRights: false, studentRecordEditRights: false, courseRegistrationRights: true, timetableRecordsRights: true, logViewRights: false },
-  { position: 4, name: 'Role 4', adminRights: false, attendanceRights: false, timetableRights: true, teacherRecordEditRights: true, studentRecordEditRights: true, courseRegistrationRights: false, timetableRecordsRights: false, logViewRights: true },
-  { position: 5, name: 'Role 5', adminRights: true, attendanceRights: true, timetableRights: true, teacherRecordEditRights: false, studentRecordEditRights: false, courseRegistrationRights: false, timetableRecordsRights: true, logViewRights: false },
-  { position: 6, name: 'Role 6', adminRights: false, attendanceRights: true, timetableRights: true, teacherRecordEditRights: true, studentRecordEditRights: true, courseRegistrationRights: true, timetableRecordsRights: false, logViewRights: true },
-];
 
 @Component({
   selector: 'app-roles-list',
@@ -32,24 +15,60 @@ const ELEMENT_DATA: PeriodicElement[] = [
 })
 export class RolesListComponent {
   displayedColumns: string[] = ['position', 'name','adminRights','attendanceRights','timetableRights','teacherRecordEditRights','studentRecordEditRights','courseRegistrationRights','timetableRecordsRights','logViewRights','actions'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  rolesList: MatTableDataSource<RolesModel>;
+  count: number = 1; // Start from 1 or any initial count
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
 
-  constructor(private router: Router){}
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  constructor(
+    private router: Router,
+    private _admin: AdminService,
+    private _mapping: AdminMappingService
+  ) 
+  {
+    this.rolesList = new MatTableDataSource<RolesModel>();
+  }
+
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.rolesList.filter = filterValue.trim().toLowerCase();
+  }
+
+  ngOnInit(){
+    this.getList();
+  }
+
+  async getList(){
+    const res = await this._admin.getRoles();
+    console.log(res);
+    if (res) {
+      const tempRole: RolesModel[] = res.map(item => this._mapping.mapRoles(item));
+      this.rolesList.data = tempRole;
+    }
   }
 
   AddNew(){
     this.router.navigate(['admin/settings/roles/form']);
   }
 
-  onDelete(element: any) {
+  async onDelete(element: any) {
     console.log(element);
+    const res =await  this._admin.deleteRole(element.id);
+    if(res){
+      this.getList();
+    }
   }
 
   onEdit(element: any) {
-
+    console.log(element);
+    this.router.navigate(['admin/settings/roles/form'], {
+      queryParams: { id: element.id}
+    });
   }
 }

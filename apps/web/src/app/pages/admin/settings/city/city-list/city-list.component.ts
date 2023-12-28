@@ -1,23 +1,14 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CityModel } from 'types';
 
 
-export interface PeriodicElement {
-  name: string;
-  position: number;
-}
 
-const ELEMENT_DATA: PeriodicElement[] = [
-  {position: 1, name: 'City 1'},
-  {position: 2, name: 'City 2 '},
-  {position: 3, name: 'City 3'},
-  {position: 4, name: 'City 4'},
-  {position: 5, name: 'City 5'},
-  {position: 6, name: 'City 6'},
-  {position: 7, name: 'City 7'},
-  {position: 8, name: 'City 8'}
-];
 
 
 @Component({
@@ -26,25 +17,58 @@ const ELEMENT_DATA: PeriodicElement[] = [
   styleUrls: ['./city-list.component.scss']
 })
 export class CityListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = ['position', 'name','actions'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  cityList: MatTableDataSource<CityModel>;
+  count: number = 1; // Start from 1 or any initial count
 
-  constructor(private router: Router){}
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  
+  constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService)
+  {
+    this.cityList= new MatTableDataSource<CityModel>();
+  }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.cityList.filter = filterValue.trim().toLowerCase();
+  }
+
+  ngOnInit(){
+    console.log("Fetching city list details ");
+    this.getList();
+  }
+
+  async getList(){
+    const res = await this._admin.getCity();
+    console.log(res);
+    if (res) {
+      const tempCity: CityModel[] = res.map(item => this._mapping.mapCity(item));
+      this.cityList.data = tempCity;
+      // this.itemCount=this.batchesList.data.length;
+    }
   }
 
   AddNew(){
     this.router.navigate(['admin/settings/city/form']);
   }
 
-  onDelete(element: any) {
+  async onDelete(element: any) {
     console.log(element);
+    const res= await this._admin.deleteCity(element.id);
+    if(res){
+      this.getList();
+    }
   }
 
   onEdit(element: any) {
-
+    this.router.navigate(['admin/settings/city/form'], {
+      queryParams: { id: element.id }
+    });
   }
 }

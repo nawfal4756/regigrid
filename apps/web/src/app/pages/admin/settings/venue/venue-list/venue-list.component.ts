@@ -1,28 +1,12 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { CityModel, VenueModel } from 'types';
 
-
-export interface PeriodicElement {
-  position:number;
-  name: string;
-  building: string ;
-  capacity: number;
-  campus:string;
-};
-
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, name: 'Venue A', building: 'Building X', capacity: 100, campus: 'Campus 1' },
-  { position: 2, name: 'Venue B', building: 'Building Y', capacity: 150, campus: 'Campus 2' },
-  { position: 3, name: 'Venue C', building: 'Building Z', capacity: 120, campus: 'Campus 1' },
-  { position: 4, name: 'Venue D', building: 'Building W', capacity: 80, campus: 'Campus 3' },
-  { position: 5, name: 'Venue E', building: 'Building P', capacity: 200, campus: 'Campus 2' },
-  { position: 6, name: 'Venue F', building: 'Building Q', capacity: 90, campus: 'Campus 1' },
-  { position: 7, name: 'Venue G', building: 'Building R', capacity: 110, campus: 'Campus 3' },
-  { position: 8, name: 'Venue H', building: 'Building S', capacity: 180, campus: 'Campus 2' },
-  { position: 9, name: 'Venue I', building: 'Building T', capacity: 130, campus: 'Campus 1' },
-  { position: 10, name: 'Venue J', building: 'Building U', capacity: 160, campus: 'Campus 3' },
-];
 
 @Component({
   selector: 'app-venue-list',
@@ -31,25 +15,56 @@ const ELEMENT_DATA: PeriodicElement[] = [
 })
 export class VenueListComponent {
   displayedColumns: string[] = ['position', 'name','building','campus','capacity','actions'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  venueList: MatTableDataSource<VenueModel>;
+  count: number = 1; // Start from 1 or any initial count
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
 
-  constructor(private router: Router){}
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService)
+  {
+    this.venueList= new MatTableDataSource<VenueModel>();
+  }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.venueList.filter = filterValue.trim().toLowerCase();
+  }
+
+  ngOnInit(){
+    this.getList();
+  }
+
+  async getList(){
+    const res = await this._admin.getVenue();
+    console.log(res);
+    if (res) {
+      const tempCity: VenueModel[] = res.map(item => this._mapping.mapVenue(item));
+      this.venueList.data = tempCity;
+    }
   }
 
   AddNew(){
     this.router.navigate(['admin/settings/venue/form']);
   }
 
-  onDelete(element: any) {
+  async onDelete(element: any) {
     console.log(element);
+    const res= await this._admin.deleteVenue(element.id);
+    if(res){
+      this.getList();
+    }
   }
 
   onEdit(element: any) {
-
+    console.log(element);
+    this.router.navigate(['admin/settings/venue/form'], {
+      queryParams: { id: element.id }
+    });
   }
 
 }

@@ -19,7 +19,7 @@ async function bootstrap() {
 
   const redisStore = new RedisStore({ client: redisClient });
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix(configService.get<string>('GLOBAL_PREFIX'));
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -40,7 +40,11 @@ async function bootstrap() {
       store: redisStore,
     }),
   );
-
+  app.enableCors({
+    origin: configService.get<string>('CORS_ORIGIN').split(' '),
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true,
+  });
   app.use(passport.initialize());
   app.use(passport.session());
 

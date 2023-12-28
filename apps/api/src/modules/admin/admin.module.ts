@@ -19,6 +19,18 @@ import { DayController } from './day/day.controller';
 import { DomainController } from './domain/domain.controller';
 import { SlotController } from './slot/slot.controller';
 import { VenueController } from './venue/venue.controller';
+import { SemesterController } from './semester/semester.controller';
+import { SemesterService } from './semester/semester.service';
+import { CourseSemesterService } from './course-semester/course-semester.service';
+import { CourseSemesterController } from './course-semester/course-semester.controller';
+import { StudyPlanController } from './study-plan/study-plan.controller';
+import { StudyPlanService } from './study-plan/study-plan.service';
+import { StudyPlanCourseService } from './study-plan-course/study-plan-course.service';
+import { StudyPlanCourseController } from './study-plan-course/study-plan-course.controller';
+import { CourseTypeService } from './course-type/course-type.service';
+import { CourseTypeController } from './course-type/course-type.controller';
+import { StudyPlanElectiveController } from './study-plan-elective/study-plan-elective.controller';
+import { StudyPlanElectiveService } from './study-plan-elective/study-plan-elective.service';
 
 @Module({
   providers: [
@@ -32,6 +44,12 @@ import { VenueController } from './venue/venue.controller';
     DomainService,
     SlotService,
     VenueService,
+    SemesterService,
+    CourseSemesterService,
+    StudyPlanService,
+    StudyPlanCourseService,
+    CourseTypeService,
+    StudyPlanElectiveService,
   ],
   controllers: [
     RolesController,
@@ -44,6 +62,12 @@ import { VenueController } from './venue/venue.controller';
     DomainController,
     SlotController,
     VenueController,
+    SemesterController,
+    CourseSemesterController,
+    StudyPlanController,
+    StudyPlanCourseController,
+    CourseTypeController,
+    StudyPlanElectiveController,
   ],
 })
 export class AdminModule {}

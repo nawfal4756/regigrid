@@ -1,26 +1,14 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import {MatTableDataSource} from '@angular/material/table';
 import {  Router } from '@angular/router';
+import { AdminService } from 'src/app/core/services/api/admin.service';
+import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { DomainModel } from 'types';
 
 
-export interface PeriodicElement {
-  position:number;
-  domainName: string;
-  shortform:string;
-};
 
-const ELEMENT_DATA: PeriodicElement[] = [
-  { position: 1, domainName: 'Computer Science', shortform: 'CS' },
-  { position: 2, domainName: 'Software Engineering', shortform: 'SE' },
-  { position: 3, domainName: 'Information Technology', shortform: 'IT' },
-  { position: 4, domainName: 'Data Science', shortform: 'DS' },
-  { position: 5, domainName: 'Cybersecurity', shortform: 'CY' },
-  { position: 6, domainName: 'Artificial Intelligence', shortform: 'AI' },
-  { position: 7, domainName: 'Network Security', shortform: 'NS' },
-  { position: 8, domainName: 'Web Development', shortform: 'WD' },
-  { position: 9, domainName: 'Mobile Application Development', shortform: 'MAD' },
-  { position: 10, domainName: 'Cloud Computing', shortform: 'CC' },
-];
 
 @Component({
   selector: 'app-domain-list',
@@ -29,24 +17,56 @@ const ELEMENT_DATA: PeriodicElement[] = [
 })
 export class DomainListComponent {
   displayedColumns: string[] = ['position', 'domainName','shortform','actions'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  domainList: MatTableDataSource<DomainModel>;
+  count: number = 1; // Start from 1 or any initial count
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
 
-  constructor(private router: Router){}
+  // Function to increment count
+  incrementCount(): void {
+    this.count++;
+  }
+  
+  constructor(private router: Router,private _admin: AdminService,private _mapping:AdminMappingService)
+  {
+    this.domainList= new MatTableDataSource<DomainModel>();
+  }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.domainList.filter = filterValue.trim().toLowerCase();
+  }
+
+  ngOnInit(){
+    this.getList();
+  }
+
+  async getList(){
+    const res = await this._admin.getDomain();
+    console.log(res);
+    if (res) {
+      const tempCity: DomainModel[] = res.map(item => this._mapping.mapDomain(item));
+      this.domainList.data = tempCity;
+    }
   }
 
   AddNew(){
     this.router.navigate(['admin/settings/domain/form']);
   }
 
-  onDelete(element: any) {
+  async onDelete(element: any) {
     console.log(element);
+    const res = await this._admin.deleteDomain(element.shortForm);
+    if(res){
+      this.getList();
+    }
   }
 
   onEdit(element: any) {
-
+    console.log(element);
+    this.router.navigate(['admin/settings/domain/form'], {
+      queryParams: { id: element.shortForm }
+    });
   }
 }

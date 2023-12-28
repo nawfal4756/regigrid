@@ -7,9 +7,14 @@
   "author": "RegiGrid",
   "license": "ISC",
   "devDependencies": {
-    "tsup": "^8.0.0"
+    "ts-loader": "^9.5.1",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
   },
   "scripts": {
-    "build": "tsup"
+    "build:tsup": "tsup",
+    "build": "webpack --config webpack.config.js"
   }
 }

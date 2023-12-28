@@ -9,11 +9,14 @@ export class SlotRepository implements BaseRepo<Slot> {
   constructor(private prisma: PrismaService) {}
 
   getById(id: number) {
-    return this.prisma.slot.findUnique({ where: { id } });
+    return this.prisma.slot.findUnique({
+      where: { id },
+      include: { campus: true, day: true },
+    });
   }
 
   getAll() {
-    return this.prisma.slot.findMany();
+    return this.prisma.slot.findMany({ include: { campus: true, day: true } });
   }
 
   add(data: SlotDTO) {
