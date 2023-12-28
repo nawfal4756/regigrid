@@ -50,7 +50,7 @@ export class DomainController {
   @Put(':code')
   @ApiParam({ name: 'code', type: String })
   @ApiResponse({ status: 200, type: DomainEntity })
-  async update(@Param('id') code: string, @Body() data: DomainDTO) {
+  async update(@Param('code') code: string, @Body() data: DomainDTO) {
     return new DomainEntity(await this._domainService.update(code, data));
   }
 

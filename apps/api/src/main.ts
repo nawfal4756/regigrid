@@ -19,7 +19,7 @@ async function bootstrap() {
 
   const redisStore = new RedisStore({ client: redisClient });
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix(configService.get<string>('GLOBAL_PREFIX'));
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

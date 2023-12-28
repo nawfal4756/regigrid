@@ -1,5 +1,5 @@
-import { Controller, Get, Req, UseGuards } from '@nestjs/common';
-import { ApiOAuth2, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import { ApiBody, ApiOAuth2, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UserType } from 'types';
 import { CourseRegistrationService } from './course-registration.service';
 import { Account } from 'src/auth/utils/Account.decorator';
@@ -16,10 +16,21 @@ import { UserDTO } from 'src/core';
 export class CourseRegistrationController {
   constructor(private _courseRegistrationService: CourseRegistrationService) {}
 
-  @Get()
+  @Get('')
   @ApiResponse({ status: 200 })
   async getCourses(@Req() req: Request) {
     const user = req.user as UserDTO<Student>;
     return this._courseRegistrationService.getCourses(user.user as Student);
+  }
+
+  @Post('register')
+  @ApiResponse({ status: 200 })
+  @ApiBody({ type: [String] })
+  async registerCourses(@Req() req: Request, @Body() courseCodes: string[]) {
+    const user = req.user as UserDTO<Student>;
+    return this._courseRegistrationService.registerCourse(
+      user.user as Student,
+      courseCodes,
+    );
   }
 }
