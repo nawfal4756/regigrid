@@ -5,7 +5,7 @@ module.exports = {
   entry: "./index.ts", // Entry file of your library
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "main.js",
+    filename: "index.js",
     library: "RegiGrid", // Replace with your library name
     libraryTarget: "umd", // Default
     globalObject: "this", // Default
