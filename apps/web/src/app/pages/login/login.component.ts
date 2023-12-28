@@ -7,6 +7,6 @@ import { EnvService } from 'src/app/core/services/env/env.service';
   styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent {
-  homeUrl = this._env.homepage + '/api/auth/google/login';
+  homeUrl = this._env.apiBaseUrl + '/api/auth/google/login';
   constructor(private _env: EnvService) {}
 }

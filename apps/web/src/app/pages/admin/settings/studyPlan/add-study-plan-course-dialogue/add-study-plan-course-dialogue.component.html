@@ -34,13 +34,13 @@
   </mat-form-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-button (click)="onCancelClick()">Cancel</button>
+  <button mat-button (click)="onCancelClick()" class="bg-danger">Cancel</button>
   <button
     mat-button
     [mat-dialog-close]="addCourseDialog.controls['courseId'].value"
     cdkFocusInitial
     [disabled]="!selectedCourseId"
-    color="primary"
+    class="bg-primary"
   >
     Add
   </button>

@@ -1,6 +1,11 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { BatchModel, DomainModel, StudyPlanCourseModel } from 'types';
+import {
+  BatchModel,
+  DomainModel,
+  StudyPlanCourseModel,
+  StudyPlanElectiveModel,
+} from 'types';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
@@ -15,6 +20,7 @@ export class StudyPlanFormComponent {
   domainList: MatTableDataSource<DomainModel>;
   batchList: MatTableDataSource<BatchModel>;
   studyPlanCourses: StudyPlanCourseModel[];
+  studyPlanElective: StudyPlanElectiveModel[];
   studyPlanDetails: any;
   isEditMode: boolean = false;
   studyPlanId: number;
@@ -31,6 +37,7 @@ export class StudyPlanFormComponent {
     this.domainList = new MatTableDataSource<DomainModel>();
     this.batchList = new MatTableDataSource<BatchModel>();
     this.studyPlanCourses = [];
+    this.studyPlanElective = [];
     this.formHeading = 'Add new study plan record';
   }
 
@@ -69,6 +76,7 @@ export class StudyPlanFormComponent {
         this.studyPlanDetails = this._mapping.mapStudyPlan(res);
         console.log(this.studyPlanDetails);
         this.studyPlanId = id;
+        const res2 = await this._admin.getStudyPlanElective(id);
         const res1 = await this._admin.getStudyPlanCourse(id);
         if (res1) {
           const tempStudyPlanCourse: StudyPlanCourseModel[] = res1.map((item) =>
@@ -76,7 +84,14 @@ export class StudyPlanFormComponent {
           );
           this.studyPlanCourses = tempStudyPlanCourse;
         }
+        /*if (res2) {
+          const tempStudyPlanElective: StudyPlanElectiveModel[] = res1.map(
+            (item) => this._mapping.mapStudyPlanElective(item),
+          );
+          this.studyPlanElective = tempStudyPlanElective;
+        }*/
         console.log(this.studyPlanCourses);
+        //console.log(this.studyPlanElective);
         this.isEditMode = true;
         console.log(this.isEditMode);
         this._admin.updatedValue.emit();
