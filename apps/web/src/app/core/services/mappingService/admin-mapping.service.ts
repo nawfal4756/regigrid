@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
 import {
   CourseModel,
+  CourseSemesterModel,
   SemesterModel,
   StudyPlanCourseModel,
+  StudyPlanElectiveModel,
   StudyPlanModel,
 } from 'types';
 import { TeacherModel } from 'types';
@@ -287,5 +289,33 @@ export class AdminMappingService {
     }
 
     return sem;
+  }
+
+  mapCourseSemester(res: any): CourseSemesterModel {
+    const resData = res ? res : null;
+    const isCourseSemester = new CourseSemesterModel();
+
+    if (res) {
+      isCourseSemester.courseId = resData.courseId ? resData.courseId : null;
+      isCourseSemester.course = resData.course
+        ? this.mapCourse(resData.course)
+        : null;
+      isCourseSemester.semesterId = resData.semesterId
+        ? resData.semesterId
+        : null;
+      isCourseSemester.semester = resData.semester
+        ? this.mapSemester(resData.semester)
+        : null;
+      isCourseSemester.campusId = resData.campusId ? resData.campusId : null;
+      isCourseSemester.campus = resData.campus
+        ? this.mapCampus(resData.campus)
+        : null;
+      isCourseSemester.domainId = resData.domainId ? resData.domainId : null;
+      isCourseSemester.domain = resData.domain
+        ? this.mapDomain(resData.domain)
+        : null;
+    }
+
+    return isCourseSemester;
   }
 }
