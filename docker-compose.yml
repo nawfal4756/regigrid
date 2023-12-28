@@ -18,31 +18,31 @@ services:
     ports:
       - 6379:6379
 
-  api:
-    build: .
-    image: 192.168.100.20:5000/regigrid/application-api:latest
-    restart: always
-    env_file:
-      - .env.production
-    ports:
-      - 3000:3000
-    depends_on:
-      # - database
-      - redis
-    links:
-      - redis
+  # api:
+  #   build: .
+  #   image: 192.168.100.20:5000/regigrid/application-api:latest
+  #   restart: always
+  #   env_file:
+  #     - .env.production
+  #   ports:
+  #     - 3000:3000
+  #   depends_on:
+  #     # - database
+  #     - redis
+  #   links:
+  #     - redis
 
-  web:
-    build: .
-    image: 192.168.100.20:5000/regigrid/application-web:latest
-    restart: always
-    env_file:
-      - .env.production
-    ports:
-      - 8080:80
-    depends_on:
-      - api
-    links:
-      - api
+  # web:
+  #   build: .
+  #   image: 192.168.100.20:5000/regigrid/application-web:latest
+  #   restart: always
+  #   env_file:
+  #     - .env.production
+  #   ports:
+  #     - 8080:80
+  #   depends_on:
+  #     - api
+  #   links:
+  #     - api
 # volumes:
 #   db:
