@@ -15,6 +15,7 @@ export class SessionSerializer extends PassportSerializer {
   }
 
   async deserializeUser(payload: any, done: any) {
+    console.log('deserializeUser', payload);
     const user = await this._authService.validateUser(payload.user.email);
 
     user ? done(null, user) : done(null, null);
