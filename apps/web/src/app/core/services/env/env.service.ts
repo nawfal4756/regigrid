@@ -1,5 +1,5 @@
 export class EnvService {
-  public apiBaseUrl = 'https://api.themarkhor.tech';
+  public apiBaseUrl = 'http://localhost:3000';
   public homepage = '';
   public loggingService = false;
 
