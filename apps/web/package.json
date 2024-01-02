@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "dev": "ng serve",
+    "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "start": "ng serve"
@@ -31,12 +32,13 @@
     "luxon": "^3.4.4",
     "minireset.css": "~0.0.4",
     "ng-bootstrap": "^1.6.3",
+    "ngx-cookie-service": "^17.0.1",
     "ngx-material-timepicker": "^13.1.1",
     "rxjs": "~7.8.0",
     "tsconfig": "*",
     "tslib": "^2.3.0",
-    "zone.js": "~0.13.0",
-    "types": "*"
+    "types": "*",
+    "zone.js": "~0.13.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^16.2.7",
