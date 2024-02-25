@@ -1,10 +1,15 @@
 import { Component } from '@angular/core';
-import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
+import {
+  FormGroup,
+  FormControl,
+  Validators,
+  FormBuilder,
+} from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Campus } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
-import { CampusModel } from 'types';
 
 @Component({
   selector: 'app-day-form',
@@ -12,7 +17,7 @@ import { CampusModel } from 'types';
   styleUrls: ['./day-form.component.scss'],
 })
 export class DayFormComponent {
-  campusList: MatTableDataSource<CampusModel>;
+  campusList: MatTableDataSource<Campus>;
   dayDetails: any;
   formHeading: string;
   dayForm: FormGroup; // Renamed to follow standard naming conventions
@@ -24,7 +29,7 @@ export class DayFormComponent {
     private _admin: AdminService,
     private _mapping: AdminMappingService,
   ) {
-    this.campusList = new MatTableDataSource<CampusModel>();
+    this.campusList = new MatTableDataSource<Campus>();
     this.formHeading = 'Add new day record';
   }
 
@@ -61,7 +66,7 @@ export class DayFormComponent {
   async getList() {
     const res = await this._admin.getCampus();
     if (res) {
-      const tempCampus: CampusModel[] = res.map((item) =>
+      const tempCampus: Campus[] = res.map((item) =>
         this._mapping.mapCampus(item),
       );
       this.campusList.data = tempCampus;

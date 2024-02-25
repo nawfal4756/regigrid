@@ -1,24 +1,23 @@
 import { Injectable } from '@angular/core';
 import {
-  CourseModel,
-  CourseSemesterModel,
-  SemesterModel,
-  StudyPlanCourseModel,
-  StudyPlanElectiveModel,
-  StudyPlanModel,
-} from 'types';
-import { TeacherModel } from 'types';
-import { DayModel } from 'types';
-import { RolesModel } from 'types';
-import { CourseCourseTypeModel } from 'types';
-import { CourseTypeModel } from 'types';
-import { SlotModel } from 'types';
-import { DomainModel } from 'types';
-import { VenueModel } from 'types';
-import { StudentModel } from 'types';
-import { CityModel } from 'types';
-import { CampusModel } from 'types';
-import { BatchModel } from 'types';
+  Batch,
+  Campus,
+  City,
+  Course,
+  CourseCourseType,
+  CourseSemester,
+  CourseType,
+  Day,
+  Domain,
+  Roles,
+  Semester,
+  Slot,
+  Student,
+  StudyPlan,
+  StudyPlanCourse,
+  Teacher,
+  Venue,
+} from '../../models';
 
 @Injectable({
   providedIn: 'root',
@@ -26,9 +25,9 @@ import { BatchModel } from 'types';
 export class AdminMappingService {
   constructor() {}
 
-  mapBatch(res: any): BatchModel {
+  mapBatch(res: any): Batch {
     const resData = res ? res : null;
-    const isBatch = new BatchModel();
+    const isBatch = new Batch();
 
     if (res) {
       isBatch.id = resData.id ? resData.id : null;
@@ -38,9 +37,9 @@ export class AdminMappingService {
     return isBatch;
   }
 
-  mapCampus(res: any): CampusModel {
+  mapCampus(res: any): Campus {
     const resData = res ? res : null;
-    const isCampus = new CampusModel();
+    const isCampus = new Campus();
     if (res) {
       isCampus.id = resData.id ? resData.id : null;
       isCampus.name = resData.name ? resData.name : null;
@@ -51,9 +50,9 @@ export class AdminMappingService {
     return isCampus;
   }
 
-  mapCity(res: any): CityModel {
+  mapCity(res: any): City {
     const resData = res ? res : null;
-    const isCity = new CityModel();
+    const isCity = new City();
 
     if (res) {
       isCity.id = resData.id ? resData.id : null;
@@ -63,9 +62,9 @@ export class AdminMappingService {
     return isCity;
   }
 
-  mapCourse(res: any): CourseModel {
+  mapCourse(res: any): Course {
     const resData = res ? res : null;
-    const isCourse = new CourseModel();
+    const isCourse = new Course();
 
     if (res) {
       isCourse.code = resData.code ? resData.code : null;
@@ -73,7 +72,7 @@ export class AdminMappingService {
       isCourse.description = resData.description ? resData.description : null;
       isCourse.creditHours = resData.creditHours ? resData.creditHours : null;
 
-      const isC: CourseCourseTypeModel[] = [];
+      const isC: CourseCourseType[] = [];
       if (resData.courseCourseTypes) {
         resData.courseCourseTypes.forEach((courseCourseType: any) => {
           isC.push(this.mapCourseCourseType(courseCourseType));
@@ -85,9 +84,9 @@ export class AdminMappingService {
     return isCourse;
   }
 
-  mapCourseCourseType(res: any): CourseCourseTypeModel {
+  mapCourseCourseType(res: any): CourseCourseType {
     const resData = res ? res : null;
-    const isCCtype = new CourseCourseTypeModel();
+    const isCCtype = new CourseCourseType();
 
     if (res) {
       isCCtype.courseId = resData.courseId ? resData.courseId : null;
@@ -102,9 +101,9 @@ export class AdminMappingService {
     return isCCtype;
   }
 
-  mapCourseType(res: any): CourseTypeModel {
+  mapCourseType(res: any): CourseType {
     const resData = res ? res : null;
-    const isCtype = new CourseTypeModel();
+    const isCtype = new CourseType();
 
     if (res) {
       isCtype.id = resData.id ? resData.id : null;
@@ -114,9 +113,9 @@ export class AdminMappingService {
     return isCtype;
   }
 
-  mapStudent(res: any): StudentModel {
+  mapStudent(res: any): Student {
     const resData = res ? res : null;
-    const isStudent = new StudentModel();
+    const isStudent = new Student();
     if (res) {
       isStudent.rollNumber = resData.rollNumber ? resData.rollNumber : null;
       isStudent.name = resData.name ? resData.name : null;
@@ -131,11 +130,10 @@ export class AdminMappingService {
     return isStudent;
   }
 
-  mapTeacher(res: any): TeacherModel {
+  mapTeacher(res: any): Teacher {
     const resData = res ? res : null;
-    const isTeacher = new TeacherModel();
+    const isTeacher = new Teacher();
     if (res) {
-      isTeacher.id = resData.id ? resData.id : null;
       isTeacher.name = resData.name ? resData.name : null;
       isTeacher.email = resData.email ? resData.email : null;
       isTeacher.profilePicture = resData.profilePicture
@@ -143,14 +141,13 @@ export class AdminMappingService {
         : null;
       isTeacher.campusId = resData.campusId ? resData.campusId : null;
       isTeacher.teacherRoom = resData.teacherRoom ? resData.teacherRoom : null;
-      isTeacher.deviceId = resData.deviceId ? resData.deviceId : null;
     }
     return isTeacher;
   }
 
-  mapVenue(res: any): VenueModel {
+  mapVenue(res: any): Venue {
     const resData = res ? res : null;
-    const isVenue = new VenueModel();
+    const isVenue = new Venue();
 
     if (res) {
       isVenue.id = resData.id ? resData.id : null;
@@ -164,9 +161,9 @@ export class AdminMappingService {
     return isVenue;
   }
 
-  mapDay(res: any): DayModel {
+  mapDay(res: any): Day {
     const resData = res ? res : null;
-    const isDay = new DayModel();
+    const isDay = new Day();
 
     if (res) {
       isDay.id = resData.id ? resData.id : null;
@@ -177,9 +174,9 @@ export class AdminMappingService {
     return isDay;
   }
 
-  mapDomain(res: any): DomainModel {
+  mapDomain(res: any): Domain {
     const resData = res ? res : null;
-    const isDomain = new DomainModel();
+    const isDomain = new Domain();
     if (res) {
       isDomain.name = resData.name ? resData.name : null;
       isDomain.shortForm = resData.shortForm ? resData.shortForm : null;
@@ -188,9 +185,9 @@ export class AdminMappingService {
     return isDomain;
   }
 
-  mapRoles(res: any): RolesModel {
+  mapRoles(res: any): Roles {
     const resData = res ? res : null;
-    const isRole = new RolesModel();
+    const isRole = new Roles();
 
     if (res) {
       isRole.id = resData.id ? resData.id : null;
@@ -222,9 +219,9 @@ export class AdminMappingService {
     return isRole;
   }
 
-  mapSlot(res: any): SlotModel {
+  mapSlot(res: any): Slot {
     const resData = res ? res : null;
-    const isSlot = new SlotModel();
+    const isSlot = new Slot();
 
     if (res) {
       isSlot.id = resData.id ? resData.id : null;
@@ -240,9 +237,9 @@ export class AdminMappingService {
     return isSlot;
   }
 
-  mapStudyPlan(res: any): StudyPlanModel {
+  mapStudyPlan(res: any): StudyPlan {
     const resData = res ? res : null;
-    const isStudyPlan = new StudyPlanModel();
+    const isStudyPlan = new StudyPlan();
     if (res) {
       isStudyPlan.id = resData.id ? resData.id : null;
       isStudyPlan.shortForm = resData.shortForm ? resData.shortForm : null;
@@ -258,9 +255,9 @@ export class AdminMappingService {
   }
 
   //study Plan Course
-  mapStudyPlanCourse(res: any): StudyPlanCourseModel {
+  mapStudyPlanCourse(res: any): StudyPlanCourse {
     const resData = res ? res : null;
-    const isStudyPlanCourse = new StudyPlanCourseModel();
+    const isStudyPlanCourse = new StudyPlanCourse();
     if (res) {
       isStudyPlanCourse.studyPlanId = resData.studyPlanId
         ? resData.studyPlanId
@@ -278,9 +275,9 @@ export class AdminMappingService {
     return isStudyPlanCourse;
   }
 
-  mapSemester(res: any): SemesterModel {
+  mapSemester(res: any): Semester {
     const resData = res ? res : null;
-    const sem = new SemesterModel();
+    const sem = new Semester();
 
     if (res) {
       sem.id = resData.id ? resData.id : null;
@@ -291,9 +288,9 @@ export class AdminMappingService {
     return sem;
   }
 
-  mapCourseSemester(res: any): CourseSemesterModel {
+  mapCourseSemester(res: any): CourseSemester {
     const resData = res ? res : null;
-    const isCourseSemester = new CourseSemesterModel();
+    const isCourseSemester = new CourseSemester();
 
     if (res) {
       isCourseSemester.courseId = resData.courseId ? resData.courseId : null;

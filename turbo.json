@@ -3,8 +3,7 @@
   "pipeline": {
     "dev": {
       "cache": false,
-      "persistent": true,
-      "dependsOn": ["^types#build"]
+      "persistent": true
     },
     "build": {
       "dependsOn": ["^build"],

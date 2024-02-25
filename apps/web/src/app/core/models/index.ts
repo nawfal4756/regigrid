@@ -1,4 +1,3 @@
-export * from './Admin.model';
 export * from './Batch.model';
 export * from './Campus.model';
 export * from './City.model';
@@ -12,8 +11,6 @@ export * from './Roles.model';
 export * from './Semester.model';
 export * from './Slot.model';
 export * from './Student.model';
-export * from './StudentSemester.model';
-export * from './StudentSemesterCourses.model';
 export * from './StudyPlan.model';
 export * from './StudyPlanCourse.model';
 export * from './StudyPlanElective.model';

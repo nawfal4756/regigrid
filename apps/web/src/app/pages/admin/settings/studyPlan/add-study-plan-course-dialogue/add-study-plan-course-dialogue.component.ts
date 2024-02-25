@@ -9,12 +9,12 @@ import {
   MatDialogClose,
 } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
-import { CourseModel, StudyPlanCourseModel } from 'types';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { startWith, map } from 'rxjs/operators';
+import { Course } from 'src/app/core/models';
 
 @Component({
   selector: 'app-add-study-plan-course-dialogue',
@@ -23,9 +23,9 @@ import { startWith, map } from 'rxjs/operators';
 })
 export class AddStudyPlanCourseDialogueComponent {
   selectedCourseId: string;
-  courseList: CourseModel[];
-  filteredCourses: Observable<CourseModel[]>;
-  //studyPlanCourses: StudyPlanCourseModel[];
+  courseList: Course[];
+  filteredCourses: Observable<Course[]>;
+  //studyPlanCourses: StudyPlanCourse[];
   constructor(
     public dialogRef: MatDialogRef<AddStudyPlanCourseDialogueComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -36,7 +36,7 @@ export class AddStudyPlanCourseDialogueComponent {
     this.courseList = [];
   }
 
-  private _filterCourses(code: string): CourseModel[] {
+  private _filterCourses(code: string): Course[] {
     const filterValue = code.toLowerCase();
     return this.courseList.filter(
       (course) =>
@@ -81,7 +81,7 @@ export class AddStudyPlanCourseDialogueComponent {
     console.log(this.data.studyPlanCourses);
     const res = await this._admin.getCourses();
     if (res) {
-      const tempCourse: CourseModel[] = res.map((item) =>
+      const tempCourse: Course[] = res.map((item) =>
         this._mapping.mapCourse(item),
       );
       this.courseList = tempCourse;

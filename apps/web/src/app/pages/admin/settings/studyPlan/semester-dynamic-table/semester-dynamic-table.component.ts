@@ -10,9 +10,9 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { AddStudyPlanCourseDialogueComponent } from '../add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';
 import { MatTableDataSource } from '@angular/material/table';
-import { StudyPlanCourseModel, StudyPlanElectiveModel } from 'types';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { StudyPlanCourse, StudyPlanElective } from 'src/app/core/models';
 
 @Component({
   selector: 'app-semester-dynamic-table',
@@ -22,8 +22,8 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 export class SemesterDynamicTableComponent {
   courseId: string;
   courseTypeId: string;
-  studyPlanCourseList: MatTableDataSource<StudyPlanCourseModel>;
-  studyPlanElectiveList: MatTableDataSource<StudyPlanElectiveModel>;
+  studyPlanCourseList: MatTableDataSource<StudyPlanCourse>;
+  studyPlanElectiveList: MatTableDataSource<StudyPlanElective>;
   displayedColumns: string[] = [
     'courseCode',
     'courseName',
@@ -32,8 +32,8 @@ export class SemesterDynamicTableComponent {
     'actions',
   ];
   @Input() semesterId: number;
-  @Input() studyPlanCourses: StudyPlanCourseModel[];
-  @Input() studyPlanElective: StudyPlanElectiveModel[];
+  @Input() studyPlanCourses: StudyPlanCourse[];
+  @Input() studyPlanElective: StudyPlanElective[];
   @Input() studyPlanId: number;
   @Output() studyPlanCourseUpdated = new EventEmitter();
   @Output() studyPlanElectiveUpdated = new EventEmitter();
@@ -44,9 +44,8 @@ export class SemesterDynamicTableComponent {
     private _mapping: AdminMappingService,
     private _cdr: ChangeDetectorRef,
   ) {
-    this.studyPlanCourseList = new MatTableDataSource<StudyPlanCourseModel>();
-    this.studyPlanElectiveList =
-      new MatTableDataSource<StudyPlanElectiveModel>();
+    this.studyPlanCourseList = new MatTableDataSource<StudyPlanCourse>();
+    this.studyPlanElectiveList = new MatTableDataSource<StudyPlanElective>();
   }
 
   ngOnInit() {

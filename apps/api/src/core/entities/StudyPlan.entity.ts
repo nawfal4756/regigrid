@@ -1,8 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { StudyPlan } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { BatchModel, DomainModel, StudyPlanModel } from 'types';
+import { DomainEntity } from './Domain.entity';
+import { BatchEntity } from './Batch.entity';
 
-export class StudyPlanEntity implements StudyPlanModel {
+export class StudyPlanEntity implements StudyPlan {
   @ApiProperty()
   id: number = null;
 
@@ -10,13 +12,13 @@ export class StudyPlanEntity implements StudyPlanModel {
   shortForm: string = null;
 
   @ApiProperty()
-  domain?: DomainModel = null;
+  domain?: DomainEntity = null;
 
   @ApiProperty()
   batchId: number = null;
 
   @ApiProperty()
-  batch?: BatchModel = null;
+  batch?: BatchEntity = null;
 
   @ApiProperty()
   minCreditHours: number = null;

@@ -1,26 +1,25 @@
 import { Component } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { StudyPlanModel } from 'types';
-import {  Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { StudyPlan } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
 
 @Component({
   selector: 'app-study-plan-list',
   templateUrl: './study-plan-list.component.html',
-  styleUrls: ['./study-plan-list.component.scss']
+  styleUrls: ['./study-plan-list.component.scss'],
 })
 export class StudyPlanListComponent {
-  displayedColumns: string[] = ['domain', 'batch','minCreditHours','actions'];
-  studyPlanList: MatTableDataSource<StudyPlanModel>;
+  displayedColumns: string[] = ['domain', 'batch', 'minCreditHours', 'actions'];
+  studyPlanList: MatTableDataSource<StudyPlan>;
 
   constructor(
     private router: Router,
     private _admin: AdminService,
-    private _mapping: AdminMappingService
-  ) 
-  {
-    this.studyPlanList = new MatTableDataSource<StudyPlanModel>();
+    private _mapping: AdminMappingService,
+  ) {
+    this.studyPlanList = new MatTableDataSource<StudyPlan>();
   }
 
   applyFilter(event: Event) {
@@ -28,31 +27,32 @@ export class StudyPlanListComponent {
     this.studyPlanList.filter = filterValue.trim().toLowerCase();
   }
 
-  ngOnInit(){
+  ngOnInit() {
     this.getList();
   }
 
-  async getList(){
+  async getList() {
     const res = await this._admin.getStudyPlan();
     console.log(res);
     if (res) {
-      const tempStudyPlan: StudyPlanModel[] = res.map(item => this._mapping.mapStudyPlan(item));
+      const tempStudyPlan: StudyPlan[] = res.map((item) =>
+        this._mapping.mapStudyPlan(item),
+      );
       this.studyPlanList.data = tempStudyPlan;
     }
     console.log(this.studyPlanList);
   }
 
-  AddNew(){
+  AddNew() {
     this.router.navigate(['admin/settings/studyPlan/form']);
   }
 
   async onDelete(element: any) {
     console.log(element);
-    const res= await this._admin.deleteStudyPlan(element.id);
-    if(res){
+    const res = await this._admin.deleteStudyPlan(element.id);
+    if (res) {
       this.getList();
-    } 
-  
+    }
   }
 
   onEdit(element: any) {

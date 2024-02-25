@@ -1,26 +1,31 @@
 import { Component } from '@angular/core';
 import { ThemePalette } from '@angular/material/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-import {MatTableDataSource} from '@angular/material/table';
-import {  Router } from '@angular/router';
+import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { Student } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
-import { StudentModel } from 'types';
-
-
-
 
 @Component({
   selector: 'app-student-list',
   templateUrl: './student-list.component.html',
-  styleUrls: ['./student-list.component.scss']
+  styleUrls: ['./student-list.component.scss'],
 })
 export class StudentListComponent {
   color: ThemePalette = 'primary';
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
-  displayedColumns: string[] = ['position','rollNumber', 'name','email','batch','cgpa','actions'];
-  studentsList: MatTableDataSource<StudentModel>
+  displayedColumns: string[] = [
+    'position',
+    'rollNumber',
+    'name',
+    'email',
+    'batch',
+    'cgpa',
+    'actions',
+  ];
+  studentsList: MatTableDataSource<Student>;
   count: number = 1; // Start from 1 or any initial count
 
   // Function to increment count
@@ -30,11 +35,11 @@ export class StudentListComponent {
   constructor(
     private router: Router,
     private _admin: AdminService,
-    private _mapping: AdminMappingService
+    private _mapping: AdminMappingService,
   ) {
-    this.studentsList = new MatTableDataSource<StudentModel>();
+    this.studentsList = new MatTableDataSource<Student>();
   }
- 
+
   async ngOnInit() {
     await this.getList();
   }
@@ -42,7 +47,9 @@ export class StudentListComponent {
   async getList() {
     const res = await this._admin.getStudents();
     if (res) {
-      const tempCourse: StudentModel[] = res.map(item => this._mapping.mapStudent(item));
+      const tempCourse: Student[] = res.map((item) =>
+        this._mapping.mapStudent(item),
+      );
       this.studentsList.data = tempCourse;
     }
   }
@@ -52,7 +59,7 @@ export class StudentListComponent {
     this.studentsList.filter = filterValue.trim().toLowerCase();
   }
 
-  AddNew(){
+  AddNew() {
     this.router.navigate(['admin/settings/student/form']);
   }
 
@@ -60,7 +67,5 @@ export class StudentListComponent {
     console.log(element);
   }
 
-  onEdit(element: any) {
-
-  }
+  onEdit(element: any) {}
 }

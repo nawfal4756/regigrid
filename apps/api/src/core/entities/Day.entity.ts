@@ -1,8 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { DayModel } from 'types';
 import { CampusEntity } from './Campus.entity';
+import { Day } from '@prisma/client';
+import { Exclude } from 'class-transformer';
 
-export class DayEntity implements DayModel {
+export class DayEntity implements Day {
   @ApiProperty()
   id: number = null;
 
@@ -15,10 +16,10 @@ export class DayEntity implements DayModel {
   @ApiProperty()
   campus?: CampusEntity = null;
 
-  @ApiProperty()
+  @Exclude()
   createdAt: Date = null;
 
-  @ApiProperty()
+  @Exclude()
   updatedAt: Date = null;
 
   constructor(partial: Partial<DayEntity>) {

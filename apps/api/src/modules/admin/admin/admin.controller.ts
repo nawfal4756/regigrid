@@ -10,8 +10,7 @@ import {
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
-import { AdminDTO, AdminEntity } from 'src/core';
+import { AdminDTO, AdminEntity, AdminType } from 'src/core';
 import { AdminService } from './admin.service';
 
 @Controller('admin')

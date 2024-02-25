@@ -13,9 +13,8 @@ import {
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { CityService } from './city.service';
-import { CityDTO, CityEntity } from 'src/core';
+import { AdminType, CityDTO, CityEntity } from 'src/core';
 
 @Controller('city')
 // @UseGuards(AdminAccessGuard)

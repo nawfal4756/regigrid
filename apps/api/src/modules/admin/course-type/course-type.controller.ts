@@ -18,9 +18,8 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
-import { CourseTypeDTO, CourseTypeEntity } from 'src/core';
+import { CourseTypeDTO, CourseTypeEntity, AdminType } from 'src/core';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 
 @Controller('coursetype')

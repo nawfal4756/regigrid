@@ -1,9 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { VenueModel } from 'types';
 import { CampusEntity } from './Campus.entity';
+import { Venue } from '@prisma/client';
 
-export class VenueEntity implements VenueModel {
+export class VenueEntity implements Venue {
   @ApiProperty()
   id: number = null;
 
@@ -28,7 +28,7 @@ export class VenueEntity implements VenueModel {
   @Exclude()
   updatedAt: Date = null;
 
-  constructor(data: Partial<VenueModel> = {}) {
+  constructor(data: Partial<VenueEntity> = {}) {
     Object.assign(this, data);
   }
 }
