@@ -5,10 +5,9 @@ import { AuthService } from './auth.service';
 import { Request, Response } from 'express';
 import { Account } from './utils/Account.decorator';
 import { AccountGuard } from './utils/Account.guard';
-import { AdminAccessGuard } from './utils/AdminAccess.guard';
-import { AdminAccess } from './utils/AdminAccess.decorator';
 import { ConfigService } from '@nestjs/config';
-import { AdminType, UserType } from 'src/core';
+import { UserDTO, UserType } from 'src/core';
+import { Admin, Student, Teacher } from '@prisma/client';
 
 @Controller('auth')
 @ApiTags('auth')
@@ -33,11 +32,11 @@ export class AuthController {
     return { msg: 'Redirected from Google' };
   }
 
-  @Get('protected')
-  @AdminAccess([AdminType.AttendanceEdit])
+  @Get('info')
   @Account(UserType.Admin)
-  @UseGuards(AdminAccessGuard, AccountGuard)
+  @UseGuards(AccountGuard)
   async handleRequest(@Req() req: Request) {
-    return { msg: 'Authenticated', user: req.user };
+    const user = req.user as UserDTO<Student | Teacher | Admin>;
+    return { email: user.user.email, name: user.user.name, role: user.role };
   }
 }

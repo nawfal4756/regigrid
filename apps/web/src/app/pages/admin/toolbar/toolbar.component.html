@@ -1,16 +1,20 @@
-    <mat-toolbar class="d-flex align-items-center justify-content-center">
-      <button (click)="MenuButtonClicked()" mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
-        <mat-icon>menu</mat-icon>
-      </button>
-      <span class="mt-2"> Admin Dashboard </span>
-      <span class="example-spacer"></span>
-      <button mat-stroked-button>
-        <mat-icon>account_circle</mat-icon>
-        <h4>{{"Abbas Dossa"}}</h4>
-      </button>
-      <!-- <button mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
+<mat-toolbar class="d-flex align-items-center justify-content-center">
+  <button
+    (click)="MenuButtonClicked()"
+    mat-icon-button
+    class="example-icon"
+    aria-label="Example icon-button with menu icon"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="mt-2"> Admin Dashboard </span>
+  <span class="example-spacer"></span>
+  <button mat-stroked-button>
+    <mat-icon>account_circle</mat-icon>
+    <h4>{{ user.name }}</h4>
+  </button>
+  <!-- <button mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
         <mat-icon>share</mat-icon>
       </button> -->
-      <app-toolbar-menu></app-toolbar-menu>
-    </mat-toolbar>
-  
+  <app-toolbar-menu></app-toolbar-menu>
+</mat-toolbar>
