@@ -1,6 +1,4 @@
-import { City } from '@prisma/client';
-
-export class CityModel implements City {
+export class City {
   id: number = null;
   name: string = null;
   createdAt: Date = null;

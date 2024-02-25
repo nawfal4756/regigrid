@@ -19,9 +19,8 @@ import {
 } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { StudyPlanService } from './study-plan.service';
-import { StudyPlanDTO, StudyPlanEntity } from 'src/core';
+import { StudyPlanDTO, StudyPlanEntity, AdminType } from 'src/core';
 
 @Controller('studyplan')
 // @UseGuards(AdminAccessGuard)

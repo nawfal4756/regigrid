@@ -1,8 +1,7 @@
 (function (window) {
-  console.log(window, process);
   window.__env = window.__env || {};
-  // window.__env.apiBaseUrl = "http://localhost:3000";
-  window.__env.apiBaseUrl = "https://api.themarkhor.tech";
+  window.__env.apiBaseUrl = "http://localhost:3000";
+  // window.__env.apiBaseUrl = "https://api.themarkhor.tech";
   window.__env.homepage = "http://localhost:4200";
   window.__env.loggingService = true;
 })(this);

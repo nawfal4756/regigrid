@@ -1,10 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { AdminModel } from 'types';
 import { RoleEntity } from './Role.entity';
 import { CampusEntity } from './Campus.entity';
+import { Admin } from '@prisma/client';
 
-export class AdminEntity implements AdminModel {
+export class AdminEntity implements Admin {
   @ApiProperty()
   name: string = null;
 

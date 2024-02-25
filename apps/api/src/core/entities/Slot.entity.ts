@@ -1,10 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
-import { SlotModel } from 'types';
 import { CampusEntity } from './Campus.entity';
 import { DayEntity } from './Day.entity';
+import { Slot } from '@prisma/client';
 
-export class SlotEntity implements SlotModel {
+export class SlotEntity implements Slot {
   @ApiProperty()
   id: number = null;
 
@@ -35,7 +35,7 @@ export class SlotEntity implements SlotModel {
   @Exclude()
   updatedAt: Date = null;
 
-  constructor(data: Partial<SlotModel> = {}) {
+  constructor(data: Partial<SlotEntity> = {}) {
     Object.assign(this, data);
   }
 }

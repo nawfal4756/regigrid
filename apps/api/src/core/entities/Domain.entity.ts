@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Domain } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { DomainModel } from 'types';
 
-export class DomainEntity implements DomainModel {
+export class DomainEntity implements Domain {
   @ApiProperty()
   shortForm: string = null;
 
@@ -15,7 +15,7 @@ export class DomainEntity implements DomainModel {
   @Exclude()
   updatedAt: Date = null;
 
-  constructor(data: Partial<DomainModel> = {}) {
+  constructor(data: Partial<DomainEntity> = {}) {
     Object.assign(this, data);
   }
 }

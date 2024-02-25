@@ -8,8 +8,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { Account } from './Account.decorator';
 import { Admin, Student, Teacher } from '@prisma/client';
-import { UserType } from 'types';
-import { UserDTO } from 'src/core';
+import { UserDTO, UserType } from 'src/core';
 
 @Injectable()
 export class AccountGuard implements CanActivate {

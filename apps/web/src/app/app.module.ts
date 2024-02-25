@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
@@ -89,6 +89,7 @@ import { SemesterListComponent } from './pages/admin/settings/semester/semester-
 import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
 import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
 import { RegistrationDialogBoxComponent } from './pages/admin/settings/courseRegistration/registration-dialog-box/registration-dialog-box.component';
+import { ApiInterceptor } from './core/interceptors/api.interceptor';
 
 @NgModule({
   declarations: [
@@ -177,7 +178,7 @@ import { RegistrationDialogBoxComponent } from './pages/admin/settings/courseReg
     // ng
     NgxMaterialTimepickerModule,
   ],
-  providers: [EnvServiceProvider],
+  providers: [EnvServiceProvider, {provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true}],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

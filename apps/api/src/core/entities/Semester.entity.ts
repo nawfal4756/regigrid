@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Semester } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { SemesterModel } from 'types';
 
-export class SemesterEntity implements SemesterModel {
+export class SemesterEntity implements Semester {
   @ApiProperty()
   id: number = null;
 

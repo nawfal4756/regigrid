@@ -1,6 +1,4 @@
-import { Batch } from '@prisma/client';
-
-export class BatchModel implements Batch {
+export class Batch {
   id: number = null;
   name: string = null;
   createdAt: Date = null;

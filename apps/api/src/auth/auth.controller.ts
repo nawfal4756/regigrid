@@ -4,11 +4,11 @@ import { GoogleAuthGuard } from './utils/Google.guard';
 import { AuthService } from './auth.service';
 import { Request, Response } from 'express';
 import { Account } from './utils/Account.decorator';
-import { AdminType, UserType } from 'types';
 import { AccountGuard } from './utils/Account.guard';
 import { AdminAccessGuard } from './utils/AdminAccess.guard';
 import { AdminAccess } from './utils/AdminAccess.decorator';
 import { ConfigService } from '@nestjs/config';
+import { AdminType, UserType } from 'src/core';
 
 @Controller('auth')
 @ApiTags('auth')

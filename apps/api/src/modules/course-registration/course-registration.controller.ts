@@ -1,12 +1,11 @@
 import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { ApiBody, ApiOAuth2, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { UserType } from 'types';
 import { CourseRegistrationService } from './course-registration.service';
 import { Account } from 'src/auth/utils/Account.decorator';
 import { AccountGuard } from 'src/auth/utils/Account.guard';
 import { Request } from 'express';
 import { Student } from '@prisma/client';
-import { UserDTO } from 'src/core';
+import { UserDTO, UserType } from 'src/core';
 
 @Controller('courseregistration')
 @UseGuards(AccountGuard)

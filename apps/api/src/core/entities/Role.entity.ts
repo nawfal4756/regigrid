@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Roles } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { RolesModel } from 'types';
 
-export class RoleEntity implements RolesModel {
+export class RoleEntity implements Roles {
   @ApiProperty()
   id: number = null;
 

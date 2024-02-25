@@ -1,8 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Campus } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { CampusModel, CityModel } from 'types';
+import { CityEntity } from './City.entity';
 
-export class CampusEntity implements CampusModel {
+export class CampusEntity implements Campus {
   @ApiProperty()
   id: number = null;
 
@@ -13,7 +14,7 @@ export class CampusEntity implements CampusModel {
   cityId: number = null;
 
   @ApiProperty()
-  city?: CityModel = null;
+  city?: CityEntity = null;
 
   @Exclude()
   createdAt: Date = null;

@@ -6,9 +6,8 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { AdminType, UserType } from 'types';
 import { AdminAccess } from './AdminAccess.decorator';
-import { AdminEntity, UserDTO } from 'src/core';
+import { AdminEntity, AdminType, UserDTO, UserType } from 'src/core';
 
 @Injectable()
 export class AdminAccessGuard implements CanActivate {

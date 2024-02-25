@@ -3,11 +3,11 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
-import { CourseModel, DomainModel } from 'types';
 import { CourseSelectionDialogueBoxComponent } from '../course-selection-dialogue-box/course-selection-dialogue-box.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ThemePalette } from '@angular/material/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+import { Domain } from 'src/app/core/models';
 
 @Component({
   selector: 'app-course-select-list',
@@ -26,9 +26,9 @@ export class CourseSelectListComponent {
     'actions',
   ];
   courseSelectionList: any;
-  domainList: MatTableDataSource<DomainModel>;
+  domainList: MatTableDataSource<Domain>;
   count: number = 1; // Start from 1 or any initial count
-  domainShortform: string='' ;
+  domainShortform: string = '';
 
   // Function to increment count
   incrementCount(): void {
@@ -75,7 +75,7 @@ export class CourseSelectListComponent {
     private _admin: AdminService,
     private _cdr: ChangeDetectorRef,
   ) {
-    this.domainList = new MatTableDataSource<DomainModel>();
+    this.domainList = new MatTableDataSource<Domain>();
   }
 
   async ngOnInit() {
@@ -86,16 +86,14 @@ export class CourseSelectListComponent {
     const res = await this._admin.getDomain();
     console.log(res);
     if (res) {
-      const temp: DomainModel[] = res.map((item) =>
-        this._mapping.mapDomain(item),
-      );
+      const temp: Domain[] = res.map((item) => this._mapping.mapDomain(item));
       this.domainList.data = temp;
     }
   }
 
   onDomainSelected(domainShortForm: string) {
     console.log(domainShortForm);
-    this.domainShortform= domainShortForm;
+    this.domainShortform = domainShortForm;
     this.getList(domainShortForm);
   }
 
@@ -120,14 +118,13 @@ export class CourseSelectListComponent {
   }
 
   openDialog(): void {
-    if (this.domainShortform==='')
-    {
+    if (this.domainShortform === '') {
       console.log('CANNOT ADD NEW COURSE ');
       return;
     }
     const dialogRef = this.dialog.open(CourseSelectionDialogueBoxComponent, {
       data: {
-        CourseSemester: this.coursesData
+        CourseSemester: this.coursesData,
       },
     });
 
@@ -143,11 +140,13 @@ export class CourseSelectListComponent {
     });
   }
 
-  async AddNewCourseSemester(courseId : string){
-    console.log("This is Course code and this is Domain shortform ", courseId +"  " + this.domainShortform);
-    const res= this._admin.addCourseSemester(courseId,this.domainShortform );
-    if(res){
-      
+  async AddNewCourseSemester(courseId: string) {
+    console.log(
+      'This is Course code and this is Domain shortform ',
+      courseId + '  ' + this.domainShortform,
+    );
+    const res = this._admin.addCourseSemester(courseId, this.domainShortform);
+    if (res) {
     }
   }
 

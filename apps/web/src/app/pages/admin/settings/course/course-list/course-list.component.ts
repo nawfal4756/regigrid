@@ -1,28 +1,33 @@
 import { Component } from '@angular/core';
 import { ThemePalette } from '@angular/material/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-import {MatTableDataSource} from '@angular/material/table';
-import {  Router } from '@angular/router';
+import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { Course } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
-import { CourseModel } from 'types';
-
-
 
 @Component({
   selector: 'app-course-list',
   templateUrl: './course-list.component.html',
-  styleUrls: ['./course-list.component.scss']
+  styleUrls: ['./course-list.component.scss'],
 })
-
 export class CourseListComponent {
   color: ThemePalette = 'primary';
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
-  displayedColumns: string[] = ['position','code', 'name','description','creditHours','courseType','actions'];
-  coursesList: MatTableDataSource<CourseModel>;
+  displayedColumns: string[] = [
+    'position',
+    'code',
+    'name',
+    'description',
+    'creditHours',
+    'courseType',
+    'actions',
+  ];
+  coursesList: MatTableDataSource<Course>;
   count: number = 1; // Start from 1 or any initial count
-  data: any ;
+  data: any;
 
   // Function to increment count
   incrementCount(): void {
@@ -32,9 +37,9 @@ export class CourseListComponent {
   constructor(
     private router: Router,
     private _admin: AdminService,
-    private _mapping: AdminMappingService
+    private _mapping: AdminMappingService,
   ) {
-    this.coursesList = new MatTableDataSource<CourseModel>();
+    this.coursesList = new MatTableDataSource<Course>();
   }
 
   async ngOnInit() {
@@ -45,11 +50,11 @@ export class CourseListComponent {
     const res = await this._admin.getCourses();
     console.log(res);
     if (res) {
-      const tempCourse: CourseModel[] = res.map(item => this._mapping.mapCourse(item));
+      const tempCourse: Course[] = res.map((item) =>
+        this._mapping.mapCourse(item),
+      );
       this.coursesList.data = tempCourse;
     }
-    
-    
   }
 
   applyFilter(event: Event) {
@@ -57,21 +62,21 @@ export class CourseListComponent {
     this.coursesList.filter = filterValue.trim().toLowerCase();
   }
 
-  AddNew(){
+  AddNew() {
     this.router.navigate(['admin/settings/course/form']);
   }
 
   async onDelete(element: any) {
     console.log(element);
-    const res= await this._admin.deleteCourse(element.code);
-    if(res){
+    const res = await this._admin.deleteCourse(element.code);
+    if (res) {
       this.getList();
     }
   }
 
   onEdit(element: any) {
     this.router.navigate(['admin/settings/course/form'], {
-      queryParams: { id: element.code }
+      queryParams: { id: element.code },
     });
   }
 }

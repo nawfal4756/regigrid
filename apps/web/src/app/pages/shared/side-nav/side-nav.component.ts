@@ -22,8 +22,7 @@ export class SideNavComponent {
   constructor(private booleanStateService: BooleanStateService ,private router: Router) {
     this.booleanStateService.booleanState$.subscribe(newState => {
       this.isSidenavOpened = newState; 
-    });
-
+    })
   }
 
   

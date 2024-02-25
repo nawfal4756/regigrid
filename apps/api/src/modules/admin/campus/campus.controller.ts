@@ -13,9 +13,8 @@ import {
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { CampusService } from './campus.service';
-import { CampusDTO, CampusEntity } from 'src/core';
+import { CampusDTO, CampusEntity, AdminType } from 'src/core';
 
 @Controller('campus')
 // @UseGuards(AdminAccessGuard)
