@@ -15,4 +15,5 @@ export * from './StudyPlan.model';
 export * from './StudyPlanCourse.model';
 export * from './StudyPlanElective.model';
 export * from './Teacher.model';
+export * from './User.model';
 export * from './Venue.model';

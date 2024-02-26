@@ -1,11 +1,20 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, WritableSignal, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
+import { EnvService } from './env/env.service';
+import { User } from '../models';
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  constructor(private _cookieService: CookieService, private router: Router) {}
+  user: WritableSignal<User> = signal<User>(new User());
+  constructor(
+    private _cookieService: CookieService,
+    private router: Router,
+    private _http: HttpClient,
+    private envService: EnvService,
+  ) {}
 
   checkLogin(): boolean {
     const token = this._cookieService.check('connect.sid');
@@ -18,5 +27,14 @@ export class AuthService {
   logout(): void {
     this._cookieService.delete('connect.sid');
     this.router.navigate(['/login']);
+  }
+
+  async getUserInfo() {
+    return await this._http
+      .get(this.envService.apiBaseUrl + '/api/auth/info', {
+        withCredentials: true,
+      })
+      .pipe()
+      .toPromise();
   }
 }

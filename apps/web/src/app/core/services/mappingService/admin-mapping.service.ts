@@ -16,6 +16,7 @@ import {
   StudyPlan,
   StudyPlanCourse,
   Teacher,
+  User,
   Venue,
 } from '../../models';
 
@@ -24,6 +25,19 @@ import {
 })
 export class AdminMappingService {
   constructor() {}
+
+  mapUser(res: any): User {
+    const resData = res ? res : null;
+    const isUser = new User();
+
+    if (res) {
+      isUser.email = resData.email ? resData.email : null;
+      isUser.name = resData.name ? resData.name : null;
+      isUser.role = resData.role ? resData.role : null;
+    }
+
+    return isUser;
+  }
 
   mapBatch(res: any): Batch {
     const resData = res ? res : null;
