@@ -35,7 +35,7 @@ async function bootstrap() {
         // secure: true,
         // httpOnly: true,
         // sameSite: 'strict',
-        domain: configService.get<string>('COOKIE_DOMAIN'),
+        // domain: configService.get<string>('COOKIE_DOMAIN'),
         maxAge: 1000 * 60 * 15,
         httpOnly: false,
       },
