@@ -40,6 +40,5 @@ export class CourseDTO {
   @ApiProperty()
   @IsArray()
   @IsString({ each: true })
-  @IsNotEmpty()
   preReqIds: string[] = null;
 }
