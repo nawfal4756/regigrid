@@ -120,8 +120,8 @@ model CourseCourseType {
 model CoursePreRequisite {
   courseCode       String
   preRequisiteCode String
-  course           Course    @relation(name: "coursesPreReq", fields: [courseCode], references: [code])
-  preRequisite     Course    @relation(name: "preReqForCourses", fields: [preRequisiteCode], references: [code])
+  course           Course    @relation(name: "coursesPreReq", fields: [courseCode], references: [code], onDelete: Cascade, onUpdate: Cascade)
+  preRequisite     Course    @relation(name: "preReqForCourses", fields: [preRequisiteCode], references: [code], onDelete: Cascade, onUpdate: Cascade)
   createdAt        DateTime  @default(now())
   updatedAt        DateTime? @updatedAt
 
