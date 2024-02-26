@@ -24,7 +24,6 @@ export class CourseDTO {
 
   @ApiProperty()
   @IsString()
-  @IsNotEmpty()
   labCourseId: string = null;
 
   @ApiProperty()
