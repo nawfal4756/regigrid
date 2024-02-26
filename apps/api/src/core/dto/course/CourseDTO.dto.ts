@@ -37,4 +37,10 @@ export class CourseDTO {
   @IsNumber({}, { each: true })
   @IsNotEmpty()
   courseTypeIds: number[] = null;
+
+  @ApiProperty()
+  @IsArray()
+  @IsString({ each: true })
+  @IsNotEmpty()
+  preReqIds: string[] = null;
 }
