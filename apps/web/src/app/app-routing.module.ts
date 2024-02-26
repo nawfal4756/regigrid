@@ -36,6 +36,7 @@ import { pageGuard } from './core/utils/page.guard';
 import { loginGuard } from './core/utils/login.guard';
 
 const routes: Routes = [
+  { path: 'login/redirect', component: LoginComponent },
   { path: 'login', component: LoginComponent, canActivate: [loginGuard] },
   { path: 'admin', component: AdminComponent, canActivate: [pageGuard] },
 
@@ -182,6 +183,8 @@ const routes: Routes = [
     component: StudyPlanFormComponent,
     canActivate: [pageGuard],
   },
+
+  // { path: '', redirectTo: '/login', pathMatch: 'full' },
 ];
 
 @NgModule({

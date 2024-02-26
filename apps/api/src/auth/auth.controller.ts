@@ -1,4 +1,14 @@
-import { Controller, Get, Req, Res, UseGuards } from '@nestjs/common';
+import {
+  Catch,
+  Controller,
+  Get,
+  HttpException,
+  Req,
+  Res,
+  UnauthorizedException,
+  UseFilters,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { GoogleAuthGuard } from './utils/Google.guard';
 import { AuthService } from './auth.service';
@@ -8,10 +18,13 @@ import { AccountGuard } from './utils/Account.guard';
 import { ConfigService } from '@nestjs/config';
 import { UserDTO, UserType } from 'src/core';
 import { Admin, Student, Teacher } from '@prisma/client';
+import { UnauthorizedExceptionFilter } from './utils/UnauthorizedExceptionFilter';
 
 @Controller('auth')
 @ApiTags('auth')
+@UseFilters(new UnauthorizedExceptionFilter(new ConfigService()))
 export class AuthController {
+  homeUrl = this._config.get<string>('HOME_URL');
   constructor(
     private _authService: AuthService,
     private _config: ConfigService,
@@ -26,9 +39,11 @@ export class AuthController {
   @Get('google/redirect')
   @UseGuards(GoogleAuthGuard)
   async handleGoogleRedirect(@Req() req: Request, @Res() res: Response) {
+    console.log('Redirected from Google');
     (req.session as any).deviceId = req.headers['user-agent'];
-    const homeUrl = this._config.get<string>('HOME_URL');
-    res.redirect(homeUrl);
+    res.redirect(
+      `${this.homeUrl}/login/redirect?success=true&message=Logged in with Google`,
+    );
     return { msg: 'Redirected from Google' };
   }
 

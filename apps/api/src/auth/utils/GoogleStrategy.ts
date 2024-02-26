@@ -19,10 +19,13 @@ export class GoogleStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(accessToken: string, refreshToken: string, profile: Profile) {
-    const user = await this._authService.validateUser(profile?.emails[0].value);
-    if (user === null) {
-      return null;
+    try {
+      const user = await this._authService.validateUser(
+        profile?.emails[0].value,
+      );
+      return user;
+    } catch (error) {
+      throw error;
     }
-    return user;
   }
 }
