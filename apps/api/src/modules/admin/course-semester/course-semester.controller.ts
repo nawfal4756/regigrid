@@ -9,7 +9,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { CourseSemesterService } from './course-semester.service';
-import { CourseSemesterAddDTO, CourseSemesterEntity, UserDTO } from 'src/core';
+import {
+  CourseSemesterAddDTO,
+  CourseSemesterEntity,
+  UserDTO,
+  AdminType,
+} from 'src/core';
 import {
   ApiBody,
   ApiOAuth2,
@@ -20,7 +25,6 @@ import {
 import { Admin } from '@prisma/client';
 import { Request } from 'express';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 
 @Controller('coursesemester')

@@ -9,23 +9,22 @@ import {
   MatDialogClose,
 } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
-import { CourseModel, StudyPlanCourseModel } from 'types';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { startWith, map } from 'rxjs/operators';
-
+import { Course } from 'src/app/core/models';
 
 @Component({
   selector: 'app-course-selection-dialogue-box',
   templateUrl: './course-selection-dialogue-box.component.html',
-  styleUrls: ['./course-selection-dialogue-box.component.scss']
+  styleUrls: ['./course-selection-dialogue-box.component.scss'],
 })
 export class CourseSelectionDialogueBoxComponent {
   selectedCourseId: string;
-  courseList: CourseModel[];
-  filteredCourses: Observable<CourseModel[]>;
+  courseList: Course[];
+  filteredCourses: Observable<Course[]>;
 
   constructor(
     public dialogRef: MatDialogRef<CourseSelectionDialogueBoxComponent>,
@@ -34,10 +33,9 @@ export class CourseSelectionDialogueBoxComponent {
     private _mapping: AdminMappingService,
   ) {
     this.courseList = [];
-    
   }
 
-  private _filterCourses(code: string): CourseModel[] {
+  private _filterCourses(code: string): Course[] {
     const filterValue = code.toLowerCase();
     return this.courseList.filter(
       (course) =>
@@ -77,14 +75,13 @@ export class CourseSelectionDialogueBoxComponent {
     // console.log(event.option.value)
     this.selectedCourseId = event.option.value;
     this.addCourseDialog.controls['courseId'].setValue(this.selectedCourseId);
-    
   }
 
   async getList() {
     console.log(this.data.studyPlanCourses);
     const res = await this._admin.getCourses();
     if (res) {
-      const tempCourse: CourseModel[] = res.map((item) =>
+      const tempCourse: Course[] = res.map((item) =>
         this._mapping.mapCourse(item),
       );
       this.courseList = tempCourse;
@@ -103,5 +100,4 @@ export class CourseSelectionDialogueBoxComponent {
     console.log(this.selectedCourseId);
     this.dialogRef.close();
   }
-
 }

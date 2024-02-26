@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { City } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { CityModel } from 'types';
 
-export class CityEntity implements CityModel {
+export class CityEntity implements City {
   @ApiProperty()
   id: number = null;
 

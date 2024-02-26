@@ -3,48 +3,101 @@
     <div class="col">
       <h2>Semester No. {{ semesterId }}</h2>
     </div>
-    <div class="col d-flex justify-content-end">
-      <button mat-raised-button (click)="openDialog()" color="primary">
-        Add Course
-      </button>
+    <div class="row">
+      <div class="col">
+        <div class="row">
+          <div class="col"><h3>Courses</h3></div>
+          <div class="col d-flex justify-content-end">
+            <button
+              mat-raised-button
+              (click)="openDialog('course')"
+              color="primary"
+            >
+              Add Course
+            </button>
+          </div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Course Code</th>
+              <th>Course Name</th>
+              <th>Credit Hours</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let element of studyPlanCourseList.data">
+              <td>{{ element?.courseId ? element?.courseId : "N/A" }}</td>
+              <td>{{ element?.course.name ? element?.course.name : "N/A" }}</td>
+              <td>
+                {{
+                  element?.course.creditHours
+                    ? element?.course.creditHours
+                    : "N/A"
+                }}
+              </td>
+              <td>
+                <button
+                  mat-raised-button
+                  class="bg-danger"
+                  (click)="onDelete(element)"
+                >
+                  <mat-icon>delete_outline</mat-icon> Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col">
+        <div class="row">
+          <div class="col"><h3>Elective Types</h3></div>
+          <div class="col d-flex justify-content-end">
+            <button
+              mat-raised-button
+              (click)="openDialog('elective')"
+              color="primary"
+            >
+              Add Elective Type
+            </button>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Elective Type Name</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let element of studyPlanElectiveList.data">
+              <td>
+                {{
+                  element?.courseType.name ? element?.courseType.name : "N/A"
+                }}
+              </td>
+              <td>
+                <button
+                  mat-raised-button
+                  class="bg-danger"
+                  (click)="onDelete(element)"
+                >
+                  <mat-icon>delete_outline</mat-icon> Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
+</div>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Course Code</th>
-        <th>Course Name</th>
-        <th>Credit Hours</th>
-        <th>Type</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let element of studyPlanCourseList.data">
-        <td>{{ element?.courseId ? element?.courseId : "N/A" }}</td>
-        <td>{{ element?.course.name ? element?.course.name : "N/A" }}</td>
-        <td>
-          {{
-            element?.course.creditHours ? element?.course.creditHours : "N/A"
-          }}
-        </td>
-        <td>
-          <!-- {{ element?.course.courseType ? element?.course.courseType : "N/A" }} -->
-        </td>
-        <td>
-          <button
-            mat-raised-button
-            class="bg-danger"
-            (click)="onDelete(element)"
-          >
-            <mat-icon>delete_outline</mat-icon> Delete
-          </button>
-        </td>
-      </tr>
-    </tbody>
-    <!-- Position Column -->
-    <!--<ng-container matColumnDef="courseCode">
+<!-- Position Column -->
+<!--<ng-container matColumnDef="courseCode">
   <th mat-header-cell *matHeaderCellDef> Course Code </th>
   <td mat-cell *matCellDef> {{element?.courseId ? element?.courseId : "N/A" }} </td>
 </ng-container>
@@ -77,5 +130,3 @@ Row shown when there is no matching data.
 <tr class="mat-row" *matNoDataRow>
   <td class="mat-cell" colspan="4">No data found!</td>
 </tr>-->
-  </table>
-</div>

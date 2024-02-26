@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Batch } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { BatchModel } from 'types';
 
-export class BatchEntity implements BatchModel {
+export class BatchEntity implements Batch {
   @ApiProperty()
   id: number = null;
 

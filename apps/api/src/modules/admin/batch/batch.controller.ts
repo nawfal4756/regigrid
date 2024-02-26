@@ -13,15 +13,14 @@ import {
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { BatchService } from './batch.service';
-import { BatchDTO, BatchEntity } from 'src/core';
+import { AdminType, BatchDTO, BatchEntity } from 'src/core';
 
 @Controller('batch')
-// @UseGuards(AdminAccessGuard)
-// @AdminAccess([AdminType.AdminRights])
+@UseGuards(AdminAccessGuard)
+@AdminAccess([AdminType.AdminRights])
 @ApiTags('Batch')
-// @ApiOAuth2(['email', 'profile'])
+@ApiOAuth2(['email', 'profile'])
 export class BatchController {
   constructor(private _batchService: BatchService) {}
 

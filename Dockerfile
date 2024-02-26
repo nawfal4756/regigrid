@@ -1,5 +1,6 @@
 FROM node:18.18.2-slim AS build
 
+RUN apt-get update && apt-get -y install openssl
 COPY . /app
 WORKDIR /app
 RUN npm install

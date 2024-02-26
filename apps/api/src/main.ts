@@ -19,7 +19,7 @@ async function bootstrap() {
 
   const redisStore = new RedisStore({ client: redisClient });
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix(configService.get<string>('GLOBAL_PREFIX'));
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -35,7 +35,9 @@ async function bootstrap() {
         // secure: true,
         // httpOnly: true,
         // sameSite: 'strict',
+        // domain: configService.get<string>('COOKIE_DOMAIN'),
         maxAge: 1000 * 60 * 15,
+        httpOnly: false,
       },
       store: redisStore,
     }),

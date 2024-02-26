@@ -2,9 +2,9 @@ import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CourseType } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
-import { CourseModel, CourseTypeModel } from 'types';
 
 @Component({
   selector: 'app-course-form',
@@ -14,7 +14,7 @@ import { CourseModel, CourseTypeModel } from 'types';
 export class CourseFormComponent {
   creditHours: string[] = []; // Array to store cities fetched from API
   courseDetails: any;
-  courseTypeList: MatTableDataSource<CourseTypeModel>;
+  courseTypeList: MatTableDataSource<CourseType>;
   formHeading: string;
   constructor(
     private router: Router,
@@ -23,8 +23,7 @@ export class CourseFormComponent {
     private route: ActivatedRoute,
   ) {
     this.formHeading = 'Add new course record';
-    this.courseTypeList= new MatTableDataSource<CourseTypeModel>();
-
+    this.courseTypeList = new MatTableDataSource<CourseType>();
   }
 
   ngOnInit() {
@@ -37,10 +36,12 @@ export class CourseFormComponent {
     });
   }
 
-  async getCourseTypes(){
+  async getCourseTypes() {
     const res = await this._admin.getCourseTypes();
     if (res) {
-      const temp: CourseTypeModel[] = res.map(item => this._mapping.mapCourseType(item));
+      const temp: CourseType[] = res.map((item) =>
+        this._mapping.mapCourseType(item),
+      );
       this.courseTypeList.data = temp;
     }
   }

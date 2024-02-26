@@ -19,10 +19,13 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
-import { StudyPlanElectiveDTO, StudyPlanElectiveEntity } from 'src/core';
+import {
+  StudyPlanElectiveDTO,
+  StudyPlanElectiveEntity,
+  AdminType,
+} from 'src/core';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 
 @Controller('studyplanelective')
 // @UseGuards(AdminAccessGuard)

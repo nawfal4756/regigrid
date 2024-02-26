@@ -2,9 +2,9 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
 import { CampusEntity } from './Campus.entity';
 import { DomainEntity } from './Domain.entity';
-import { StudentModel } from 'types';
+import { Student } from '@prisma/client';
 
-export class StudentEntity implements StudentModel {
+export class StudentEntity implements Student {
   @ApiProperty()
   rollNumber: string = null;
 

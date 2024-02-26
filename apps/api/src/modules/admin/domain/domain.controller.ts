@@ -12,9 +12,8 @@ import {
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { DomainService } from './domain.service';
-import { DomainDTO, DomainEntity } from 'src/core';
+import { DomainDTO, DomainEntity, AdminType } from 'src/core';
 
 @Controller('domain')
 // @UseGuards(AdminAccessGuard)
@@ -50,7 +49,7 @@ export class DomainController {
   @Put(':code')
   @ApiParam({ name: 'code', type: String })
   @ApiResponse({ status: 200, type: DomainEntity })
-  async update(@Param('id') code: string, @Body() data: DomainDTO) {
+  async update(@Param('code') code: string, @Body() data: DomainDTO) {
     return new DomainEntity(await this._domainService.update(code, data));
   }
 

@@ -13,9 +13,8 @@ import {
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType } from 'types';
 import { SlotService } from './slot.service';
-import { SlotDTO, SlotEntity } from 'src/core';
+import { SlotDTO, SlotEntity, AdminType } from 'src/core';
 
 @Controller('slot')
 // @UseGuards(AdminAccessGuard)

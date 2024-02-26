@@ -41,18 +41,7 @@ export class CourseRegistrationService {
 
     if (!acceptedCourses.length) throw new Error('No courses found');
 
-    const studentSemester =
-      await this._studentSemesterRepo.getByStudentId(rollNumber);
-
-    const studentCourses = [];
-    studentSemester?.forEach((semester) => {
-      semester?.studentSemesterCourses?.forEach((course) => {
-        studentCourses.push({
-          courseCode: course.courseCode,
-          grade: course.grade,
-        });
-      });
-    });
+    const studentCourses = await this.getStudentCourses(rollNumber);
 
     const finalCourses = acceptedCourses.filter((course) => {
       const studentCourse = studentCourses.find(
@@ -93,13 +82,37 @@ export class CourseRegistrationService {
       );
     }
 
+    const studentCourses = await this.getStudentCourses(rollNumber);
+
     courseCodes.forEach(async (courseCode) => {
       if (coursesList.find((c) => c.courseId === courseCode) != undefined) {
-        await this._studentSemesterCoursesRepo.add(
-          studentSemester.id,
-          courseCode,
-        );
+        const course = studentCourses.find((c) => c.courseCode === courseCode);
+        if (course.grade != 'I') {
+          await this._studentSemesterCoursesRepo.add(
+            studentSemester.id,
+            courseCode,
+          );
+        } else {
+          throw new Error('You have already registered for this course');
+        }
       }
     });
+  }
+
+  private async getStudentCourses(rollNumber: string) {
+    const studentSemester =
+      await this._studentSemesterRepo.getByStudentId(rollNumber);
+
+    const studentCourses = [];
+    studentSemester?.forEach((semester) => {
+      semester?.studentSemesterCourses?.forEach((course) => {
+        studentCourses.push({
+          courseCode: course.courseCode,
+          grade: course.grade,
+        });
+      });
+    });
+
+    return studentCourses;
   }
 }

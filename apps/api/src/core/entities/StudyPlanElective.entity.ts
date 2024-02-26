@@ -1,19 +1,21 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { StudyPlanElective } from '@prisma/client';
 import { Exclude } from 'class-transformer';
-import { CourseTypeModel, StudyPlanElectiveModel, StudyPlanModel } from 'types';
+import { StudyPlanEntity } from './StudyPlan.entity';
+import { CourseTypeEntity } from './CourseType.entity';
 
-export class StudyPlanElectiveEntity implements StudyPlanElectiveModel {
+export class StudyPlanElectiveEntity implements StudyPlanElective {
   @ApiProperty()
   studyPlanId: number = null;
 
   @ApiProperty()
-  studyPlan?: StudyPlanModel = null;
+  studyPlan?: StudyPlanEntity = null;
 
   @ApiProperty()
   courseTypeId: number = null;
 
   @ApiProperty()
-  courseType?: CourseTypeModel = null;
+  courseType?: CourseTypeEntity = null;
 
   @ApiProperty()
   semesterNumber: number = null;

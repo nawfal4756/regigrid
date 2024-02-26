@@ -1,6 +1,4 @@
-import { Domain } from '@prisma/client';
-
-export class DomainModel implements Domain {
+export class Domain {
   shortForm: string = null;
   name: string = null;
   createdAt: Date = null;

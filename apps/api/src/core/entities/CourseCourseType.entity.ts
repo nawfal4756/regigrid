@@ -1,10 +1,10 @@
-import { CourseCourseTypeModel } from 'types';
 import { CourseEntity } from './Course.entity';
 import { CourseTypeEntity } from './CourseType.entity';
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
+import { CourseCourseType } from '@prisma/client';
 
-export class CourseCourseTypeEntity implements CourseCourseTypeModel {
+export class CourseCourseTypeEntity implements CourseCourseType {
   @ApiProperty()
   courseId: string = null;
 

@@ -1,14 +1,12 @@
-<app-toolbar></app-toolbar>
+<app-toolbar *ngIf="checkLogin()"></app-toolbar>
 <div class="row">
-    <div class="col-2">
-        <app-side-nav></app-side-nav>
-    </div>
-    <div class="col-10">
-        <router-outlet></router-outlet>
-
-    </div>
-    <!-- <div>
+  <div class="col-2" *ngIf="checkLogin()">
+    <app-side-nav></app-side-nav>
+  </div>
+  <div [ngClass]="{ 'col-10': checkLogin(), 'col-12': !checkLogin() }">
+    <router-outlet></router-outlet>
+  </div>
+  <!-- <div>
         <app-semester-dynamic-table></app-semester-dynamic-table>
-    </div> -->
-
+  </div> -->
 </div>

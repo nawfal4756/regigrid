@@ -1,10 +1,15 @@
 import { Component } from '@angular/core';
-import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
+import {
+  FormGroup,
+  FormControl,
+  Validators,
+  FormBuilder,
+} from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
+import { City } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
-import { CampusModel, CityModel } from 'types';
 
 @Component({
   selector: 'app-campus-form',
@@ -12,7 +17,7 @@ import { CampusModel, CityModel } from 'types';
   styleUrls: ['./campus-form.component.scss'],
 })
 export class CampusFormComponent {
-  cityList: MatTableDataSource<CityModel>;
+  cityList: MatTableDataSource<City>;
   campusDetails: any;
   formHeading: string;
 
@@ -25,7 +30,7 @@ export class CampusFormComponent {
     private _admin: AdminService,
     private _mapping: AdminMappingService,
   ) {
-    this.cityList = new MatTableDataSource<CityModel>();
+    this.cityList = new MatTableDataSource<City>();
     this.formHeading = 'Add new campus record';
 
     // Initialize the form with FormBuilder
@@ -60,9 +65,7 @@ export class CampusFormComponent {
   async getList() {
     const res = await this._admin.getCity();
     if (res) {
-      const tempCity: CityModel[] = res.map((item) =>
-        this._mapping.mapCity(item),
-      );
+      const tempCity: City[] = res.map((item) => this._mapping.mapCity(item));
       this.cityList.data = tempCity;
     }
   }

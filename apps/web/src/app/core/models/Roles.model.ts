@@ -1,6 +1,4 @@
-import { Roles } from '@prisma/client';
-
-export class RolesModel implements Roles {
+export class Roles {
   id: number = null;
   name: string = null;
   adminRights: boolean = null;
@@ -11,6 +9,6 @@ export class RolesModel implements Roles {
   courseRegistrationRights: boolean = null;
   timetableRecordsRights: boolean = null;
   logViewRights: boolean = null;
-  createdAt: Date = null;
+  createdAt: Date = new Date();
   updatedAt: Date = null;
 }
