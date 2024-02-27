@@ -261,7 +261,7 @@ export class AdminService {
     code: string,
     description: string,
     creditHours: number,
-    courseType: number[],
+    courseTypeIds: number[],
     preReqIds: string[],
     labCourseId: string,
     minCreditHours: number,
@@ -272,7 +272,7 @@ export class AdminService {
       code,
       description,
       creditHours,
-      courseType,
+      courseTypeIds,
       preReqIds,
       labCourseId,
       minCreditHours,
@@ -282,12 +282,12 @@ export class AdminService {
       code: code ? code : null,
       description: description ? description : null,
       creditHours: creditHours ? creditHours : null,
-      courseType: courseType ? courseType : null,
+      courseTypeIds: courseTypeIds ? courseTypeIds : null,
       preReqIds: preReqIds ? preReqIds : null,
       labCourseId: labCourseId ? labCourseId : null,
       minCreditHours: minCreditHours ? minCreditHours : null,
     };
-
+    console.log('this is the body ', body);
     return this._http
       .put(this.envService.apiBaseUrl + `/api/admin/course/${code}`, body, {
         withCredentials: true,

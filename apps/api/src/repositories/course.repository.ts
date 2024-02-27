@@ -44,12 +44,12 @@ export class CourseRepository {
         labCourseId: data.labCourseId,
         minCreditHours: data.minCreditHours,
         courseCourseType: {
-          create: data.courseTypeIds.map((id) => ({
+          create: data?.courseTypeIds?.map((id) => ({
             courseTypeId: id,
           })),
         },
         coursesPreReq: {
-          create: data.preReqIds.map((id) => ({
+          create: data?.preReqIds?.map((id) => ({
             preRequisiteCode: id,
           })),
         },

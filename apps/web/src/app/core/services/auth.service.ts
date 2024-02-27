@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { EnvService } from './env/env.service';
 import { User } from '../models';
+import { connect } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
@@ -25,8 +26,12 @@ export class AuthService {
   }
 
   logout(): void {
+    console.log('Logout');
     this._cookieService.delete('connect.sid');
+    console.log('Cookie Deleted');
     this.router.navigate(['/login']);
+    console.log('Navigated to login');
+    console.log(this.user());
   }
 
   async getUserInfo() {

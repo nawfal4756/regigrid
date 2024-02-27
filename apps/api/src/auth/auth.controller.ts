@@ -48,7 +48,7 @@ export class AuthController {
   }
 
   @Get('info')
-  @Account(UserType.Admin)
+  //@Account(UserType.Admin)
   @UseGuards(AccountGuard)
   async handleRequest(@Req() req: Request) {
     const user = req.user as UserDTO<Student | Teacher | Admin>;

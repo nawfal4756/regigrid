@@ -101,14 +101,14 @@ export class CourseFormComponent {
   async onSubmit() {
     if (this.courseDetails) {
       const res = await this._admin.updateCourse(
-        this.courseDetails.name,
-        this.courseDetails.code,
-        this.courseDetails.description,
-        this.courseDetails.creditHours,
-        this.courseDetails.courseCourseType.map((item) => item.courseTypeId),
-        this.courseDetails.preRequisite.map((item) => item.preRequisiteCode),
-        this.courseDetails.labCourseId,
-        this.courseDetails.minCreditHours,
+        this.Form.value.course,
+        this.Form.value.code,
+        this.Form.value.description,
+        parseInt(this.Form.value.creditHour),
+        this.Form.value.courseType,
+        this.Form.value.preRequisites,
+        this.Form.value.courseLabId,
+        this.Form.value.minCreditHours,
       );
       if (res) {
         this.router.navigate(['admin/settings/course']);
