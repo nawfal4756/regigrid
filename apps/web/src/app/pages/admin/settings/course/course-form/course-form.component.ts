@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CourseType } from 'src/app/core/models';
+import { Observable, map, startWith } from 'rxjs';
+import { Course, CourseType } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
 
@@ -13,8 +14,9 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 })
 export class CourseFormComponent {
   creditHours: string[] = []; // Array to store cities fetched from API
-  courseDetails: any;
+  courseDetails: Course;
   courseTypeList: MatTableDataSource<CourseType>;
+  coursesList: MatTableDataSource<Course>;
   formHeading: string;
   constructor(
     private router: Router,
@@ -22,18 +24,31 @@ export class CourseFormComponent {
     private _mapping: AdminMappingService,
     private route: ActivatedRoute,
   ) {
+    this.coursesList = new MatTableDataSource<Course>();
     this.formHeading = 'Add new course record';
     this.courseTypeList = new MatTableDataSource<CourseType>();
   }
 
-  ngOnInit() {
+  async ngOnInit() {
     this.creditHours = ['1', '2', '3', '4'];
-    this.getCourseTypes();
+    await this.getCourseTypes();
+    await this.getCourseList();
     this.route.queryParams.subscribe(async (params) => {
       if (params) {
         this.getCourse(params['id']);
       }
     });
+  }
+
+  async getCourseList() {
+    const res = await this._admin.getCourses();
+    console.log(res);
+    if (res) {
+      const tempCourse: Course[] = res.map((item) =>
+        this._mapping.mapCourse(item),
+      );
+      this.coursesList.data = tempCourse;
+    }
   }
 
   async getCourseTypes() {
@@ -52,8 +67,20 @@ export class CourseFormComponent {
       if (res) {
         this.formHeading = 'Edit course record';
         this.courseDetails = this._mapping.mapCourse(res);
+        this.Form.patchValue({
+          code: this.courseDetails.code,
+          course: this.courseDetails.name,
+          description: this.courseDetails.description,
+          creditHour: this.courseDetails.creditHours.toString(),
+          courseType: this.courseDetails.courseCourseType.map((item) => item.courseTypeId),
+          preRequisites: this.courseDetails.preRequisite.map((item) => item.preRequisiteCode),
+          courseLabId: this.courseDetails.labCourseId,
+          minCreditHours: this.courseDetails.minCreditHours,
+        });
+        this.Form.updateValueAndValidity();
         console.log(this.courseDetails);
-      }
+        console.log(this.courseDetails.courseCourseType.map((item) => item.courseTypeId.toString()));
+      } console.log(this.Form.value);
     } catch (error) {
       console.error('Error fetching city details:', error);
     }
@@ -65,6 +92,9 @@ export class CourseFormComponent {
     description: new FormControl(),
     creditHour: new FormControl(),
     courseType: new FormControl(),
+    preRequisites: new FormControl(),
+    courseLabId: new FormControl(),
+    minCreditHours: new FormControl(),
   });
 
   // add New Form Api
@@ -74,8 +104,11 @@ export class CourseFormComponent {
         this.courseDetails.name,
         this.courseDetails.code,
         this.courseDetails.description,
-        parseInt(this.courseDetails.creditHours),
-        this.courseDetails.courseType,
+        this.courseDetails.creditHours,
+        this.courseDetails.courseCourseType.map((item) => item.courseTypeId),
+        this.courseDetails.preRequisite.map((item) => item.preRequisiteCode),
+        this.courseDetails.labCourseId,
+        this.courseDetails.minCreditHours,
       );
       if (res) {
         this.router.navigate(['admin/settings/course']);
@@ -88,6 +121,9 @@ export class CourseFormComponent {
         this.Form.value.description,
         parseInt(this.Form.value.creditHour),
         this.Form.value.courseType,
+        this.Form.value.preRequisites,
+        this.Form.value.courseLabId,
+        this.Form.value.minCreditHours,
       );
       if (res) {
         this.router.navigate(['admin/settings/course']);

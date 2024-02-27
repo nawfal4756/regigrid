@@ -15,10 +15,12 @@ import {
   Student,
   StudyPlan,
   StudyPlanCourse,
+  StudyPlanElective,
   Teacher,
   User,
   Venue,
 } from '../../models';
+import { PreRequisite } from '../../models/PreRequisite.model';
 
 @Injectable({
   providedIn: 'root',
@@ -85,13 +87,23 @@ export class AdminMappingService {
       isCourse.name = resData.name ? resData.name : null;
       isCourse.description = resData.description ? resData.description : null;
       isCourse.creditHours = resData.creditHours ? resData.creditHours : null;
+      isCourse.labCourseId = resData.labCourseId ? resData.labCourseId : null;
+      isCourse.minCreditHours = resData.minCreditHours ? resData.minCreditHours : null;
 
       const isC: CourseCourseType[] = [];
-      if (resData.courseCourseTypes) {
-        resData.courseCourseTypes.forEach((courseCourseType: any) => {
+      if (resData.courseCourseType) {
+        resData.courseCourseType.forEach((courseCourseType: any) => {
           isC.push(this.mapCourseCourseType(courseCourseType));
         });
         isCourse.courseCourseType = isC;
+      }
+
+      const isP: PreRequisite[] = [];
+      if (resData.coursesPreReq) {
+        resData.coursesPreReq.forEach((preRequisite: any) => {
+          isP.push(this.mapPreRequisite(preRequisite));
+        });
+        isCourse.preRequisite = isP;
       }
     }
 
@@ -125,6 +137,18 @@ export class AdminMappingService {
     }
 
     return isCtype;
+  }
+
+  mapPreRequisite(res: any): PreRequisite {
+    const resData = res ? res : null;
+    const isPreReq = new PreRequisite();
+
+    if (res) {
+      isPreReq.courseCode = resData.courseCode ? resData.courseCode : null;
+      isPreReq.preRequisiteCode = resData.preRequisiteCode ? resData.preRequisiteCode : null;
+    }
+
+    return isPreReq;
   }
 
   mapStudent(res: any): Student {
@@ -287,6 +311,26 @@ export class AdminMappingService {
     }
 
     return isStudyPlanCourse;
+  }
+
+  mapStudyPlanElective(res: any): StudyPlanElective {
+    const resData = res ? res : null;
+    const isStudyPlanElective = new StudyPlanElective();
+    if (res) {
+      isStudyPlanElective.studyPlanId = resData.studyPlanId
+        ? resData.studyPlanId
+        : null;
+      isStudyPlanElective.studyPlan = resData.studyPlan
+        ? resData.studyPlan
+        : null;
+      isStudyPlanElective.courseTypeId = resData.courseTypeId ? resData.courseTypeId : null;
+      isStudyPlanElective.courseType = resData.courseType ? resData.courseType : null;
+      isStudyPlanElective.semesterNumber = resData.semesterNumber
+        ? resData.semesterNumber
+        : null;
+    }
+
+    return isStudyPlanElective;
   }
 
   mapSemester(res: any): Semester {

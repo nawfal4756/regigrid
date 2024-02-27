@@ -60,9 +60,11 @@
 <div *ngIf="isEditMode" class="container mt-5">
   <app-semester-dynamic-table
     (studyPlanCourseUpdated)="reloadStudyPlan($event)"
+    (studyPlanElectiveUpdated)="reloadStudyPlan($event)"
     *ngFor="let i of [].constructor(numberOfSemesters); let semesterId = index"
     [semesterId]="semesterId + 1"
     [studyPlanId]="studyPlanId"
     [studyPlanCourses]="studyPlanCourses"
+    [studyPlanElective]="studyPlanElective"
   ></app-semester-dynamic-table>
 </div>

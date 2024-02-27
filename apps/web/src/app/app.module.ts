@@ -90,6 +90,7 @@ import { SemesterFormComponent } from './pages/admin/settings/semester/semester-
 import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
 import { RegistrationDialogBoxComponent } from './pages/admin/settings/courseRegistration/registration-dialog-box/registration-dialog-box.component';
 import { ApiInterceptor } from './core/interceptors/api.interceptor';
+import { AddStudyPlanElectiveDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-elective-dialogue/add-study-plan-elective-dialogue.component';
 
 @NgModule({
   declarations: [
@@ -133,6 +134,7 @@ import { ApiInterceptor } from './core/interceptors/api.interceptor';
     SemesterFormComponent,
     CourseRegistrationListComponent,
     RegistrationDialogBoxComponent,
+    AddStudyPlanElectiveDialogueComponent,
   ],
 
   imports: [

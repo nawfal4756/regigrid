@@ -13,8 +13,7 @@
           required
         />
       </mat-form-field>
-      <div class="col-1"></div>
-      <mat-form-field class="col-2">
+      <mat-form-field class="col-4">
         <mat-label>Course Code</mat-label>
         <input
           matInput
@@ -38,9 +37,7 @@
           required
         ></textarea>
       </mat-form-field>
-    </div>
-    <div class="row">
-      <mat-form-field class="col-2">
+      <mat-form-field class="col-4">
         <mat-label>Credit Hour </mat-label>
         <mat-select formControlName="creditHour" required>
           <mat-option
@@ -50,10 +47,21 @@
           >
         </mat-select>
       </mat-form-field>
-      <div class="col-1"></div>
-      <mat-form-field class="col-2">
+    </div>
+    <div class="row">
+      <mat-form-field class="col-4">
+        <mat-label>Lab Course </mat-label>
+        <mat-select formControlName="courseLabId">
+          <mat-option
+            *ngFor="let course of coursesList.data"
+            [value]="course.code"
+            >{{ course.code }} - {{ course.name }}</mat-option
+          >
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="col-4">
         <mat-label>Course Type </mat-label>
-        <mat-select formControlName="courseType" required>
+        <mat-select formControlName="courseType" multiple required>
           <mat-option
             *ngFor="let courseType of courseTypeList.data"
             [value]="courseType.id"
@@ -61,8 +69,35 @@
           >
         </mat-select>
       </mat-form-field>
+      </div>
+      <div class="row">
+      <mat-form-field class="col-4">
+        <mat-label>Course Pre Requisites </mat-label>
+        <mat-select formControlName="preRequisites" multiple>
+      <mat-option
+        *ngFor="let course of coursesList.data"
+        [value]="course.code"
+      >
+        {{ course.code }} - {{ course.name }}
+      </mat-option>
+    </mat-select>
+    </mat-form-field>
+    <mat-form-field class="col-4">
+      <mat-label>Min credit hours to take the course</mat-label>
+      <input
+        matInput
+        id="minCreditHours"
+        name="minCrdeitHours"
+        type="number"
+        min="0"
+        max="115"
+        [value]="courseDetails?.minCreditHours"
+        formControlName="minCreditHours"
+        required
+      />
+    </mat-form-field>
     </div>
-
+    <div class="row">
     <p>
       <button
         mat-raised-button
@@ -73,5 +108,4 @@
         Submit
       </button>
     </p>
-  </form>
-</div>
+  </div>
