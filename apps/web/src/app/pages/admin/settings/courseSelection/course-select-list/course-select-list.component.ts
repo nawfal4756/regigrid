@@ -18,6 +18,7 @@ export class CourseSelectListComponent {
   color: ThemePalette = 'primary';
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
+  isLoading: boolean = true;
   displayedColumns: string[] = [
     'position',
     'Course code',
@@ -79,6 +80,7 @@ export class CourseSelectListComponent {
     // });
 
     console.log(this.courseSelectionList);
+    this.isLoading = false;
   }
 
   applyFilter(event: Event) {

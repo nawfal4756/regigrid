@@ -19,6 +19,7 @@ export class SemesterListComponent {
   displayedColumns: string[] = ['position', 'Name', 'Active', 'actions'];
   semesterList: MatTableDataSource<Semester>;
   count: number = 1;
+  isLoading: boolean = true;
 
   incrementCount(): void {
     this.count++;
@@ -51,6 +52,7 @@ export class SemesterListComponent {
       this.semesterList.data = temp;
       console.log('la  - -  ', this.semesterList.data);
     }
+    this.isLoading = false;
   }
 
   AddNew() {

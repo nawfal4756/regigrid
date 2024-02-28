@@ -27,6 +27,7 @@ export class SlotListComponent {
   ];
   slotList: MatTableDataSource<Slot>;
   count: number = 1; // Start from 1 or any initial count
+  isLoading: boolean = true;
 
   // Function to increment count
   incrementCount(): void {
@@ -56,6 +57,7 @@ export class SlotListComponent {
       const tempCampus: Slot[] = res.map((item) => this._mapping.mapSlot(item));
       this.slotList.data = tempCampus;
     }
+    this.isLoading = false;
   }
 
   AddNew() {
