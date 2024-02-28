@@ -13,4 +13,15 @@ export class StudentSemesterCoursesRepository {
       },
     });
   }
+
+  async delete(studentSemesterId: number, courseCode: string) {
+    return this.prisma.studentSemesterCourses.delete({
+      where: {
+        studentSemesterId_courseCode: {
+          studentSemesterId,
+          courseCode,
+        },
+      },
+    });
+  }
 }

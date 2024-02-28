@@ -71,4 +71,18 @@ export class CourseRegistrationController {
       data.courseCode,
     );
   }
+
+  @Post('drop')
+  @ApiResponse({ status: 200 })
+  @ApiBody({ type: CourseRegisterationDTO })
+  async dropCourses(@Req() req: Request, @Body() data: CourseRegisterationDTO) {
+    if (!req.user) {
+      throw new UnauthorizedException();
+    }
+    const user = req.user as UserDTO<Student>;
+    return this._courseRegistrationService.dropCourse(
+      user.user as Student,
+      data.courseCode,
+    );
+  }
 }
