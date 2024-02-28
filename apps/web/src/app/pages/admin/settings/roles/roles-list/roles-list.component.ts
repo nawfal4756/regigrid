@@ -29,6 +29,7 @@ export class RolesListComponent {
   rolesList: MatTableDataSource<Roles>;
   count: number = 1; // Start from 1 or any initial count
   color: ThemePalette = 'primary';
+  isLoading: boolean = true;
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
 
@@ -60,6 +61,7 @@ export class RolesListComponent {
       const tempRole: Roles[] = res.map((item) => this._mapping.mapRoles(item));
       this.rolesList.data = tempRole;
     }
+    this.isLoading = false;
   }
 
   AddNew() {

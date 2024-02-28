@@ -23,6 +23,7 @@ export class BatchListComponent {
   displayedColumns: string[] = ['position', 'name', 'actions'];
   batchesList: MatTableDataSource<Batch>;
   count: number = 1; // Start from 1 or any initial count
+  isLoading: boolean = true;
 
   // Function to increment count
   incrementCount(): void {
@@ -50,6 +51,7 @@ export class BatchListComponent {
       this.batchesList.data = tempBatch;
       // this.itemCount=this.batchesList.data.length;
     }
+    this.isLoading = false;
   }
 
   applyFilter(event: Event) {

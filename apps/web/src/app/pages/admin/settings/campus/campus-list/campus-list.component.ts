@@ -20,6 +20,7 @@ export class CampusListComponent {
   displayedColumns: string[] = ['position', 'name', 'city', 'actions'];
   campusList: MatTableDataSource<Campus>;
   count: number = 1; // Start from 1 or any initial count
+  isLoading: boolean = true;
 
   // Function to increment count
   incrementCount(): void {
@@ -52,6 +53,7 @@ export class CampusListComponent {
       );
       this.campusList.data = tempCampus;
     }
+    this.isLoading = false;
   }
 
   AddNew() {

@@ -25,7 +25,7 @@ export class AuthService {
     return true;
   }
 
-  logout(): void {
+  logout(): void{
     console.log('Logout');
     this._cookieService.delete('connect.sid');
     console.log('Cookie Deleted');
