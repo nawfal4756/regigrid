@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ThemePalette } from '@angular/material/core';
+import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { StudyPlan } from 'src/app/core/models';
@@ -11,8 +13,12 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
   styleUrls: ['./study-plan-list.component.scss'],
 })
 export class StudyPlanListComponent {
+  color: ThemePalette = 'primary';
+  mode: ProgressSpinnerMode = 'indeterminate';
+  value = 50;
   displayedColumns: string[] = ['domain', 'batch', 'minCreditHours', 'actions'];
   studyPlanList: MatTableDataSource<StudyPlan>;
+  isLoading: boolean = true;
 
   constructor(
     private router: Router,
@@ -41,6 +47,7 @@ export class StudyPlanListComponent {
       this.studyPlanList.data = tempStudyPlan;
     }
     console.log(this.studyPlanList);
+    this.isLoading = false;
   }
 
   AddNew() {

@@ -19,6 +19,7 @@ export class DayListComponent {
   displayedColumns: string[] = ['position', 'name', 'campus', 'actions'];
   daysList: MatTableDataSource<Day>;
   count: number = 1; // Start from 1 or any initial count
+  isLoading: boolean = true;
 
   // Function to increment count
   incrementCount(): void {
@@ -49,6 +50,7 @@ export class DayListComponent {
       const tempCampus: Day[] = res.map((item) => this._mapping.mapDay(item));
       this.daysList.data = tempCampus;
     }
+    this.isLoading = false;
   }
 
   AddNew() {

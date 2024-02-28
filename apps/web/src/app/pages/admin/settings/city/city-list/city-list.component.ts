@@ -18,7 +18,8 @@ export class CityListComponent {
   value = 50;
   displayedColumns: string[] = ['position', 'name', 'actions'];
   cityList: MatTableDataSource<City>;
-  count: number = 1; // Start from 1 or any initial count
+  count: number = 1;
+  isLoading: boolean = true; // Start from 1 or any initial count
 
   // Function to increment count
   incrementCount(): void {
@@ -51,6 +52,7 @@ export class CityListComponent {
       this.cityList.data = tempCity;
       // this.itemCount=this.batchesList.data.length;
     }
+    this.isLoading = false;
   }
 
   AddNew() {

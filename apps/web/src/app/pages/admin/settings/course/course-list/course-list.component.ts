@@ -27,6 +27,7 @@ export class CourseListComponent {
   coursesList: MatTableDataSource<Course>;
   count: number = 1; // Start from 1 or any initial count
   data: any;
+  isLoading: boolean = true;
 
   // Function to increment count
   incrementCount(): void {
@@ -54,6 +55,7 @@ export class CourseListComponent {
       );
       this.coursesList.data = tempCourse;
     }
+    this.isLoading = false;
   }
 
   applyFilter(event: Event) {

@@ -40,8 +40,11 @@ export class TeacherListComponent {
   count :number =1;
   displayedColumns: string[] = ['position', 'name','email','teacherRoom','campus','actions'];
   dataSource = new MatTableDataSource(ELEMENT_DATA);
+  isLoading: boolean = true; 
 
-  constructor(private router: Router){}
+  constructor(private router: Router){
+    this.isLoading = false;
+  }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;

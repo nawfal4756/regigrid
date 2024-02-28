@@ -26,6 +26,7 @@ export class VenueListComponent {
   color: ThemePalette = 'primary';
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
+  isLoading: boolean = true;
 
   // Function to increment count
   incrementCount(): void {
@@ -51,10 +52,12 @@ export class VenueListComponent {
   async getList() {
     const res = await this._admin.getVenue();
     console.log(res);
+    console.log(this.venueList.data.length);
     if (res) {
       const tempCity: Venue[] = res.map((item) => this._mapping.mapVenue(item));
       this.venueList.data = tempCity;
     }
+    this.isLoading = false;
   }
 
   AddNew() {

@@ -24,6 +24,7 @@ export class DomainListComponent {
   color: ThemePalette = 'primary';
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
+  isLoading: boolean = true;
 
   // Function to increment count
   incrementCount(): void {
@@ -56,6 +57,7 @@ export class DomainListComponent {
       );
       this.domainList.data = tempCity;
     }
+    this.isLoading = false;
   }
 
   AddNew() {
