@@ -30,6 +30,6 @@ export class TeacherFormComponent {
   // add New Form Api
   onSubmit() {
     console.log(this.Form.value);
-    this.router.navigate(['admin/settings/teacher']);
+    this.router.navigate(['admin/teacher']);
   }
 }

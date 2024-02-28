@@ -57,7 +57,7 @@ export class DomainFormComponent {
         this.Form.value.shortForm,
       );
       if (res) {
-        this.router.navigate(['admin/settings/domain']);
+        this.router.navigate(['admin/domain']);
       }
     } else {
       console.log(this.Form.value);
@@ -66,7 +66,7 @@ export class DomainFormComponent {
         this.Form.value.shortForm,
       );
       if (res) {
-        this.router.navigate(['admin/settings/domain']);
+        this.router.navigate(['admin/domain']);
       }
     }
   }

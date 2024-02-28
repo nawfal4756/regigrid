@@ -48,7 +48,7 @@ export class SideNavComponent {
   }
 
   SelectCourseClicked() {
-    this.router.navigate(['admin/settings/courseSelect']);
+    this.router.navigate(['admin/courseSelect']);
   }
 
   SelectCourseRegistrationClicked() {
@@ -57,54 +57,54 @@ export class SideNavComponent {
 
   BatchClicked() {
     // console.log('Batch Clicked');
-    this.router.navigate(['admin/settings/batch']);
+    this.router.navigate(['admin/batch']);
   }
 
   SemesterClicked() {
-    this.router.navigate(['admin/settings/semester']);
+    this.router.navigate(['admin/semester']);
   }
 
   CampusClicked() {
-    this.router.navigate(['admin/settings/campus']);
+    this.router.navigate(['admin/campus']);
   }
 
   CityClicked() {
-    this.router.navigate(['admin/settings/city']);
+    this.router.navigate(['admin/city']);
   }
 
   DomainClicked() {
-    this.router.navigate(['admin/settings/domain']);
+    this.router.navigate(['admin/domain']);
   }
 
   DayClicked() {
-    this.router.navigate(['admin/settings/day']);
+    this.router.navigate(['admin/day']);
   }
 
   CourseClicked() {
-    this.router.navigate(['admin/settings/course']);
+    this.router.navigate(['admin/course']);
   }
 
   StudentClicked() {
-    this.router.navigate(['admin/settings/student']);
+    this.router.navigate(['admin/student']);
   }
 
   TeacherClicked() {
-    this.router.navigate(['admin/settings/teacher']);
+    this.router.navigate(['admin/teacher']);
   }
 
   VenueClicked() {
-    this.router.navigate(['admin/settings/venue']);
+    this.router.navigate(['admin/venue']);
   }
 
   RolesClicked() {
-    this.router.navigate(['admin/settings/roles']);
+    this.router.navigate(['admin/roles']);
   }
 
   SlotClicked() {
-    this.router.navigate(['admin/settings/slot']);
+    this.router.navigate(['admin/slot']);
   }
 
   StudyPlanClicked() {
-    this.router.navigate(['admin/settings/studyPlan']);
+    this.router.navigate(['admin/studyPlan']);
   }
 }

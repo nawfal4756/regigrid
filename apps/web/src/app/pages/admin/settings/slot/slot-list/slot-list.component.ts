@@ -61,7 +61,7 @@ export class SlotListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/slot/form']);
+    this.router.navigate(['admin/slot/form']);
   }
 
   onDelete(element: any) {

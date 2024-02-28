@@ -35,6 +35,7 @@ import { CourseRegistrationListComponent } from './pages/course_registration/cou
 import { pageGuard } from './core/utils/page.guard';
 import { loginGuard } from './core/utils/login.guard';
 import { HomeComponent } from './pages/home/home.component';
+import { SettingsComponent } from './pages/admin/settings/settings/settings.component';
 
 const routes: Routes = [
   { path: 'login/redirect', component: LoginComponent },
@@ -43,73 +44,78 @@ const routes: Routes = [
 
   // list routes
   {
-    path: 'admin/settings/batch',
+    path: 'admin/batch',
     component: BatchListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/campus',
+    path: 'admin/campus',
     component: CampusListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/city',
+    path: 'admin/city',
     component: CityListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/course',
+    path: 'admin/course',
     component: CourseListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/student',
+    path: 'admin/student',
     component: StudentListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/teacher',
+    path: 'admin/teacher',
     component: TeacherListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/venue',
+    path: 'admin/venue',
     component: VenueListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/day',
+    path: 'admin/day',
     component: DayListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/domain',
+    path: 'admin/domain',
     component: DomainListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/roles',
+    path: 'admin/roles',
     component: RolesListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/slot',
+    path: 'admin/slot',
     component: SlotListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/semester',
+    path: 'admin/semester',
     component: SemesterListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/studyPlan',
+    path: 'admin/studyPlan',
     component: StudyPlanListComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/courseSelect',
+    path: 'admin/courseSelect',
     component: CourseSelectListComponent,
+    canActivate: [pageGuard],
+  },
+  {
+    path: 'admin/settings',
+    component: SettingsComponent,
     canActivate: [pageGuard],
   },
   {
@@ -120,67 +126,67 @@ const routes: Routes = [
 
   // form routes
   {
-    path: 'admin/settings/batch/form',
+    path: 'admin/batch/form',
     component: BatchFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/campus/form',
+    path: 'admin/campus/form',
     component: CampusFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/city/form',
+    path: 'admin/city/form',
     component: CityFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/course/form',
+    path: 'admin/course/form',
     component: CourseFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/student/form',
+    path: 'admin/student/form',
     component: StudentFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/teacher/form',
+    path: 'admin/teacher/form',
     component: TeacherFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/venue/form',
+    path: 'admin/venue/form',
     component: VenueFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/day/form',
+    path: 'admin/day/form',
     component: DayFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/domain/form',
+    path: 'admin/domain/form',
     component: DomainFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/roles/form',
+    path: 'admin/roles/form',
     component: RolesFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/slot/form',
+    path: 'admin/slot/form',
     component: SlotFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/semester/form',
+    path: 'admin/semester/form',
     component: SemesterFormComponent,
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/studyPlan/form',
+    path: 'admin/studyPlan/form',
     component: StudyPlanFormComponent,
     canActivate: [pageGuard],
   },

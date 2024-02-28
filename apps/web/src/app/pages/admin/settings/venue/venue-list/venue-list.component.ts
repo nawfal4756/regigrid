@@ -61,7 +61,7 @@ export class VenueListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/venue/form']);
+    this.router.navigate(['admin/venue/form']);
   }
 
   async onDelete(element: any) {
@@ -74,7 +74,7 @@ export class VenueListComponent {
 
   onEdit(element: any) {
     console.log(element);
-    this.router.navigate(['admin/settings/venue/form'], {
+    this.router.navigate(['admin/venue/form'], {
       queryParams: { id: element.id },
     });
   }

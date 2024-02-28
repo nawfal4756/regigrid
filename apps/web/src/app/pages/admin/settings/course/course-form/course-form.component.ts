@@ -72,15 +72,24 @@ export class CourseFormComponent {
           course: this.courseDetails.name,
           description: this.courseDetails.description,
           creditHour: this.courseDetails.creditHours.toString(),
-          courseType: this.courseDetails.courseCourseType.map((item) => item.courseTypeId),
-          preRequisites: this.courseDetails.preRequisite.map((item) => item.preRequisiteCode),
+          courseType: this.courseDetails.courseCourseType.map(
+            (item) => item.courseTypeId,
+          ),
+          preRequisites: this.courseDetails.preRequisite.map(
+            (item) => item.preRequisiteCode,
+          ),
           courseLabId: this.courseDetails.labCourseId,
           minCreditHours: this.courseDetails.minCreditHours,
         });
         this.Form.updateValueAndValidity();
         console.log(this.courseDetails);
-        console.log(this.courseDetails.courseCourseType.map((item) => item.courseTypeId.toString()));
-      } console.log(this.Form.value);
+        console.log(
+          this.courseDetails.courseCourseType.map((item) =>
+            item.courseTypeId.toString(),
+          ),
+        );
+      }
+      console.log(this.Form.value);
     } catch (error) {
       console.error('Error fetching city details:', error);
     }
@@ -111,7 +120,7 @@ export class CourseFormComponent {
         this.Form.value.minCreditHours,
       );
       if (res) {
-        this.router.navigate(['admin/settings/course']);
+        this.router.navigate(['admin/course']);
       }
     } else {
       console.log('Inside course form for add ', this.Form);
@@ -126,7 +135,7 @@ export class CourseFormComponent {
         this.Form.value.minCreditHours,
       );
       if (res) {
-        this.router.navigate(['admin/settings/course']);
+        this.router.navigate(['admin/course']);
       }
     }
   }

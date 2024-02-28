@@ -51,7 +51,7 @@ export class StudyPlanListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/studyPlan/form']);
+    this.router.navigate(['admin/studyPlan/form']);
   }
 
   async onDelete(element: any) {
@@ -63,7 +63,7 @@ export class StudyPlanListComponent {
   }
 
   onEdit(element: any) {
-    this.router.navigate(['admin/settings/studyPlan/form'], {
+    this.router.navigate(['admin/studyPlan/form'], {
       queryParams: { id: element.id },
     });
   }

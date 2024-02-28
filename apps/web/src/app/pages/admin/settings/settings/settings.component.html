@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+      <h2>Settings</h2>
+    </div>
+    <div class="col-sm-12 mt-2">
+      <nb-toggle
+        labelPosition="start"
+        [(checked)]="courseRegistrationOpen"
+        (checkedChange)="onCourseRegistrationChange($event)"
+        >Course Registration</nb-toggle
+      >
+    </div>
+    <div class="col-sm-12 mt-2">
+      <nb-toggle
+        labelPosition="start"
+        [(checked)]="courseRegistrationListShow"
+        (checkedChange)="onCourseRegistrationListChange($event)"
+        >Course Registration List Show</nb-toggle
+      >
+    </div>
+  </div>
+</div>

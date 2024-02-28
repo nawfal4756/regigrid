@@ -18,7 +18,7 @@ export class RolesFormComponent {
     private formBuilder: FormBuilder,
     private _admin: AdminService,
     private _mapping: AdminMappingService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {
     this.formHeading = 'Add New Role Record';
   }
@@ -66,10 +66,14 @@ export class RolesFormComponent {
         adminRights: this.rolesDetails.adminRights || false,
         attendanceEditRights: this.rolesDetails.attendanceEditRights || false,
         timetableRights: this.rolesDetails.timetableRights || false,
-        teacherRecordEditRights: this.rolesDetails.teacherRecordEditRights || false,
-        studentRecordEditRights: this.rolesDetails.studentRecordEditRights || false,
-        courseRegistrationRights: this.rolesDetails.courseRegistrationRights || false,
-        timetableRecordsRights: this.rolesDetails.timetableRecordsRights || false,
+        teacherRecordEditRights:
+          this.rolesDetails.teacherRecordEditRights || false,
+        studentRecordEditRights:
+          this.rolesDetails.studentRecordEditRights || false,
+        courseRegistrationRights:
+          this.rolesDetails.courseRegistrationRights || false,
+        timetableRecordsRights:
+          this.rolesDetails.timetableRecordsRights || false,
         logViewRights: this.rolesDetails.logViewRights || false,
       });
     }
@@ -100,10 +104,10 @@ export class RolesFormComponent {
         this.Form.value.studentRecordEditRights,
         this.Form.value.timetableRecordsRights,
         this.Form.value.logViewRights,
-        this.Form.value.teacherRecordEditRights
+        this.Form.value.teacherRecordEditRights,
       );
       if (res) {
-        this.router.navigate(['admin/settings/roles']);
+        this.router.navigate(['admin/roles']);
       }
     } else {
       const res = this._admin.addRole(
@@ -115,11 +119,11 @@ export class RolesFormComponent {
         this.Form.value.studentRecordEditRights,
         this.Form.value.timetableRecordsRights,
         this.Form.value.logViewRights,
-        this.Form.value.teacherRecordEditRights
+        this.Form.value.teacherRecordEditRights,
       );
 
       if (res) {
-        this.router.navigate(['admin/settings/roles']);
+        this.router.navigate(['admin/roles']);
       }
     }
   }

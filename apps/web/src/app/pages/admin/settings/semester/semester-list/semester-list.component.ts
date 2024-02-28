@@ -56,7 +56,7 @@ export class SemesterListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/semester/form']);
+    this.router.navigate(['admin/semester/form']);
   }
 
   async onDelete(element: any) {
@@ -69,7 +69,7 @@ export class SemesterListComponent {
 
   onEdit(element: any) {
     console.log(element);
-    this.router.navigate(['admin/settings/semester/form'], {
+    this.router.navigate(['admin/semester/form'], {
       queryParams: { id: element.id },
     });
   }

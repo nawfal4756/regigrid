@@ -31,6 +31,8 @@ import { CourseTypeService } from './course-type/course-type.service';
 import { CourseTypeController } from './course-type/course-type.controller';
 import { StudyPlanElectiveController } from './study-plan-elective/study-plan-elective.controller';
 import { StudyPlanElectiveService } from './study-plan-elective/study-plan-elective.service';
+import { SettingsService } from './settings/settings.service';
+import { SettingsController } from './settings/settings.controller';
 
 @Module({
   providers: [
@@ -45,6 +47,7 @@ import { StudyPlanElectiveService } from './study-plan-elective/study-plan-elect
     SlotService,
     VenueService,
     SemesterService,
+    SettingsService,
     CourseSemesterService,
     StudyPlanService,
     StudyPlanCourseService,
@@ -63,11 +66,13 @@ import { StudyPlanElectiveService } from './study-plan-elective/study-plan-elect
     SlotController,
     VenueController,
     SemesterController,
+    SettingsController,
     CourseSemesterController,
     StudyPlanController,
     StudyPlanCourseController,
     CourseTypeController,
     StudyPlanElectiveController,
   ],
+  exports: [SettingsService],
 })
 export class AdminModule {}

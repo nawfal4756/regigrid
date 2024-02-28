@@ -139,7 +139,7 @@ export class StudyPlanFormComponent {
         this.studyPlanForm.value.minCreditHours,
       );
       if (res) {
-        this.router.navigate(['admin/settings/studyPlan']);
+        this.router.navigate(['admin/studyPlan']);
       }
     } else {
       console.log(this.studyPlanForm.value);
@@ -149,7 +149,7 @@ export class StudyPlanFormComponent {
         this.studyPlanForm.value.minCreditHours,
       );
       if (res) {
-        this.router.navigate(['admin/settings/studyPlan']);
+        this.router.navigate(['admin/studyPlan']);
       }
     }
   }

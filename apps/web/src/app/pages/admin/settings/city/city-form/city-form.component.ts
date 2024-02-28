@@ -54,13 +54,13 @@ export class CityFormComponent {
         this.cityForm.value.city,
       );
       if (res) {
-        this.router.navigate(['admin/settings/city']);
+        this.router.navigate(['admin/city']);
       }
     } else {
       console.log(this.cityForm.value.city);
       const res = this._admin.addCity(this.cityForm.value.city);
       if (res) {
-        this.router.navigate(['admin/settings/city']);
+        this.router.navigate(['admin/city']);
       }
     }
   }

@@ -56,7 +56,7 @@ export class CityListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/city/form']);
+    this.router.navigate(['admin/city/form']);
   }
 
   async onDelete(element: any) {
@@ -68,7 +68,7 @@ export class CityListComponent {
   }
 
   onEdit(element: any) {
-    this.router.navigate(['admin/settings/city/form'], {
+    this.router.navigate(['admin/city/form'], {
       queryParams: { id: element.id },
     });
   }

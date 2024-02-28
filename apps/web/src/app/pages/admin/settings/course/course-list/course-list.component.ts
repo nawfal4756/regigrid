@@ -64,7 +64,7 @@ export class CourseListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/course/form']);
+    this.router.navigate(['admin/course/form']);
   }
 
   async onDelete(element: any) {
@@ -76,7 +76,7 @@ export class CourseListComponent {
   }
 
   onEdit(element: any) {
-    this.router.navigate(['admin/settings/course/form'], {
+    this.router.navigate(['admin/course/form'], {
       queryParams: { id: element.code },
     });
   }

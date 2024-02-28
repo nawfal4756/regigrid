@@ -63,7 +63,7 @@ export class StudentListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/student/form']);
+    this.router.navigate(['admin/student/form']);
   }
 
   onDelete(element: any) {

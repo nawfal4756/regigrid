@@ -57,7 +57,7 @@ export class CampusListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/campus/form']);
+    this.router.navigate(['admin/campus/form']);
   }
 
   async onDelete(element: any) {
@@ -69,7 +69,7 @@ export class CampusListComponent {
   }
 
   onEdit(element: any) {
-    this.router.navigate(['admin/settings/campus/form'], {
+    this.router.navigate(['admin/campus/form'], {
       queryParams: { id: element.id },
     });
   }

@@ -69,7 +69,7 @@ export class SlotFormComponent {
       this.Form.value.day,
     );
     if (res) {
-      this.router.navigate(['admin/settings/slot']);
+      this.router.navigate(['admin/slot']);
     }
   }
 }

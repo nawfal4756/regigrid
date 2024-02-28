@@ -29,6 +29,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCardModule } from '@angular/material/card';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 // ng components
 import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
@@ -78,6 +79,7 @@ import {
   NbToastrModule,
   NbIconModule,
   NbSidebarModule,
+  NbToggleModule,
 } from '@nebular/theme';
 
 import { SemesterDynamicTableComponent } from './pages/admin/settings/studyPlan/semester-dynamic-table/semester-dynamic-table.component';
@@ -92,6 +94,7 @@ import { AddStudyPlanElectiveDialogueComponent } from './pages/admin/settings/st
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 import { HomeComponent } from './pages/home/home.component';
+import { SettingsComponent } from './pages/admin/settings/settings/settings.component';
 
 @NgModule({
   declarations: [
@@ -136,6 +139,7 @@ import { HomeComponent } from './pages/home/home.component';
     RegistrationDialogBoxComponent,
     AddStudyPlanElectiveDialogueComponent,
     HomeComponent,
+    SettingsComponent,
   ],
 
   imports: [
@@ -170,6 +174,7 @@ import { HomeComponent } from './pages/home/home.component';
     MatCardModule,
     MatRadioModule,
     MatSnackBarModule,
+    MatButtonToggleModule,
 
     // nebular
     NbThemeModule.forRoot(),
@@ -181,6 +186,7 @@ import { HomeComponent } from './pages/home/home.component';
     NbEvaIconsModule,
     NbIconModule,
     NbSidebarModule.forRoot(),
+    NbToggleModule,
 
     // ng
     NgxMaterialTimepickerModule,

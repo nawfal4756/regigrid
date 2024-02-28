@@ -53,13 +53,13 @@ export class BatchFormComponent {
         this.batchForm.value.batch,
       );
       if (res) {
-        this.router.navigate(['admin/settings/batch']);
+        this.router.navigate(['admin/batch']);
       }
     } else {
       console.log(this.batchForm.value.batch);
       const res = await this._admin.addBatches(this.batchForm.value.batch);
       if (res) {
-        this.router.navigate(['admin/settings/batch']);
+        this.router.navigate(['admin/batch']);
       }
     }
   }
