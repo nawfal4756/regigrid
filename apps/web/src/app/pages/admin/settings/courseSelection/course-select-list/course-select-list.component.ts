@@ -7,7 +7,7 @@ import { CourseSelectionDialogueBoxComponent } from '../course-selection-dialogu
 import { MatDialog } from '@angular/material/dialog';
 import { ThemePalette } from '@angular/material/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-import { Domain } from 'src/app/core/models';
+import { Course, CourseSemester, Domain } from 'src/app/core/models';
 
 @Component({
   selector: 'app-course-select-list',
@@ -34,39 +34,6 @@ export class CourseSelectListComponent {
   incrementCount(): void {
     this.count++;
   }
-
-  coursesData = [
-    {
-      courseCode: 'CSE101',
-      courseName: 'Introduction to Computer Science',
-      semester: 'Spring 2023',
-      shortForm: 'SE',
-    },
-    {
-      courseCode: 'ENG201',
-      courseName: 'Advanced English Literature',
-      semester: 'Fall 2023',
-      shortForm: 'AI',
-    },
-    {
-      courseCode: 'MAT305',
-      courseName: 'Linear Algebra',
-      semester: 'Spring 2024',
-      shortForm: 'CS',
-    },
-    {
-      courseCode: 'BIO202',
-      courseName: 'Cell Biology',
-      semester: 'Fall 2023',
-      shortForm: 'CYS',
-    },
-    {
-      courseCode: 'HIS150',
-      courseName: 'World History',
-      semester: 'Spring 2023',
-      shortForm: 'SE',
-    },
-  ];
 
   constructor(
     private router: Router,
@@ -98,16 +65,18 @@ export class CourseSelectListComponent {
   }
 
   async getList(domainShortForm: string) {
-    // const res = await this._admin.getCourseSemester(domainShortForm);
-    // console.log(res);
-    // if (res) {
-    // const tempCourse: CourseModel[] = res.map(item => this._mapping.mapCourse(item));
-    // this.courseSelectionList = res;
-    // }
+    const res = await this._admin.getCourseSemester(domainShortForm);
+    console.log(res);
+    if (res) {
+      const tempCourse: CourseSemester[] = res.map((item) =>
+        this._mapping.mapCourseSemester(item),
+      );
+      this.courseSelectionList = tempCourse;
+    }
 
-    this.courseSelectionList = this.coursesData.filter((item) => {
-      return item.shortForm === domainShortForm;
-    });
+    // this.courseSelectionList = this.coursesData.filter((item) => {
+    //   return item.shortForm === domainShortForm;
+    // });
 
     console.log(this.courseSelectionList);
   }
@@ -124,7 +93,7 @@ export class CourseSelectListComponent {
     }
     const dialogRef = this.dialog.open(CourseSelectionDialogueBoxComponent, {
       data: {
-        CourseSemester: this.coursesData,
+        CourseSemester: this.courseSelectionList,
       },
     });
 
@@ -145,16 +114,20 @@ export class CourseSelectListComponent {
       'This is Course code and this is Domain shortform ',
       courseId + '  ' + this.domainShortform,
     );
-    const res = this._admin.addCourseSemester(courseId, this.domainShortform);
+    const res = await this._admin.addCourseSemester(
+      courseId,
+      this.domainShortform,
+    );
     if (res) {
+      this.getList(this.domainShortform);
     }
   }
 
   async onDelete(element: any) {
-    console.log(element.courseCode);
-    const res = await this._admin.deleteCourseSemester(element.courseCode);
+    console.log(element?.course?.code);
+    const res = await this._admin.deleteCourseSemester(element?.course?.code);
     if (res) {
-      // this.getList();
+      this.getList(this.domainShortform);
     }
   }
 }

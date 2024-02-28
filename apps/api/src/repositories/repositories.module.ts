@@ -19,6 +19,7 @@ import { CourseTypeRepository } from './course-type.repository';
 import { StudyPlanElectiveRepository } from './study-plan-elective.repository';
 import { StudentSemesterRepository } from './student-semester.repository';
 import { StudentSemesterCoursesRepository } from './student-semester-courses.repository';
+import { SettingsRepository } from './settings.repository';
 
 const repositories = [
   AdminRepository,
@@ -31,6 +32,7 @@ const repositories = [
   DayRepository,
   DomainRepository,
   SemesterRepository,
+  SettingsRepository,
   RolesRepository,
   SlotRepository,
   StudentSemesterCoursesRepository,

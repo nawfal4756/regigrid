@@ -3,6 +3,7 @@ export * from './batch/BatchDTO.dto';
 export * from './campus/CampusDTO.dto';
 export * from './city/CityDTO.dto';
 export * from './course/CourseDTO.dto';
+export * from './courseregistration/CourseRegisterationDTO.dto';
 export * from './courseregistration/CourseSemesterDTO.dto';
 export * from './courseregistration/CourseSemesterAddDTO.dto';
 export * from './coursetype/CourseType.dto';

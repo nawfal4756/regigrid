@@ -25,13 +25,24 @@ export class AuthService {
     return true;
   }
 
-  logout(): void {
-    console.log('Logout');
-    this._cookieService.delete('connect.sid');
-    console.log('Cookie Deleted');
-    this.router.navigate(['/login']);
-    console.log('Navigated to login');
-    console.log(this.user());
+  async logout() {
+    // console.log('Logout');
+    // this._cookieService.delete('connect.sid');
+    // console.log('Cookie Deleted');
+    // console.log('Navigated to login');
+    // console.log(this.user());
+    const res = await this.logoutApi();
+    if (res) {
+      this.router.navigate(['/login']);
+    }
+  }
+
+  async logoutApi() {
+    return await this._http
+      .get(this.envService.apiBaseUrl + '/api/auth/logout', {
+        withCredentials: true,
+      })
+      .toPromise();
   }
 
   async getUserInfo() {

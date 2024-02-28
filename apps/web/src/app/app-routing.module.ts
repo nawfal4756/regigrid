@@ -31,9 +31,10 @@ import { StudyPlanFormComponent } from './pages/admin/settings/studyPlan/study-p
 import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
 import { SemesterListComponent } from './pages/admin/settings/semester/semester-list/semester-list.component';
 import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
-import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
+import { CourseRegistrationListComponent } from './pages/course_registration/course-registration-list/course-registration-list.component';
 import { pageGuard } from './core/utils/page.guard';
 import { loginGuard } from './core/utils/login.guard';
+import { HomeComponent } from './pages/home/home.component';
 
 const routes: Routes = [
   { path: 'login/redirect', component: LoginComponent },
@@ -112,7 +113,7 @@ const routes: Routes = [
     canActivate: [pageGuard],
   },
   {
-    path: 'admin/settings/courseRegistration',
+    path: 'student/courseregistration',
     component: CourseRegistrationListComponent,
     canActivate: [pageGuard],
   },
@@ -184,7 +185,8 @@ const routes: Routes = [
     canActivate: [pageGuard],
   },
 
-  // { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '', component: HomeComponent, canActivate: [pageGuard] },
+  { path: '**', redirectTo: '/' },
 ];
 
 @NgModule({

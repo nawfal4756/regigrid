@@ -1092,13 +1092,4 @@ export class AdminService {
       .pipe()
       .toPromise();
   }
-
-  async getCourseRegistrationCourses(): Promise<any> {
-    return this._http
-      .get(this.envService.apiBaseUrl + '/api/courseregistration', {
-        withCredentials: true,
-      })
-      .pipe()
-      .toPromise();
-  }
 }

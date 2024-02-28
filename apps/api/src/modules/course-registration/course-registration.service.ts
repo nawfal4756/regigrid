@@ -61,7 +61,7 @@ export class CourseRegistrationService {
     return finalCourses;
   }
 
-  async registerCourse(user: Student, courseCodes: string[]) {
+  async registerCourse(user: Student, courseCode: string) {
     const { rollNumber } = user;
 
     const sesmester = await this._semesterRepo.getActiveSemester();
@@ -84,19 +84,31 @@ export class CourseRegistrationService {
 
     const studentCourses = await this.getStudentCourses(rollNumber);
 
-    courseCodes.forEach(async (courseCode) => {
+    let message = null;
+    let success = false;
+    try {
       if (coursesList.find((c) => c.courseId === courseCode) != undefined) {
         const course = studentCourses.find((c) => c.courseCode === courseCode);
-        if (course.grade != 'I') {
-          await this._studentSemesterCoursesRepo.add(
+        if (course?.grade != 'I') {
+          const res = await this._studentSemesterCoursesRepo.add(
             studentSemester.id,
             courseCode,
           );
+          if (res) {
+            success = true;
+            message = 'Registered Successfully';
+          } else {
+            message = 'Failed to register';
+          }
         } else {
-          throw new Error('You have already registered for this course');
+          message = 'You have already registered for this course';
         }
       }
-    });
+    } catch (e) {
+      message = e.message;
+    }
+
+    return { courseCode, success, message };
   }
 
   private async getStudentCourses(rollNumber: string) {

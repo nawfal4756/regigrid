@@ -62,7 +62,6 @@ import { TeacherFormComponent } from './pages/admin/settings/teacher/teacher-for
 import { TeacherListComponent } from './pages/admin/settings/teacher/teacher-list/teacher-list.component';
 import { VenueFormComponent } from './pages/admin/settings/venue/venue-form/venue-form.component';
 import { VenueListComponent } from './pages/admin/settings/venue/venue-list/venue-list.component';
-import { RegisterCoursesComponent } from './pages/course_registration/register-courses/register-courses.component';
 import { StudyPlanFormComponent } from './pages/admin/settings/studyPlan/study-plan-form/study-plan-form.component';
 import { StudyPlanListComponent } from './pages/admin/settings/studyPlan/study-plan-list/study-plan-list.component';
 import { CourseSelectListComponent } from './pages/admin/settings/courseSelection/course-select-list/course-select-list.component';
@@ -86,12 +85,13 @@ import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/stud
 import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
 import { SemesterListComponent } from './pages/admin/settings/semester/semester-list/semester-list.component';
 import { SemesterFormComponent } from './pages/admin/settings/semester/semester-form/semester-form.component';
-import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
-import { RegistrationDialogBoxComponent } from './pages/admin/settings/courseRegistration/registration-dialog-box/registration-dialog-box.component';
+import { CourseRegistrationListComponent } from './pages/course_registration/course-registration-list/course-registration-list.component';
+import { RegistrationDialogBoxComponent } from './pages/course_registration/registration-dialog-box/registration-dialog-box.component';
 import { ApiInterceptor } from './core/interceptors/api.interceptor';
 import { AddStudyPlanElectiveDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-elective-dialogue/add-study-plan-elective-dialogue.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
+import { HomeComponent } from './pages/home/home.component';
 
 @NgModule({
   declarations: [
@@ -124,7 +124,6 @@ import { NbEvaIconsModule } from '@nebular/eva-icons';
     TeacherListComponent,
     VenueFormComponent,
     VenueListComponent,
-    RegisterCoursesComponent,
     StudyPlanFormComponent,
     StudyPlanListComponent,
     SemesterDynamicTableComponent,
@@ -136,6 +135,7 @@ import { NbEvaIconsModule } from '@nebular/eva-icons';
     CourseRegistrationListComponent,
     RegistrationDialogBoxComponent,
     AddStudyPlanElectiveDialogueComponent,
+    HomeComponent,
   ],
 
   imports: [

@@ -8,6 +8,8 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 import { RegistrationDialogBoxComponent } from '../registration-dialog-box/registration-dialog-box.component';
 import { MatDialog } from '@angular/material/dialog';
 import { CourseSemester } from 'src/app/core/models';
+import { StudentService } from 'src/app/core/services/api/student.service';
+import { SettingsKey, SettingsValue } from 'src/app/core/types/Settings.type';
 
 @Component({
   selector: 'app-course-registration-list',
@@ -15,10 +17,10 @@ import { CourseSemester } from 'src/app/core/models';
   styleUrls: ['./course-registration-list.component.scss'],
 })
 export class CourseRegistrationListComponent {
-  activity: string;
   color: ThemePalette = 'primary';
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
+  active: boolean = false;
   displayedColumns: string[] = [
     'position',
     'code',
@@ -29,27 +31,6 @@ export class CourseRegistrationListComponent {
   ];
   coursesList: MatTableDataSource<CourseSemester>;
   count: number = 1; // Start from 1 or any initial count
-
-  data = [
-    {
-      id: 1,
-      code: 'SE-2001',
-      name: 'Introduction To Software Engineering',
-      description:
-        'lallalall allallall                 ih          hoh                   tsdi            dii                    tdudtesting description ',
-      creditHours: 3,
-      courseType: 'core',
-    },
-    {
-      id: 1,
-      code: 'SE-2001',
-      name: 'Introduction To Software Engineering',
-      description: 'testing description ',
-      creditHours: 3,
-      courseType: 'core',
-    },
-  ];
-
   // Function to increment count
   incrementCount(): void {
     this.count++;
@@ -57,20 +38,31 @@ export class CourseRegistrationListComponent {
 
   constructor(
     private router: Router,
-    private _admin: AdminService,
     public dialog: MatDialog,
+    private _student: StudentService,
     private _mapping: AdminMappingService,
   ) {
     this.coursesList = new MatTableDataSource<CourseSemester>();
-    this.activity = 'ACTIVE';
   }
 
-  async ngOnInit() {
-    await this.getList();
+  ngOnInit() {
+    this.getStatus();
+  }
+
+  async getStatus() {
+    const res = await this._student.getCourseRegistrationStatus();
+    if (res) {
+      res[SettingsKey.CourseRegistration] === SettingsValue.True
+        ? (this.active = true)
+        : (this.active = false);
+      if (res[SettingsKey.CourseRegistrationList] === SettingsValue.True) {
+        this.getList();
+      }
+    }
   }
 
   async getList() {
-    const res = await this._admin.getCourseRegistrationCourses();
+    const res = await this._student.getCourseRegistrationCourses();
     if (res) {
       const tempCourse: CourseSemester[] = res.map((item) =>
         this._mapping.mapCourseSemester(item),
@@ -89,13 +81,13 @@ export class CourseRegistrationListComponent {
     this.router.navigate(['admin/settings/course/form']);
   }
 
-  async onDelete(element: any) {
-    console.log(element);
-    const res = await this._admin.deleteCourse(element.code);
-    if (res) {
-      this.getList();
-    }
-  }
+  // async onDelete(element: any) {
+  //   console.log(element);
+  //   const res = await this._admin.deleteCourse(element.code);
+  //   if (res) {
+  //     this.getList();
+  //   }
+  // }
 
   onEnroll(element: any) {}
 
