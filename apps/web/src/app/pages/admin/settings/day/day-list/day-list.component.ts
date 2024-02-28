@@ -54,7 +54,7 @@ export class DayListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/day/form']);
+    this.router.navigate(['admin/day/form']);
   }
 
   async onDelete(element: any) {
@@ -66,7 +66,7 @@ export class DayListComponent {
   }
 
   onEdit(element: any) {
-    this.router.navigate(['admin/settings/day/form'], {
+    this.router.navigate(['admin/day/form'], {
       queryParams: { id: element.id },
     });
   }

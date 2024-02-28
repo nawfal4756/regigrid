@@ -7,32 +7,32 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 @Component({
   selector: 'app-semester-form',
   templateUrl: './semester-form.component.html',
-  styleUrls: ['./semester-form.component.scss']
+  styleUrls: ['./semester-form.component.scss'],
 })
 export class SemesterFormComponent {
-  SemesterDetails:any ;
-  heading:string='';
-  isChecked :boolean = false;
-  constructor(    
+  SemesterDetails: any;
+  heading: string = '';
+  isChecked: boolean = false;
+  constructor(
     private route: ActivatedRoute,
     private router: Router,
     private _admin: AdminService,
-    private _mapping: AdminMappingService
-  ){
-    this.heading='Add New Semester';
+    private _mapping: AdminMappingService,
+  ) {
+    this.heading = 'Add New Semester';
   }
 
   async ngOnInit() {
-    this.route.queryParams.subscribe(async params => {
+    this.route.queryParams.subscribe(async (params) => {
       if (params) {
         console.log(params);
         this.getSemesterById(params['id']);
-        this.heading='Edit Semester Record';
+        this.heading = 'Edit Semester Record';
       }
     });
   }
 
-  async getSemesterById(id:number){
+  async getSemesterById(id: number) {
     try {
       const res = await this._admin.getSemesterById(id);
       if (res) {
@@ -46,26 +46,30 @@ export class SemesterFormComponent {
 
   Form = new FormGroup({
     name: new FormControl(),
-    active: new FormControl()
+    active: new FormControl(),
   });
 
-  // add New Form Api 
-  async onSubmit(){
-    
-    console.log(this.Form.value.name + "   " + this.Form.value.active);
-    if(this.SemesterDetails){
-      const res = await this._admin.updateSemester(this.SemesterDetails.id , this.Form.value.name , this.Form.value.active);
-      if(res){
-        this.router.navigate(['admin/settings/semester']);
+  // add New Form Api
+  async onSubmit() {
+    console.log(this.Form.value.name + '   ' + this.Form.value.active);
+    if (this.SemesterDetails) {
+      const res = await this._admin.updateSemester(
+        this.SemesterDetails.id,
+        this.Form.value.name,
+        this.Form.value.active,
+      );
+      if (res) {
+        this.router.navigate(['admin/semester']);
       }
-    }
-    else{
+    } else {
       console.log(this.Form.value);
-      const res = await this._admin.addSemester(this.Form.value.name,this.Form.value.active );
-      if(res){
-        this.router.navigate(['admin/settings/semester']);
+      const res = await this._admin.addSemester(
+        this.Form.value.name,
+        this.Form.value.active,
+      );
+      if (res) {
+        this.router.navigate(['admin/semester']);
       }
     }
-    
   }
 }

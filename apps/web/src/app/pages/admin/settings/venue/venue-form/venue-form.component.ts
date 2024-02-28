@@ -94,7 +94,7 @@ export class VenueFormComponent {
         this.venueForm.value.campus,
       );
       if (res) {
-        this.router.navigate(['admin/settings/venue']);
+        this.router.navigate(['admin/venue']);
       }
     } else {
       console.log(this.venueForm.value);
@@ -105,7 +105,7 @@ export class VenueFormComponent {
         this.venueForm.value.campus,
       );
       if (res) {
-        this.router.navigate(['admin/settings/venue']);
+        this.router.navigate(['admin/venue']);
       }
     }
   }

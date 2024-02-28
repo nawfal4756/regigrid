@@ -28,17 +28,17 @@ export class StudentFormComponent {
     this.studentsList = new MatTableDataSource<Student>();
   }
 
-    async ngOnInit() {
-      await this.getList();
-      /*await this.getStudentList();
+  async ngOnInit() {
+    await this.getList();
+    /*await this.getStudentList();
       this.route.queryParams.subscribe(async (params) => {
         if (params) {
           this.getStudent(params['id']);
         }
       });*/
-    }
+  }
 
-    /*async getStudent(id: string) {
+  /*async getStudent(id: string) {
       const res = await this._admin.getStudentById(id);
       if (res) {
         this.formHeading = 'Update student record';
@@ -53,13 +53,13 @@ export class StudentFormComponent {
       }
     }*/
 
-    async getList() {
-      const res = await this._admin.getBatches();
-      if (res) {
-        const tempBatch: Batch[] = res.map((item) => this._mapping.mapCity(item));
-        this.batchList.data = tempBatch;
-      }
+  async getList() {
+    const res = await this._admin.getBatches();
+    if (res) {
+      const tempBatch: Batch[] = res.map((item) => this._mapping.mapCity(item));
+      this.batchList.data = tempBatch;
     }
+  }
 
   /*async getStudentList() {
     const res = await this._admin.getStudents();
@@ -94,7 +94,7 @@ export class StudentFormComponent {
         this.Form.value.minCreditHours,
       );
       if (res) {
-        this.router.navigate(['admin/settings/course']);
+        this.router.navigate(['admin/course']);
       }
     } else {
       console.log('Inside course form for add ', this.Form);
@@ -109,7 +109,7 @@ export class StudentFormComponent {
         this.Form.value.minCreditHours,
       );
       if (res) {
-        this.router.navigate(['admin/settings/student']);
+        this.router.navigate(['admin/student']);
       }
     }*/
   }

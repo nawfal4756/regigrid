@@ -1092,4 +1092,51 @@ export class AdminService {
       .pipe()
       .toPromise();
   }
+
+  async getCourseRegistrationStatus(): Promise<any> {
+    return this._http
+      .get(
+        this.envService.apiBaseUrl + '/api/admin/settings/courseregistration',
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
+
+  async updateCourseRegistrationStatus(status: boolean): Promise<any> {
+    let body = {
+      value: status,
+    };
+
+    return this._http
+      .put(
+        this.envService.apiBaseUrl + '/api/admin/settings/courseregistration',
+        body,
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
+
+  async updateCourseRegistrationListStatus(status: boolean): Promise<any> {
+    let body = {
+      value: status,
+    };
+
+    return this._http
+      .put(
+        this.envService.apiBaseUrl +
+          '/api/admin/settings/courseregistrationlist',
+        body,
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
 }

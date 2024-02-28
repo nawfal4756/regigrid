@@ -85,7 +85,7 @@ export class CampusFormComponent {
         this.batchForm.value.cityId,
       );
       if (res) {
-        this.router.navigate(['admin/settings/campus']);
+        this.router.navigate(['admin/campus']);
       }
     } else {
       console.log(this.batchForm.value);
@@ -94,7 +94,7 @@ export class CampusFormComponent {
         this.batchForm.value.cityId,
       );
       if (res) {
-        this.router.navigate(['admin/settings/campus']);
+        this.router.navigate(['admin/campus']);
       }
     }
   }

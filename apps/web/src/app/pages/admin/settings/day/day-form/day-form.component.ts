@@ -88,7 +88,7 @@ export class DayFormComponent {
         this.dayForm.value.campus,
       );
       if (res) {
-        this.router.navigate(['admin/settings/day']);
+        this.router.navigate(['admin/day']);
       }
     } else {
       console.log(this.dayForm.value);
@@ -97,7 +97,7 @@ export class DayFormComponent {
         this.dayForm.value.campus,
       );
       if (res) {
-        this.router.navigate(['admin/settings/day']);
+        this.router.navigate(['admin/day']);
       }
     }
   }

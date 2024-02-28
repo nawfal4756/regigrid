@@ -65,7 +65,7 @@ export class RolesListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/roles/form']);
+    this.router.navigate(['admin/roles/form']);
   }
 
   async onDelete(element: any) {
@@ -78,7 +78,7 @@ export class RolesListComponent {
 
   onEdit(element: any) {
     console.log(element);
-    this.router.navigate(['admin/settings/roles/form'], {
+    this.router.navigate(['admin/roles/form'], {
       queryParams: { id: element.id },
     });
   }

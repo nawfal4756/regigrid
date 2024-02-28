@@ -61,7 +61,7 @@ export class DomainListComponent {
   }
 
   AddNew() {
-    this.router.navigate(['admin/settings/domain/form']);
+    this.router.navigate(['admin/domain/form']);
   }
 
   async onDelete(element: any) {
@@ -74,7 +74,7 @@ export class DomainListComponent {
 
   onEdit(element: any) {
     console.log(element);
-    this.router.navigate(['admin/settings/domain/form'], {
+    this.router.navigate(['admin/domain/form'], {
       queryParams: { id: element.shortForm },
     });
   }

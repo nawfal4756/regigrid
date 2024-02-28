@@ -48,14 +48,20 @@ export class CourseRegistrationService {
         (c) => c.courseCode === course.courseId,
       );
 
-      if (!studentCourse) return true;
-
-      if (
-        studentCourse.grade === 'F' ||
-        studentCourse.grade === 'I' ||
-        studentCourse.grade === 'W'
-      )
+      if (!studentCourse) {
+        (course as any).registered = false;
         return true;
+      }
+
+      if (studentCourse.grade === 'F' || studentCourse.grade === 'W') {
+        (course as any).registered = false;
+        return true;
+      }
+
+      if (studentCourse.grade === 'I') {
+        (course as any).registered = true;
+        return true;
+      }
     });
 
     return finalCourses;

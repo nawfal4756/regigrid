@@ -33,6 +33,7 @@ export class CourseRegistrationListComponent {
     'actions',
   ];
   coursesList: MatTableDataSource<CourseSemester>;
+  isLoading: boolean = true;
   count: number = 1; // Start from 1 or any initial count
   // Function to increment count
   incrementCount(): void {
@@ -64,9 +65,11 @@ export class CourseRegistrationListComponent {
         this.getList();
       }
     }
+    this.isLoading = false;
   }
 
   async getList() {
+    this.isLoading = true;
     const res = await this._student.getCourseRegistrationCourses();
     if (res) {
       const tempCourse: CourseSemester[] = res.map((item) =>
@@ -75,6 +78,7 @@ export class CourseRegistrationListComponent {
       this.coursesList.data = tempCourse;
       console.log(tempCourse);
     }
+    this.isLoading = false;
   }
 
   applyFilter(event: Event) {
@@ -98,10 +102,11 @@ export class CourseRegistrationListComponent {
     console.log(element);
     const res = await this._student.registerCourse(element.course?.code);
     console.log(res);
-    if(res.success){
+    if (res.success) {
       this.uiService.showSuccessToast(res.message);
-    }
-    else{
+      element.registered = true;
+      this.getList();
+    } else {
       this.uiService.showErrorToast(res.message);
     }
   }
@@ -110,10 +115,11 @@ export class CourseRegistrationListComponent {
     console.log(element);
     const res = await this._student.dropCourse(element.course?.code);
     console.log(res);
-    if(res.success){
+    if (res.success) {
       this.uiService.showSuccessToast(res.message);
-    }
-    else{
+      element.registered = false;
+      this.getList();
+    } else {
       this.uiService.showErrorToast(res.message);
     }
   }

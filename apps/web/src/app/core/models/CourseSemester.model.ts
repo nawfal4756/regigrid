@@ -12,6 +12,7 @@ export class CourseSemester {
   campus: Campus = null;
   domainId: string = null;
   domain: Domain = null;
+  registered: boolean = null;
   createdAt: Date = null;
   updatedAt: Date = null;
 }

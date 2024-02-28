@@ -11,6 +11,7 @@ export * from './day/DayDTO.dto';
 export * from './domain/DomainDTO.dto';
 export * from './role/RoleDTO.dto';
 export * from './semester/SemesterDTO.dto';
+export * from './settings/CourseResgistrationSettingsDTO.dto';
 export * from './slot/SlotDTO.dto';
 export * from './student/StudentDTO.dto';
 export * from './studyplan/StudyPlan.dto';

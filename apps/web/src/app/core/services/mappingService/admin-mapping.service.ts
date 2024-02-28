@@ -88,7 +88,9 @@ export class AdminMappingService {
       isCourse.description = resData.description ? resData.description : null;
       isCourse.creditHours = resData.creditHours ? resData.creditHours : null;
       isCourse.labCourseId = resData.labCourseId ? resData.labCourseId : null;
-      isCourse.minCreditHours = resData.minCreditHours ? resData.minCreditHours : null;
+      isCourse.minCreditHours = resData.minCreditHours
+        ? resData.minCreditHours
+        : null;
 
       const isC: CourseCourseType[] = [];
       if (resData.courseCourseType) {
@@ -145,7 +147,9 @@ export class AdminMappingService {
 
     if (res) {
       isPreReq.courseCode = resData.courseCode ? resData.courseCode : null;
-      isPreReq.preRequisiteCode = resData.preRequisiteCode ? resData.preRequisiteCode : null;
+      isPreReq.preRequisiteCode = resData.preRequisiteCode
+        ? resData.preRequisiteCode
+        : null;
     }
 
     return isPreReq;
@@ -323,8 +327,12 @@ export class AdminMappingService {
       isStudyPlanElective.studyPlan = resData.studyPlan
         ? resData.studyPlan
         : null;
-      isStudyPlanElective.courseTypeId = resData.courseTypeId ? resData.courseTypeId : null;
-      isStudyPlanElective.courseType = resData.courseType ? resData.courseType : null;
+      isStudyPlanElective.courseTypeId = resData.courseTypeId
+        ? resData.courseTypeId
+        : null;
+      isStudyPlanElective.courseType = resData.courseType
+        ? resData.courseType
+        : null;
       isStudyPlanElective.semesterNumber = resData.semesterNumber
         ? resData.semesterNumber
         : null;
@@ -368,6 +376,9 @@ export class AdminMappingService {
       isCourseSemester.domainId = resData.domainId ? resData.domainId : null;
       isCourseSemester.domain = resData.domain
         ? this.mapDomain(resData.domain)
+        : null;
+      isCourseSemester.registered = resData.registered
+        ? resData.registered
         : null;
     }
 

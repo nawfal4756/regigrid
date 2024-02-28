@@ -79,14 +79,16 @@ export class SemesterDynamicTableComponent {
           console.log(this.studyPlanId);
         }
       });
-    }
-    else if (choice == 'elective') {
-      const dialogRef = this.dialog.open(AddStudyPlanElectiveDialogueComponent, {
-        data: {
-          courseTypeId: this.courseTypeId,
-          studyPlanElective: this.studyPlanElective,
+    } else if (choice == 'elective') {
+      const dialogRef = this.dialog.open(
+        AddStudyPlanElectiveDialogueComponent,
+        {
+          data: {
+            courseTypeId: this.courseTypeId,
+            studyPlanElective: this.studyPlanElective,
+          },
         },
-      });
+      );
 
       dialogRef.afterClosed().subscribe((result) => {
         console.log('The dialog was closed');
@@ -130,7 +132,7 @@ export class SemesterDynamicTableComponent {
     if (res) {
       console.log('Completed');
       this.studyPlanCourseUpdated.emit(Number(this.studyPlanId));
-      //this.router.navigate(['admin/settings/studyPlan']);
+      //this.router.navigate(['admin/studyPlan']);
     }
   }
 
@@ -168,7 +170,7 @@ export class SemesterDynamicTableComponent {
     if (res) {
       console.log('Completed');
       this.studyPlanElectiveUpdated.emit(Number(this.studyPlanId));
-      //this.router.navigate(['admin/settings/studyPlan']);
+      //this.router.navigate(['admin/studyPlan']);
     }
   }
 }

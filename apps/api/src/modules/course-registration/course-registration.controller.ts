@@ -19,7 +19,7 @@ import {
   UserDTO,
   UserType,
 } from 'src/core';
-import { SettingsService } from '../settings/settings.service';
+import { SettingsService } from '../admin/settings/settings.service';
 
 @Controller('courseregistration')
 @UseGuards(AccountGuard)
