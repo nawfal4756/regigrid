@@ -9,8 +9,8 @@
   <mat-card
     class="example-card"
     [ngClass]="{
-      'bg-red': active,
-      'bg-green': !active
+      'bg-green': active,
+      'bg-red': !active
     }"
   >
     <mat-card-content class="card-content">{{
@@ -73,10 +73,10 @@
         >
           <mat-icon>help</mat-icon>
         </button>
-        <button mat-raised-button class="bg-danger" (click)="onEnroll(element)">
+        <button mat-raised-button class="bg-primary" (click)="onEnroll(element)">
           <mat-icon>how_to_reg</mat-icon><span class="">Register</span>
         </button>
-        <button mat-raised-button class="bg-primary" (click)="onDrop(element)">
+        <button mat-raised-button class="bg-danger" (click)="onDrop(element)">
           <mat-icon>delete_sweep</mat-icon><span class="">Drop</span>
         </button>
       </div>

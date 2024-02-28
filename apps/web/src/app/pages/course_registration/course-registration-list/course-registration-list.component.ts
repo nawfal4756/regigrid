@@ -10,6 +10,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { CourseSemester } from 'src/app/core/models';
 import { StudentService } from 'src/app/core/services/api/student.service';
 import { SettingsKey, SettingsValue } from 'src/app/core/types/Settings.type';
+import { UiService } from 'src/app/core/services/ui.service';
+import { NbToastrService } from '@nebular/theme';
 
 @Component({
   selector: 'app-course-registration-list',
@@ -21,6 +23,7 @@ export class CourseRegistrationListComponent {
   mode: ProgressSpinnerMode = 'indeterminate';
   value = 50;
   active: boolean = false;
+  uiService: UiService;
   displayedColumns: string[] = [
     'position',
     'code',
@@ -41,8 +44,10 @@ export class CourseRegistrationListComponent {
     public dialog: MatDialog,
     private _student: StudentService,
     private _mapping: AdminMappingService,
+    private toastService: NbToastrService,
   ) {
     this.coursesList = new MatTableDataSource<CourseSemester>();
+    this.uiService = new UiService(toastService);
   }
 
   ngOnInit() {
@@ -89,9 +94,29 @@ export class CourseRegistrationListComponent {
   //   }
   // }
 
-  onEnroll(element: any) {}
+  async onEnroll(element: any) {
+    console.log(element);
+    const res = await this._student.registerCourse(element.course?.code);
+    console.log(res);
+    if(res.success){
+      this.uiService.showSuccessToast(res.message);
+    }
+    else{
+      this.uiService.showErrorToast(res.message);
+    }
+  }
 
-  onDrop(element: any) {}
+  async onDrop(element: any) {
+    console.log(element);
+    const res = await this._student.dropCourse(element.course?.code);
+    console.log(res);
+    if(res.success){
+      this.uiService.showSuccessToast(res.message);
+    }
+    else{
+      this.uiService.showErrorToast(res.message);
+    }
+  }
 
   openDialog(element: any): void {
     const dialogRef = this.dialog.open(RegistrationDialogBoxComponent, {
