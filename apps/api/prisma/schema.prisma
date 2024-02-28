@@ -261,6 +261,8 @@ model StudentSemesterCourses {
   studentAttendance StudentAttendance[]
   createdAt         DateTime            @default(now())
   updatedAt         DateTime?           @updatedAt
+
+  @@unique([studentSemesterId, courseCode])
 }
 
 model Section {

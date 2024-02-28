@@ -9,7 +9,7 @@ export class StudentService {
   constructor(
     private _http: HttpClient,
     private envService: EnvService,
-  ) {}
+  ) {}    
 
   async getCourseRegistrationStatus(): Promise<any> {
     return this._http
@@ -23,6 +23,32 @@ export class StudentService {
   async getCourseRegistrationCourses(): Promise<any> {
     return this._http
       .get(this.envService.apiBaseUrl + '/api/courseregistration', {
+        withCredentials: true,
+      })
+      .pipe()
+      .toPromise();
+  }
+
+  async registerCourse(courseCode: String): Promise<any>
+  {
+    let body ={
+      courseCode: courseCode ? courseCode : null,
+    }
+    return this._http
+      .post(this.envService.apiBaseUrl + '/api/courseregistration/register', body, {
+        withCredentials: true,
+      })
+      .pipe()
+      .toPromise();
+  }
+
+  async dropCourse(courseCode: String): Promise<any>
+  {
+    let body ={
+      courseCode: courseCode ? courseCode : null,
+    }
+    return this._http
+      .post(this.envService.apiBaseUrl + '/api/courseregistration/drop', body, {
         withCredentials: true,
       })
       .pipe()

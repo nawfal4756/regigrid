@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Student, StudentSemester } from '@prisma/client';
+import { Prisma, Student, StudentSemester } from '@prisma/client';
 import { CourseSemesterDTO } from 'src/core';
 import { CourseSemesterRepository } from 'src/repositories/course-semester.repository';
 import { SemesterRepository } from 'src/repositories/semester.repository';
@@ -109,6 +109,45 @@ export class CourseRegistrationService {
     }
 
     return { courseCode, success, message };
+  }
+
+  async dropCourse(user: Student, courseCode: string) {
+    const { rollNumber } = user;
+
+    const sesmester = await this._semesterRepo.getActiveSemester();
+
+    if (!sesmester) throw new Error('No active semester found');
+
+    const studentSemester: StudentSemester =
+      await this._studentSemesterRepo.getByStudentIdAndSemester(
+        rollNumber,
+        sesmester.id,
+      );
+
+    if (!studentSemester) throw new Error('No student semester found');
+
+    try {
+      const res = await this._studentSemesterCoursesRepo.delete(
+        studentSemester.id,
+        courseCode,
+      );
+      if (res) {
+        return { courseCode, success: true, message: 'Dropped Successfully' };
+      } else {
+        return { courseCode, success: false, message: 'Failed to drop' };
+      }
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError) {
+        if (e.code === 'P2025') {
+          return {
+            courseCode,
+            success: false,
+            message: 'Course not found',
+          };
+        }
+      }
+      return { courseCode, success: false, message: e.message };
+    }
   }
 
   private async getStudentCourses(rollNumber: string) {
