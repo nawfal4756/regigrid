@@ -403,6 +403,11 @@ model PeerToPeerCourseExchange {
   updatedAt               DateTime? @updatedAt
 }
 
+model Settings {
+  key   String @id
+  value String
+}
+
 enum ClassType {
   NORMAL
   MAKEUP

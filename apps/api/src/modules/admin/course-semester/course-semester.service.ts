@@ -15,6 +15,8 @@ export class CourseSemesterService {
     const courseRegistration = new CourseSemesterDTO();
     courseRegistration.campusId = user?.campusId;
     courseRegistration.domainId = domainShortForm;
+    const sesmester = await this._semesterRepo.getActiveSemester();
+    courseRegistration.semesterId = sesmester.id;
     if (!courseRegistration.semesterId || !courseRegistration.campusId) {
       throw new BadRequestException('Semester or Campus not found');
     }

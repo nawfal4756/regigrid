@@ -6,8 +6,16 @@
       <mat-label>Search</mat-label>
       <input matInput (keyup)="applyFilter($event)" placeholder="Eg: " #input>
     </mat-form-field> -->
-  <mat-card class="example-card">
-    <mat-card-content class="card-content">{{ activity }}</mat-card-content>
+  <mat-card
+    class="example-card"
+    [ngClass]="{
+      'bg-red': active,
+      'bg-green': !active
+    }"
+  >
+    <mat-card-content class="card-content">{{
+      active ? "ACTIVE" : "INACTIVE"
+    }}</mat-card-content>
   </mat-card>
 
   <!-- </div> -->

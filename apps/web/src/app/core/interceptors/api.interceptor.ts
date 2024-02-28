@@ -20,8 +20,11 @@ export class ApiInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
       tap(
-        (event: HttpEvent<any>) => {},
+        (event: HttpEvent<any>) => {
+          console.log(event);
+        },
         (err: HttpErrorResponse) => {
+          console.log(err);
           if (err.status === 401) {
             this.authService.logout();
           }

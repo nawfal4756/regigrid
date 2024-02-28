@@ -4,11 +4,10 @@ import { BooleanStateService } from '../../../core/services/boolean-state.servic
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/core/services/auth.service';
 
-
 @Component({
   selector: 'app-side-nav',
   templateUrl: './side-nav.component.html',
-  styleUrls: ['./side-nav.component.scss']
+  styleUrls: ['./side-nav.component.scss'],
 })
 export class SideNavComponent {
   @ViewChild('sidenav') sidenav: MatSidenav | undefined;
@@ -19,16 +18,19 @@ export class SideNavComponent {
   showSubSubMenu: boolean = false;
   isrole: string = null;
 
-  constructor(private booleanStateService: BooleanStateService ,private router: Router, private authService: AuthService,) {
-    this.booleanStateService.booleanState$.subscribe(newState => {
-      this.isSidenavOpened = newState; 
-    })
+  constructor(
+    private booleanStateService: BooleanStateService,
+    private router: Router,
+    private authService: AuthService,
+  ) {
+    this.booleanStateService.booleanState$.subscribe((newState) => {
+      this.isSidenavOpened = newState;
+    });
     effect(() => {
-      if(this.authService.user().role === 'ADMIN'){
-        this.isrole = "admin";
-      }
-      else if(this.authService.user().role === 'STUDENT'){
-        this.isrole = "student";
+      if (this.authService.user().role === 'ADMIN') {
+        this.isrole = 'admin';
+      } else if (this.authService.user().role === 'STUDENT') {
+        this.isrole = 'student';
       }
     });
   }
@@ -45,65 +47,64 @@ export class SideNavComponent {
     }
   }
 
-  SelectCourseClicked(){
+  SelectCourseClicked() {
     this.router.navigate(['admin/settings/courseSelect']);
   }
 
-  SelectCourseRegistrationClicked(){
-    this.router.navigate(['admin/settings/courseRegistration']);
+  SelectCourseRegistrationClicked() {
+    this.router.navigate(['/student/courseregistration']);
   }
 
-  BatchClicked(){
+  BatchClicked() {
     // console.log('Batch Clicked');
     this.router.navigate(['admin/settings/batch']);
-
   }
 
-  SemesterClicked(){
+  SemesterClicked() {
     this.router.navigate(['admin/settings/semester']);
   }
 
-  CampusClicked(){
+  CampusClicked() {
     this.router.navigate(['admin/settings/campus']);
   }
 
-  CityClicked(){
+  CityClicked() {
     this.router.navigate(['admin/settings/city']);
   }
 
-  DomainClicked(){
+  DomainClicked() {
     this.router.navigate(['admin/settings/domain']);
   }
 
-  DayClicked(){
+  DayClicked() {
     this.router.navigate(['admin/settings/day']);
   }
 
-  CourseClicked(){
+  CourseClicked() {
     this.router.navigate(['admin/settings/course']);
   }
 
-  StudentClicked(){
+  StudentClicked() {
     this.router.navigate(['admin/settings/student']);
   }
 
-  TeacherClicked(){
+  TeacherClicked() {
     this.router.navigate(['admin/settings/teacher']);
   }
 
-  VenueClicked(){
+  VenueClicked() {
     this.router.navigate(['admin/settings/venue']);
   }
 
-  RolesClicked(){
+  RolesClicked() {
     this.router.navigate(['admin/settings/roles']);
   }
 
-  SlotClicked(){
+  SlotClicked() {
     this.router.navigate(['admin/settings/slot']);
   }
 
-  StudyPlanClicked(){
+  StudyPlanClicked() {
     this.router.navigate(['admin/settings/studyPlan']);
   }
 }

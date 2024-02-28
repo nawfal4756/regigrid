@@ -1,11 +1,9 @@
 import {
-  Catch,
   Controller,
   Get,
   HttpException,
   Req,
   Res,
-  UnauthorizedException,
   UseFilters,
   UseGuards,
 } from '@nestjs/common';
@@ -13,10 +11,9 @@ import { ApiTags } from '@nestjs/swagger';
 import { GoogleAuthGuard } from './utils/Google.guard';
 import { AuthService } from './auth.service';
 import { Request, Response } from 'express';
-import { Account } from './utils/Account.decorator';
 import { AccountGuard } from './utils/Account.guard';
 import { ConfigService } from '@nestjs/config';
-import { UserDTO, UserType } from 'src/core';
+import { UserDTO } from 'src/core';
 import { Admin, Student, Teacher } from '@prisma/client';
 import { UnauthorizedExceptionFilter } from './utils/UnauthorizedExceptionFilter';
 
@@ -47,8 +44,21 @@ export class AuthController {
     return { msg: 'Redirected from Google' };
   }
 
+  @Get('logout')
+  async logout(@Req() req: Request, @Res() res: Response) {
+    req.logOut(() => {});
+    res.clearCookie('connect.sid', { path: '/' });
+    req.session.destroy((err) => {
+      if (err) {
+        throw new HttpException('Failed to logout', 500);
+      }
+      // res.header('Access-Control-Allow-Origin', `${this.homeUrl}`);
+      // res.redirect(`${this.homeUrl}/login`);
+      res.send({ msg: 'Logged out' });
+    });
+  }
+
   @Get('info')
-  //@Account(UserType.Admin)
   @UseGuards(AccountGuard)
   async handleRequest(@Req() req: Request) {
     const user = req.user as UserDTO<Student | Teacher | Admin>;
