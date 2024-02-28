@@ -1,9 +1,14 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { AdminRepository } from 'src/repositories/admin.repository';
 import { StudentRepository } from 'src/repositories/student.repository';
 import { TeacherRepository } from 'src/repositories/teacher.repository';
 import { UserDTO, UserType } from 'src/core';
 import { Admin, Student, Teacher } from '@prisma/client';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AuthService {
@@ -11,6 +16,7 @@ export class AuthService {
     private _studentRepo: StudentRepository,
     private _adminRepo: AdminRepository,
     private _teacherRepo: TeacherRepository,
+    private _config: ConfigService,
   ) {}
   async validateUser(
     email: string,
@@ -30,6 +36,6 @@ export class AuthService {
       return { user: admin, role: UserType.Admin };
     }
 
-    throw new NotFoundException('No User exists with this Email ID');
+    throw new UnauthorizedException('User not found');
   }
 }

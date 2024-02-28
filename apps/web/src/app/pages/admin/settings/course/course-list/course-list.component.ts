@@ -22,7 +22,6 @@ export class CourseListComponent {
     'name',
     'description',
     'creditHours',
-    'courseType',
     'actions',
   ];
   coursesList: MatTableDataSource<Course>;

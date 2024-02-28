@@ -76,6 +76,12 @@ export class StudyPlanFormComponent {
         this.studyPlanDetails = this._mapping.mapStudyPlan(res);
         console.log(this.studyPlanDetails);
         this.studyPlanId = id;
+        this.studyPlanForm.patchValue({
+          shortForm: this.studyPlanDetails.shortForm,
+          batchId: this.studyPlanDetails.batchId,
+          minCreditHours: this.studyPlanDetails.minCreditHours,
+        });
+        this.studyPlanForm.updateValueAndValidity();
         const res2 = await this._admin.getStudyPlanElective(id);
         const res1 = await this._admin.getStudyPlanCourse(id);
         if (res1) {
@@ -84,14 +90,14 @@ export class StudyPlanFormComponent {
           );
           this.studyPlanCourses = tempStudyPlanCourse;
         }
-        /*if (res2) {
-          const tempStudyPlanElective: StudyPlanElectiveModel[] = res1.map(
+        if (res2) {
+          const tempStudyPlanElective: StudyPlanElective[] = res2.map(
             (item) => this._mapping.mapStudyPlanElective(item),
           );
           this.studyPlanElective = tempStudyPlanElective;
-        }*/
+        }
         console.log(this.studyPlanCourses);
-        //console.log(this.studyPlanElective);
+        console.log(this.studyPlanElective);
         this.isEditMode = true;
         console.log(this.isEditMode);
         this._admin.updatedValue.emit();

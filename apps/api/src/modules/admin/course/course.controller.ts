@@ -49,7 +49,7 @@ export class CourseController {
   @Put(':code')
   @ApiParam({ name: 'code', type: String })
   @ApiResponse({ status: 200, type: CourseEntity })
-  async update(@Param('id') code: string, @Body() data: CourseDTO) {
+  async update(@Param('code') code: string, @Body() data: CourseDTO) {
     return new CourseEntity(await this._courseService.update(code, data));
   }
 

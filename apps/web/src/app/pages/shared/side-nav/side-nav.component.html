@@ -8,7 +8,7 @@
       (mouseleave)="mouseleave()"
     >
       <mat-nav-list>
-        <mat-list-item (click)="showSubmenu = !showSubmenu" class="parent justify-content-center align-items-center">
+        <!--<mat-list-item (click)="showSubmenu = !showSubmenu" class="parent justify-content-center align-items-center">
           <div class="d-flex align-items-center">
             <mat-icon class="custom-icon-size ml-auto">settings</mat-icon>
             <span class="ml-5" *ngIf="isExpanded || isShowing">Settings</span>
@@ -20,7 +20,8 @@
           class="submenu "
           [ngClass]="{'expanded' : showSubmenu}"
           *ngIf="isShowing || isExpanded"
-        >
+        >-->
+        <div *ngIf="isrole == 'admin'" class="adminSetting"> 
           <mat-list-item (click)="BatchClicked()" class="d-flex flex-row align-items-center">
             <span ><mat-icon class="size">school</mat-icon>  Batch</span>
           </mat-list-item>
@@ -63,9 +64,6 @@
           <mat-list-item (click)="SelectCourseClicked()" class="d-flex flex-row align-items-center">
             <span ><mat-icon class="size">list</mat-icon>  Select Courses</span>
           </mat-list-item>
-          <mat-list-item (click)="SelectCourseRegistrationClicked()" class="d-flex flex-row align-items-center">
-            <span ><mat-icon class="size">assignment_ind</mat-icon> Course Registration</span>
-          </mat-list-item>
           <!-- <mat-list-item
             (click)="showSubSubMenu = !showSubSubMenu"
             class="parent"
@@ -83,6 +81,11 @@
             <mat-list-item>SubSubmenu Item 1</mat-list-item>
             <mat-list-item>SubSubmenu Item 2</mat-list-item>
           </div> -->
+    </div>
+    <div *ngIf="isrole == 'student'" class="studentSetting">
+      <mat-list-item (click)="SelectCourseRegistrationClicked()" class="d-flex flex-row align-items-center">
+        <span ><mat-icon class="size">assignment_ind</mat-icon> Course Registration</span>
+      </mat-list-item>
     </div>
   </mat-nav-list>
   <mat-nav-list></mat-nav-list>

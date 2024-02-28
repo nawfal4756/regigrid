@@ -1,11 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { Course } from '@prisma/client';
-import { BaseRepo } from './BaseRepo';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
 import { CourseDTO } from 'src/core';
 
 @Injectable()
-export class CourseRepository implements BaseRepo<Course> {
+export class CourseRepository {
   constructor(private prisma: PrismaService) {}
   async getById(code: string) {
     return this.prisma.course.findUnique({
@@ -38,22 +36,69 @@ export class CourseRepository implements BaseRepo<Course> {
 
   add(data: CourseDTO) {
     return this.prisma.course.create({
-      data,
+      data: {
+        code: data.code,
+        name: data.name,
+        description: data.description,
+        creditHours: data.creditHours,
+        labCourseId: data.labCourseId,
+        minCreditHours: data.minCreditHours,
+        courseCourseType: {
+          create: data?.courseTypeIds?.map((id) => ({
+            courseTypeId: id,
+          })),
+        },
+        coursesPreReq: {
+          create: data?.preReqIds?.map((id) => ({
+            preRequisiteCode: id,
+          })),
+        },
+      },
     });
   }
 
-  update(code: string, data: CourseDTO) {
-    return this.prisma.course.update({
-      where: {
-        code,
-      },
-      data,
+  async update(code: string, data: CourseDTO) {
+    let updatedData;
+    await this.prisma.$transaction(async (prisma) => {
+      await prisma.courseCourseType.deleteMany({ where: { courseId: code } });
+      await prisma.coursePreRequisite.deleteMany({
+        where: { courseCode: code },
+      });
+      updatedData = await prisma.course.update({
+        where: {
+          code,
+        },
+        data: {
+          code: code,
+          name: data.name,
+          description: data.description,
+          creditHours: data.creditHours,
+          labCourseId: data.labCourseId,
+          minCreditHours: data.minCreditHours,
+          courseCourseType: {
+            create: data.courseTypeIds.map((id) => ({
+              courseTypeId: id,
+            })),
+          },
+          coursesPreReq: {
+            create: data.preReqIds.map((id) => ({
+              preRequisiteCode: id,
+            })),
+          },
+        },
+      });
     });
+
+    return updatedData;
   }
   delete(code: string) {
     return this.prisma.course.delete({
       where: {
         code,
+      },
+      include: {
+        courseCourseType: true,
+        preReqForCourses: true,
       },
     });
   }

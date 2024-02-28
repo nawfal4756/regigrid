@@ -25,15 +25,10 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import {
-  ProgressSpinnerMode,
-  MatProgressSpinnerModule,
-} from '@angular/material/progress-spinner';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSliderModule } from '@angular/material/slider';
-import { FormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCardModule } from '@angular/material/card';
-import {MatDialog,MatDialogActions,MatDialogClose,MatDialogContent,MatDialogTitle} from '@angular/material/dialog';
 
 // ng components
 import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
@@ -81,7 +76,11 @@ import {
   NbCardModule,
   NbInputModule,
   NbTimepickerModule,
+  NbToastrModule,
+  NbIconModule,
+  NbSidebarModule,
 } from '@nebular/theme';
+
 import { SemesterDynamicTableComponent } from './pages/admin/settings/studyPlan/semester-dynamic-table/semester-dynamic-table.component';
 import { AddStudyPlanCourseDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-course-dialogue/add-study-plan-course-dialogue.component';
 import { CourseSelectionDialogueBoxComponent } from './pages/admin/settings/courseSelection/course-selection-dialogue-box/course-selection-dialogue-box.component';
@@ -90,6 +89,9 @@ import { SemesterFormComponent } from './pages/admin/settings/semester/semester-
 import { CourseRegistrationListComponent } from './pages/admin/settings/courseRegistration/course-registration-list/course-registration-list.component';
 import { RegistrationDialogBoxComponent } from './pages/admin/settings/courseRegistration/registration-dialog-box/registration-dialog-box.component';
 import { ApiInterceptor } from './core/interceptors/api.interceptor';
+import { AddStudyPlanElectiveDialogueComponent } from './pages/admin/settings/studyPlan/add-study-plan-elective-dialogue/add-study-plan-elective-dialogue.component';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { NbEvaIconsModule } from '@nebular/eva-icons';
 
 @NgModule({
   declarations: [
@@ -133,6 +135,7 @@ import { ApiInterceptor } from './core/interceptors/api.interceptor';
     SemesterFormComponent,
     CourseRegistrationListComponent,
     RegistrationDialogBoxComponent,
+    AddStudyPlanElectiveDialogueComponent,
   ],
 
   imports: [
@@ -166,19 +169,26 @@ import { ApiInterceptor } from './core/interceptors/api.interceptor';
     MatSliderModule,
     MatCardModule,
     MatRadioModule,
-    
+    MatSnackBarModule,
 
     // nebular
-    NbThemeModule,
+    NbThemeModule.forRoot(),
     NbTimepickerModule,
     NbCardModule,
     NbLayoutModule,
     NbInputModule,
+    NbToastrModule.forRoot(),
+    NbEvaIconsModule,
+    NbIconModule,
+    NbSidebarModule.forRoot(),
 
     // ng
     NgxMaterialTimepickerModule,
   ],
-  providers: [EnvServiceProvider, {provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true}],
+  providers: [
+    EnvServiceProvider,
+    { provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

@@ -11,19 +11,23 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 })
 export class SemesterFormComponent {
   SemesterDetails:any ;
+  heading:string='';
   isChecked :boolean = false;
   constructor(    
     private route: ActivatedRoute,
     private router: Router,
     private _admin: AdminService,
     private _mapping: AdminMappingService
-  ){}
+  ){
+    this.heading='Add New Semester';
+  }
 
   async ngOnInit() {
     this.route.queryParams.subscribe(async params => {
       if (params) {
         console.log(params);
         this.getSemesterById(params['id']);
+        this.heading='Edit Semester Record';
       }
     });
   }

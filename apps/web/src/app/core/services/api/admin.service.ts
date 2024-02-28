@@ -212,15 +212,33 @@ export class AdminService {
     code: string,
     description: string,
     creditHours: number,
-    courseType: string,
+    courseType: number[],
+    preReqIds: string[],
+    labCourseId: string,
+    minCreditHours: number,
   ): Promise<any> {
+    console.log(
+      'these are the stuff ',
+      name,
+      code,
+      description,
+      creditHours,
+      courseType,
+      preReqIds,
+      labCourseId,
+      minCreditHours,
+    );
     let body = {
       name: name ? name : null,
       code: code ? code : null,
       description: description ? description : null,
       creditHours: creditHours ? creditHours : null,
-      courseType: courseType ? courseType : null,
+      courseTypeIds: courseType ? courseType : null,
+      preReqIds: preReqIds ? preReqIds : null,
+      labCourseId: labCourseId ? labCourseId : null,
+      minCreditHours: minCreditHours ? minCreditHours : null,
     };
+    console.log('this is the body ', body);
     return this._http
       .post(this.envService.apiBaseUrl + '/api/admin/course', body, {
         withCredentials: true,
@@ -243,7 +261,10 @@ export class AdminService {
     code: string,
     description: string,
     creditHours: number,
-    courseType: string,
+    courseTypeIds: number[],
+    preReqIds: string[],
+    labCourseId: string,
+    minCreditHours: number,
   ): Promise<any> {
     console.log(
       'these are the stuff ',
@@ -251,16 +272,22 @@ export class AdminService {
       code,
       description,
       creditHours,
-      courseType,
+      courseTypeIds,
+      preReqIds,
+      labCourseId,
+      minCreditHours,
     );
     let body = {
       name: name ? name : null,
       code: code ? code : null,
       description: description ? description : null,
       creditHours: creditHours ? creditHours : null,
-      courseType: courseType ? courseType : null,
+      courseTypeIds: courseTypeIds ? courseTypeIds : null,
+      preReqIds: preReqIds ? preReqIds : null,
+      labCourseId: labCourseId ? labCourseId : null,
+      minCreditHours: minCreditHours ? minCreditHours : null,
     };
-
+    console.log('this is the body ', body);
     return this._http
       .put(this.envService.apiBaseUrl + `/api/admin/course/${code}`, body, {
         withCredentials: true,
@@ -902,6 +929,15 @@ export class AdminService {
   }
 
   //Study Plan Elective
+  async getStudyPlanElectives(): Promise<any> {
+    return this._http
+      .get('/api/admin/studyplanelective', {
+        withCredentials: true,
+      })
+      .pipe()
+      .toPromise();
+  }
+
   async getStudyPlanElective(studyPlanId: number): Promise<any> {
     if (studyPlanId) {
       return this._http
@@ -912,6 +948,39 @@ export class AdminService {
         .toPromise();
     }
     return null;
+  }
+
+  async addStudyPlanElective(
+    semesterNumber: number,
+    studyPlanId: number,
+    courseTypeId: number,
+  ): Promise<any> {
+    let body = {
+      semesterNumber: semesterNumber ? semesterNumber : null,
+      studyPlanId: studyPlanId ? studyPlanId : null,
+      courseTypeId: courseTypeId ? courseTypeId : null,
+    };
+    return this._http
+      .post(this.envService.apiBaseUrl + '/api/admin/studyplanelective', body, {
+        withCredentials: true,
+      })
+      .pipe()
+      .toPromise();
+  }
+
+  async deleteStudyPlanElective(
+    studyPlanId: number,
+    courseId: string,
+    courseTypeId: number,
+  ): Promise<any> {
+    return this._http
+      .delete(
+        this.envService.apiBaseUrl +
+          `/api/admin/studyplanelective/studyplan/${studyPlanId}/coursetype/${courseTypeId}`,
+        { withCredentials: true },
+      )
+      .pipe()
+      .toPromise();
   }
 
   // course semester

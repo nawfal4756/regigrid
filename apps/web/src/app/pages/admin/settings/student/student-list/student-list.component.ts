@@ -52,6 +52,7 @@ export class StudentListComponent {
       );
       this.studentsList.data = tempCourse;
     }
+    console.log(this.studentsList);
   }
 
   applyFilter(event: Event) {
