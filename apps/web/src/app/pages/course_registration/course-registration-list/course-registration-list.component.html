@@ -77,7 +77,7 @@
           mat-raised-button
           class="bg-primary"
           (click)="onEnroll(element)"
-          *ngIf="!element.registered"
+          *ngIf="!element.registered && active"
         >
           <mat-icon>how_to_reg</mat-icon><span class="">Register</span>
         </button>
@@ -85,7 +85,7 @@
           mat-raised-button
           class="bg-danger"
           (click)="onDrop(element)"
-          *ngIf="element.registered"
+          *ngIf="element.registered && active"
         >
           <mat-icon>delete_sweep</mat-icon><span class="">Drop</span>
         </button>

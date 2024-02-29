@@ -26,19 +26,29 @@ async function bootstrap() {
     }),
   );
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
+
+  let cookieOptions;
+  if (configService.get<string>('PRODUCTION') === 'true') {
+    console.log('Production');
+    cookieOptions = {
+      domain: configService.get<string>('COOKIE_DOMAIN'),
+      maxAge: 1000 * 60 * 15,
+      httpOnly: false,
+    };
+  } else {
+    console.log('Development');
+    cookieOptions = {
+      maxAge: 1000 * 60 * 15,
+      httpOnly: false,
+    };
+  }
+
   app.use(
     session({
       secret: configService.get<string>('SESSION_SECRET'),
       saveUninitialized: false,
       resave: false,
-      cookie: {
-        // secure: true,
-        // httpOnly: true,
-        // sameSite: 'strict',
-        domain: configService.get<string>('COOKIE_DOMAIN'),
-        maxAge: 1000 * 60 * 15,
-        httpOnly: false,
-      },
+      cookie: cookieOptions,
       store: redisStore,
     }),
   );
