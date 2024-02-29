@@ -4,6 +4,7 @@ export * from './Campus.entity';
 export * from './City.entity';
 export * from './Course.entity';
 export * from './CourseCourseType.entity';
+export * from './CourseExchange.entity';
 export * from './CourseSemester.entity';
 export * from './CourseType.entity';
 export * from './Day.entity';

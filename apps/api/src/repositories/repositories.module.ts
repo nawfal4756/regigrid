@@ -20,12 +20,14 @@ import { StudyPlanElectiveRepository } from './study-plan-elective.repository';
 import { StudentSemesterRepository } from './student-semester.repository';
 import { StudentSemesterCoursesRepository } from './student-semester-courses.repository';
 import { SettingsRepository } from './settings.repository';
+import { CourseExchangeRepository } from './course-exchange.repository';
 
 const repositories = [
   AdminRepository,
   BatchRepository,
   CampusRepository,
   CityRepository,
+  CourseExchangeRepository,
   CourseRepository,
   CourseSemesterRepository,
   CourseTypeRepository,
