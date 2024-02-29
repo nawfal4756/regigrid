@@ -399,7 +399,7 @@ model PeerToPeerCourseExchange {
   givingCourse            Course    @relation(name: "givingCourse", fields: [givingCourseCode], references: [code])
   takingStudent           Student   @relation(name: "takingStudent", fields: [studentTakingRollNumber], references: [rollNumber])
   takingCourse            Course    @relation(name: "takingCourse", fields: [takingCourseCode], references: [code])
-  key                     String
+  key                     String    @unique
   exchangeStatus          Boolean   @default(false)
   createdAt               DateTime  @default(now())
   updatedAt               DateTime? @updatedAt
