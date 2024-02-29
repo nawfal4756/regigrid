@@ -27,27 +27,26 @@ async function bootstrap() {
   );
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
 
-  let cookieOptions;
+  const cookieOptions = {
+    maxAge: 1000 * 60 * 15,
+    httpOnly: false,
+  };
   if (configService.get<string>('PRODUCTION') === 'true') {
     console.log('Production');
-    cookieOptions = {
-      domain: configService.get<string>('COOKIE_DOMAIN'),
-      maxAge: 1000 * 60 * 15,
-      httpOnly: false,
-    };
+    // (cookieOptions as any) = {
+    //   ...cookieOptions,
+    //   domain: configService.get<string>('COOKIE_DOMAIN'),
+    // };
   } else {
     console.log('Development');
-    cookieOptions = {
-      maxAge: 1000 * 60 * 15,
-      httpOnly: false,
-    };
   }
 
   app.use(
     session({
       secret: configService.get<string>('SESSION_SECRET'),
       saveUninitialized: false,
-      resave: false,
+      resave: true,
+      rolling: true,
       cookie: cookieOptions,
       store: redisStore,
     }),
