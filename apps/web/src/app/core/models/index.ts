@@ -3,6 +3,7 @@ export * from './Campus.model';
 export * from './City.model';
 export * from './Course.model';
 export * from './CourseCourseType.model';
+export * from './CourseExchange.model';
 export * from './CourseSemester.model';
 export * from './CourseType.model';
 export * from './Day.model';

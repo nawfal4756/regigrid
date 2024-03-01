@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
-import { CourseDTO } from 'src/core';
+import { CourseAddDTO } from 'src/core';
 
 @Injectable()
 export class CourseRepository {
@@ -34,7 +34,7 @@ export class CourseRepository {
     });
   }
 
-  add(data: CourseDTO) {
+  add(data: CourseAddDTO) {
     return this.prisma.course.create({
       data: {
         code: data.code,
@@ -57,7 +57,7 @@ export class CourseRepository {
     });
   }
 
-  async update(code: string, data: CourseDTO) {
+  async update(code: string, data: CourseAddDTO) {
     let updatedData;
     await this.prisma.$transaction(async (prisma) => {
       await prisma.courseCourseType.deleteMany({ where: { courseId: code } });

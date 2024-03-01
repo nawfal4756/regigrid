@@ -7,9 +7,20 @@ import { createClient } from 'redis';
 import * as passport from 'passport';
 import { ConfigService } from '@nestjs/config';
 import { ValidationPipe, ClassSerializerInterceptor } from '@nestjs/common';
+import { createMap } from '@automapper/core';
+import {
+  CourseEntity,
+  CourseExchangeDTO,
+  CourseExchangeEntity,
+  mapper,
+} from './core';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  //mappings
+  createMap(mapper, CourseEntity, CourseEntity);
+  createMap(mapper, CourseExchangeEntity, CourseExchangeDTO);
 
   const configService = app.get(ConfigService);
   const redisClient = createClient({

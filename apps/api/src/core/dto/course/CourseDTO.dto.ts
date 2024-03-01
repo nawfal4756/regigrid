@@ -1,52 +1,33 @@
+import { AutoMap } from '@automapper/classes';
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsArray,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString,
-} from 'class-validator';
+import { CourseCourseTypeEntity } from 'src/core/entities';
 
 export class CourseDTO {
   @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
+  @AutoMap()
   code: string = null;
 
   @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
+  @AutoMap()
   name: string = null;
 
   @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
+  @AutoMap()
   description: string = null;
 
   @ApiProperty()
-  @IsNumber()
-  @IsNotEmpty()
+  @AutoMap()
   creditHours: number = null;
 
   @ApiProperty()
-  @IsString()
-  @IsOptional()
+  @AutoMap()
   labCourseId: string = null;
 
   @ApiProperty()
-  @IsNumber()
-  @IsOptional()
+  @AutoMap()
   minCreditHours: number = null;
 
   @ApiProperty()
-  @IsArray()
-  @IsNumber({}, { each: true })
-  @IsNotEmpty()
-  courseTypeIds: number[] = null;
-
-  @ApiProperty()
-  @IsArray()
-  @IsString({ each: true })
-  @IsOptional()
-  preReqIds: string[] = null;
+  @AutoMap()
+  courseCourseType?: CourseCourseTypeEntity[] = [];
 }

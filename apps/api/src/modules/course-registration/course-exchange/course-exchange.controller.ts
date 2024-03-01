@@ -1,12 +1,21 @@
-import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
-import { ApiBody, ApiOAuth2, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  ApiBody,
+  ApiHeader,
+  ApiOAuth2,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Account } from 'src/auth/utils/Account.decorator';
 import { AccountGuard } from 'src/auth/utils/Account.guard';
 import {
+  CourseExchangeDTO,
+  CourseExchangeEntity,
   CourseExchangeGenerateDTO,
   CourseExchangeRecieveDTO,
   UserDTO,
   UserType,
+  mapper,
 } from 'src/core';
 import { CourseExchangeService } from './course-exchange.service';
 import { Request } from 'express';
@@ -32,6 +41,23 @@ export class CourseExchangeController {
       user.user as Student,
       data,
     );
+  }
+
+  @Get('info')
+  @ApiResponse({
+    status: 200,
+    description: 'Course exchange info',
+    type: CourseExchangeEntity,
+  })
+  @ApiHeader({ name: 'key', description: 'Exchange key' })
+  async getExchangeInfo(@Req() req: Request) {
+    const user = req.user as UserDTO<Student>;
+    const key = req.headers['key'] as string;
+    const res = await this._courseExchangeService.getExchangeInfo(
+      user.user as Student,
+      key,
+    );
+    return mapper.map(res, CourseExchangeEntity, CourseExchangeDTO);
   }
 
   @Post('exchange')

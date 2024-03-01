@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CourseDTO } from 'src/core';
+import { CourseAddDTO } from 'src/core';
 import { CourseRepository } from 'src/repositories/course.repository';
 
 @Injectable()
@@ -14,11 +14,11 @@ export class CourseService {
     return await this._courseRepo.getAll();
   }
 
-  async add(data: CourseDTO) {
+  async add(data: CourseAddDTO) {
     return await this._courseRepo.add(data);
   }
 
-  async update(code: string, data: CourseDTO) {
+  async update(code: string, data: CourseAddDTO) {
     return await this._courseRepo.update(code, data);
   }
 
