@@ -1,0 +1,75 @@
+<div *ngIf="data.type === dialogType.GenerateExchange">
+  <h3 mat-dialog-title>Course Exchange</h3>
+  <mat-dialog-content>
+    <div class="row">
+      <div class="col-sm-12 mb-2">
+        <span>Course Being Exchanged: {{ data?.data?.course?.name }}</span>
+      </div>
+
+      <div class="col-sm-6">
+        <mat-form-field class="w-100">
+          <mat-label>Course to Exchange with</mat-label>
+          <input
+            #courseInput
+            matInput
+            placeholder="Course to Exchange with"
+            [(ngModel)]="courseToExchange"
+            [matAutocomplete]="autoCourse"
+            (input)="filterCourses()"
+            (focus)="filterCourses()"
+          />
+          <mat-autocomplete requireSelection #autoCourse="matAutocomplete">
+            <mat-option
+              *ngFor="let course of filterCoursesList"
+              [value]="course.code"
+            >
+              {{ course.code + " - " + course.name }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-6">
+        <mat-form-field class="w-100">
+          <mat-label>Studnet To Exchange With</mat-label>
+          <input
+            #studentInput
+            matInput
+            placeholder="Studnet To Exchange With"
+            [(ngModel)]="studentToExchange"
+            [matAutocomplete]="autoStudnet"
+            (input)="filterStudents()"
+            (focus)="filterStudents()"
+          />
+          <mat-autocomplete requireSelection #autoStudnet="matAutocomplete">
+            <mat-option
+              *ngFor="let student of filterStudentsList"
+              [value]="student.rollNumber"
+            >
+              {{ student.rollNumber }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-raised-button class="bg-secondary" (click)="dialogRef.close()">
+      Cancel
+    </button>
+    <button
+      mat-raised-button
+      class="bg-primary"
+      [disabled]="!courseToExchange || !studentToExchange"
+      (click)="onSubmit()"
+    >
+      Exchange
+    </button>
+  </mat-dialog-actions>
+</div>
+
+<div *ngIf="data.type === dialogType.Exchange">
+  <h3 mat-dialog-title>Course Exchange</h3>
+  <mat-dialog-content></mat-dialog-content>
+  <mat-dialog-actions></mat-dialog-actions>
+</div>
