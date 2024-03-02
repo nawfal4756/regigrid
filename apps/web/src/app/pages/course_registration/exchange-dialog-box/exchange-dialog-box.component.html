@@ -70,6 +70,72 @@
 
 <div *ngIf="data.type === dialogType.Exchange">
   <h3 mat-dialog-title>Course Exchange</h3>
-  <mat-dialog-content></mat-dialog-content>
-  <mat-dialog-actions></mat-dialog-actions>
+  <mat-stepper [linear]="true">
+    <mat-step [completed]="key != ''">
+      <ng-template matStepLabel>Enter Exchange Key</ng-template>
+      <mat-dialog-content>
+        <mat-form-field class="w-100">
+          <mat-label>Exchange Key</mat-label>
+          <input matInput type="text" [(ngModel)]="key" required />
+        </mat-form-field>
+      </mat-dialog-content>
+      <mat-dialog-actions>
+        <div class="d-flex justify-content-between w-100">
+          <button
+            mat-raised-button
+            class="bg-secondary"
+            (click)="dialogRef.close()"
+          >
+            Cancel
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="!key"
+            matStepperNext
+            (click)="onExchange()"
+          >
+            Submit
+          </button>
+        </div>
+      </mat-dialog-actions>
+    </mat-step>
+
+    <mat-step>
+      <mat-dialog-content>
+        <ng-template matStepLabel>Confirmation</ng-template>
+        <div *ngIf="submitted">
+          <div class="d-flex justify-content-center">
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+        </div>
+
+        <div *ngIf="!submitted">
+          <p>Course You are Giving: {{ courseExchange?.takingCourse?.name }}</p>
+          <p>
+            Course You are Exchanging With:
+            {{ courseExchange?.givingCourse?.name }}
+          </p>
+        </div>
+      </mat-dialog-content>
+      <mat-dialog-actions *ngIf="!submitted">
+        <div class="d-flex justify-content-between w-100">
+          <button
+            mat-raised-button
+            class="bg-secondary"
+            (click)="dialogRef.close()"
+          >
+            Cancel
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="onExchangeComplete()"
+          >
+            Confirm
+          </button>
+        </div>
+      </mat-dialog-actions>
+    </mat-step>
+  </mat-stepper>
 </div>

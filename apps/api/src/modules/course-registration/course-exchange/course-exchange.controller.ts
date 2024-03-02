@@ -53,6 +53,7 @@ export class CourseExchangeController {
   async getExchangeInfo(@Req() req: Request) {
     const user = req.user as UserDTO<Student>;
     const key = req.headers['key'] as string;
+    if (!key) throw new Error('Key not provided');
     const res = await this._courseExchangeService.getExchangeInfo(
       user.user as Student,
       key,

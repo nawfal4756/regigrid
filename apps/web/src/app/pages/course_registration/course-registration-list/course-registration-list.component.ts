@@ -155,13 +155,9 @@ export class CourseRegistrationListComponent {
   }
 
   onCourseExchange() {
-    const dialogRef = this.dialog.open(ExchangeDialogBoxComponent, {
+    this.dialog.open(ExchangeDialogBoxComponent, {
       data: { type: ExchangeDialogType.Exchange, data: null },
-    });
-
-    dialogRef.afterClosed().subscribe(async (result) => {
-      if (result) {
-      }
+      width: '700px',
     });
   }
 

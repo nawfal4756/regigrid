@@ -8,9 +8,11 @@ import {
 import { FormControl } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { map, startWith } from 'rxjs';
-import { Course, Student } from 'src/app/core/models';
+import { Course, CourseExchange, Student } from 'src/app/core/models';
 import { AdminService } from 'src/app/core/services/api/admin.service';
+import { StudentService } from 'src/app/core/services/api/student.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
+import { StudentMappingService } from 'src/app/core/services/mappingService/student-mapping.service';
 import {
   ExchangeDialogData,
   ExchangeDialogType,
@@ -31,12 +33,17 @@ export class ExchangeDialogBoxComponent implements OnInit {
   courseToExchange: string = '';
   studentToExchange: string = '';
   dialogType = ExchangeDialogType;
+  key: string = '';
+  submitted: boolean = false;
+  courseExchange: CourseExchange;
 
   constructor(
     public dialogRef: MatDialogRef<ExchangeDialogBoxComponent>,
     @Inject(MAT_DIALOG_DATA) public data: ExchangeDialogData,
     private _adminService: AdminService,
-    private _mapping: AdminMappingService,
+    private _adminMapping: AdminMappingService,
+    private _studentService: StudentService,
+    private _studentMapping: StudentMappingService,
   ) {}
 
   ngOnInit() {
@@ -49,7 +56,7 @@ export class ExchangeDialogBoxComponent implements OnInit {
     if (res) {
       this.courses = [];
       res?.forEach((course) => {
-        this.courses.push(this._mapping.mapCourse(course));
+        this.courses.push(this._adminMapping.mapCourse(course));
       });
 
       this.filterCoursesList = this.courses.slice();
@@ -61,7 +68,7 @@ export class ExchangeDialogBoxComponent implements OnInit {
     if (res) {
       this.students = [];
       res?.forEach((student) => {
-        this.students.push(this._mapping.mapStudent(student));
+        this.students.push(this._adminMapping.mapStudent(student));
       });
 
       this.filterStudentsList = this.students.slice();
@@ -90,5 +97,21 @@ export class ExchangeDialogBoxComponent implements OnInit {
       course: this.courseToExchange,
       student: this.studentToExchange,
     });
+  }
+
+  async onExchange() {
+    this.submitted = true;
+    const res = await this._studentService.getExchangeInfo(this.key);
+    if (res) {
+      this.courseExchange = this._studentMapping.mapCourseExchange(res);
+    }
+    this.submitted = false;
+  }
+
+  async onExchangeComplete() {
+    const res = await this._studentService.exchangeCourse(this.key);
+    if (res) {
+      this.dialogRef.close();
+    }
   }
 }

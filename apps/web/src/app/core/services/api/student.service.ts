@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { EnvService } from '../env/env.service';
 
@@ -76,6 +76,17 @@ export class StudentService {
           withCredentials: true,
         },
       )
+      .pipe()
+      .toPromise();
+  }
+
+  async getExchangeInfo(key: string): Promise<any> {
+    const headers = new HttpHeaders({ key: key });
+    return this._http
+      .get(this.envService.apiBaseUrl + '/api/courseexchange/info', {
+        withCredentials: true,
+        headers: headers,
+      })
       .pipe()
       .toPromise();
   }

@@ -29,6 +29,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCardModule } from '@angular/material/card';
+import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 // ng components
@@ -180,6 +181,7 @@ import { CopyDialogBoxComponent } from './pages/shared/copy-dialog-box/copy-dial
     MatRadioModule,
     MatSnackBarModule,
     MatButtonToggleModule,
+    MatStepperModule,
 
     // nebular
     NbThemeModule.forRoot(),
