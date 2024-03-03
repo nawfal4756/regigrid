@@ -6,7 +6,7 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 //Material Components
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -29,6 +29,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCardModule } from '@angular/material/card';
+import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 // ng components
@@ -95,6 +96,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
 import { HomeComponent } from './pages/home/home.component';
 import { SettingsComponent } from './pages/admin/settings/settings/settings.component';
+import { ExchangeDialogBoxComponent } from './pages/course_registration/exchange-dialog-box/exchange-dialog-box.component';
+import { CopyDialogBoxComponent } from './pages/shared/copy-dialog-box/copy-dialog-box.component';
 
 @NgModule({
   declarations: [
@@ -140,6 +143,8 @@ import { SettingsComponent } from './pages/admin/settings/settings/settings.comp
     AddStudyPlanElectiveDialogueComponent,
     HomeComponent,
     SettingsComponent,
+    ExchangeDialogBoxComponent,
+    CopyDialogBoxComponent,
   ],
 
   imports: [
@@ -149,6 +154,7 @@ import { SettingsComponent } from './pages/admin/settings/settings/settings.comp
     RouterModule,
     HttpClientModule,
     NgbModule,
+    FormsModule,
     ReactiveFormsModule,
 
     //Material Components
@@ -175,6 +181,7 @@ import { SettingsComponent } from './pages/admin/settings/settings/settings.comp
     MatRadioModule,
     MatSnackBarModule,
     MatButtonToggleModule,
+    MatStepperModule,
 
     // nebular
     NbThemeModule.forRoot(),

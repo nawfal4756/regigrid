@@ -6,17 +6,37 @@
       <mat-label>Search</mat-label>
       <input matInput (keyup)="applyFilter($event)" placeholder="Eg: " #input>
     </mat-form-field> -->
-  <mat-card
-    class="example-card"
-    [ngClass]="{
-      'bg-green': active,
-      'bg-red': !active
-    }"
+  <div
+    style="
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0 2%;
+    "
   >
-    <mat-card-content class="card-content">{{
-      active ? "ACTIVE" : "INACTIVE"
-    }}</mat-card-content>
-  </mat-card>
+    <mat-card
+      class="example-card"
+      [ngClass]="{
+        'bg-green': active,
+        'bg-red': !active
+      }"
+    >
+      <mat-card-content class="card-content">{{
+        active ? "ACTIVE" : "INACTIVE"
+      }}</mat-card-content>
+    </mat-card>
+
+    <button
+      mat-raised-button
+      class="bg-primary"
+      *ngIf="active"
+      (click)="onCourseExchange()"
+    >
+      Exchange Course
+    </button>
+  </div>
 
   <!-- </div> -->
   <!-- <div class="col-2"></div> -->
@@ -77,18 +97,38 @@
           mat-raised-button
           class="bg-primary"
           (click)="onEnroll(element)"
-          *ngIf="!element.registered"
+          *ngIf="!element.registered && active"
         >
           <mat-icon>how_to_reg</mat-icon><span class="">Register</span>
         </button>
-        <button
-          mat-raised-button
-          class="bg-danger"
-          (click)="onDrop(element)"
-          *ngIf="element.registered"
+        <div
+          *ngIf="element.registered && active"
+          style="display: flex; flex-direction: row"
         >
-          <mat-icon>delete_sweep</mat-icon><span class="">Drop</span>
-        </button>
+          <button
+            mat-raised-button
+            class="bg-danger"
+            (click)="onDrop(element)"
+            style="margin-right: 2%"
+          >
+            <mat-icon>delete_sweep</mat-icon><span class="">Drop</span>
+          </button>
+          <button
+            mat-raised-button
+            class="bg-secondary"
+            (click)="onExchange(element)"
+          >
+            <div
+              style="display: flex; flex-direction: row; align-items: center"
+            >
+              <i
+                class="fa-solid fa-arrow-right-arrow-left"
+                style="margin-right: 2%"
+              ></i
+              ><span class="">Exchange</span>
+            </div>
+          </button>
+        </div>
       </div>
     </td>
   </ng-container>

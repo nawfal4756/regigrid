@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CourseExchangeDTO } from 'src/core';
+import { CourseExchangeAddDTO } from 'src/core';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
 import { SemesterRepository } from './semester.repository';
 
@@ -17,10 +17,11 @@ export class CourseExchangeRepository {
   getByUserAndKey(rollNumber: string, key: string) {
     return this.prisma.peerToPeerCourseExchange.findUnique({
       where: { studentTakingRollNumber: rollNumber, key },
+      include: { givingCourse: true, takingCourse: true },
     });
   }
 
-  add(data: CourseExchangeDTO) {
+  add(data: CourseExchangeAddDTO) {
     return this.prisma.peerToPeerCourseExchange.create({
       data,
     });

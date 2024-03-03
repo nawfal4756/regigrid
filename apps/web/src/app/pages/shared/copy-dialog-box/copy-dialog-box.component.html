@@ -1,0 +1,19 @@
+<div>
+  <h3 mat-dialog-title>{{ data.title }}</h3>
+  <mat-dialog-content>
+    <div class="key-box">
+      <span class="key">{{ data.key }}</span>
+      <button class="copy-button" (click)="copyKey()" [disabled]="copied">
+        <i class="fa-regular fa-copy" *ngIf="!copied"></i>
+        <i class="fa-solid fa-copy" *ngIf="copied"></i>
+      </button>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <div style="display: flex; justify-content: flex-end; width: 100%">
+      <button mat-raised-button class="bg-secondary" [mat-dialog-close]>
+        Close
+      </button>
+    </div>
+  </mat-dialog-actions>
+</div>

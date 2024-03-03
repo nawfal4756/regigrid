@@ -13,7 +13,7 @@ import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
 import { CourseService } from './course.service';
-import { CourseEntity, CourseDTO, AdminType } from 'src/core';
+import { CourseEntity, CourseAddDTO, AdminType } from 'src/core';
 
 @Controller('course')
 // @UseGuards(AdminAccessGuard)
@@ -42,14 +42,14 @@ export class CourseController {
 
   @Post('')
   @ApiResponse({ status: 200, type: CourseEntity })
-  async add(@Body() data: CourseDTO) {
+  async add(@Body() data: CourseAddDTO) {
     return new CourseEntity(await this._courseService.add(data));
   }
 
   @Put(':code')
   @ApiParam({ name: 'code', type: String })
   @ApiResponse({ status: 200, type: CourseEntity })
-  async update(@Param('code') code: string, @Body() data: CourseDTO) {
+  async update(@Param('code') code: string, @Body() data: CourseAddDTO) {
     return new CourseEntity(await this._courseService.update(code, data));
   }
 

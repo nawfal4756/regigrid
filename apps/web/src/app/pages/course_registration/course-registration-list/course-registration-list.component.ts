@@ -3,15 +3,17 @@ import { ThemePalette } from '@angular/material/core';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { AdminService } from 'src/app/core/services/api/admin.service';
 import { AdminMappingService } from 'src/app/core/services/mappingService/admin-mapping.service';
-import { RegistrationDialogBoxComponent } from '../registration-dialog-box/registration-dialog-box.component';
 import { MatDialog } from '@angular/material/dialog';
 import { CourseSemester } from 'src/app/core/models';
 import { StudentService } from 'src/app/core/services/api/student.service';
 import { SettingsKey, SettingsValue } from 'src/app/core/types/Settings.type';
 import { UiService } from 'src/app/core/services/ui.service';
 import { NbToastrService } from '@nebular/theme';
+import { RegistrationDialogBoxComponent } from '../registration-dialog-box/registration-dialog-box.component';
+import { ExchangeDialogBoxComponent } from '../exchange-dialog-box/exchange-dialog-box.component';
+import { CopyDialogBoxComponent } from '../../shared/copy-dialog-box/copy-dialog-box.component';
+import { ExchangeDialogType } from 'src/app/core/types/ExchangeDialog.type';
 
 @Component({
   selector: 'app-course-registration-list',
@@ -122,6 +124,41 @@ export class CourseRegistrationListComponent {
     } else {
       this.uiService.showErrorToast(res.message);
     }
+  }
+
+  onExchange(element: CourseSemester) {
+    const dialogRef = this.dialog.open(ExchangeDialogBoxComponent, {
+      data: {
+        type: ExchangeDialogType.GenerateExchange,
+        data: { course: element?.course },
+      },
+    });
+
+    dialogRef.afterClosed().subscribe(async (result) => {
+      if (result) {
+        const res = await this._student.generateKey(
+          element.courseId,
+          result.course,
+          result.student,
+        );
+        if (res) {
+          this.uiService.showSuccessToast('Key Generated');
+          this.dialog.open(CopyDialogBoxComponent, {
+            data: {
+              title: 'Exchange Key',
+              key: res?.key,
+            },
+          });
+        }
+      }
+    });
+  }
+
+  onCourseExchange() {
+    this.dialog.open(ExchangeDialogBoxComponent, {
+      data: { type: ExchangeDialogType.Exchange, data: null },
+      width: '700px',
+    });
   }
 
   openDialog(element: any): void {

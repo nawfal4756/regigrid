@@ -1,0 +1,30 @@
+.key-box {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow-y: scroll;
+  overflow-y: hidden;
+}
+
+.key {
+  flex: 1;
+  font-weight: bold;
+  text-align: center;
+}
+
+.copy-button {
+  position: absolute;
+  border: none;
+  padding: 5px;
+  border-radius: 5px;
+  background-color: #707070;
+  cursor: pointer;
+}
+
+.copy-button:disabled {
+  background-color: #ddd;
+  cursor: default;
+}

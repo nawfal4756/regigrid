@@ -36,6 +36,8 @@ services:
   #   build: .
   #   image: 192.168.100.20:5000/regigrid/application-web:latest
   #   restart: always
+  #   env_file:
+  #     - .env.web.production
   #   ports:
   #     - 8080:80
   #   depends_on:

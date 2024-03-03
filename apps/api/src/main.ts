@@ -7,9 +7,20 @@ import { createClient } from 'redis';
 import * as passport from 'passport';
 import { ConfigService } from '@nestjs/config';
 import { ValidationPipe, ClassSerializerInterceptor } from '@nestjs/common';
+import { createMap } from '@automapper/core';
+import {
+  CourseEntity,
+  CourseExchangeDTO,
+  CourseExchangeEntity,
+  mapper,
+} from './core';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  //mappings
+  createMap(mapper, CourseEntity, CourseEntity);
+  createMap(mapper, CourseExchangeEntity, CourseExchangeDTO);
 
   const configService = app.get(ConfigService);
   const redisClient = createClient({
@@ -26,19 +37,28 @@ async function bootstrap() {
     }),
   );
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
+
+  const cookieOptions = {
+    maxAge: 1000 * 60 * 15,
+    httpOnly: false,
+  };
+  if (configService.get<string>('PRODUCTION') === 'true') {
+    console.log('Production');
+    // (cookieOptions as any) = {
+    //   ...cookieOptions,
+    //   domain: configService.get<string>('COOKIE_DOMAIN'),
+    // };
+  } else {
+    console.log('Development');
+  }
+
   app.use(
     session({
       secret: configService.get<string>('SESSION_SECRET'),
       saveUninitialized: false,
-      resave: false,
-      cookie: {
-        // secure: true,
-        // httpOnly: true,
-        // sameSite: 'strict',
-        domain: configService.get<string>('COOKIE_DOMAIN'),
-        maxAge: 1000 * 60 * 15,
-        httpOnly: false,
-      },
+      resave: true,
+      rolling: true,
+      cookie: cookieOptions,
       store: redisStore,
     }),
   );

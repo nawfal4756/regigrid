@@ -1,0 +1,141 @@
+<div *ngIf="data.type === dialogType.GenerateExchange">
+  <h3 mat-dialog-title>Course Exchange</h3>
+  <mat-dialog-content>
+    <div class="row">
+      <div class="col-sm-12 mb-2">
+        <span>Course Being Exchanged: {{ data?.data?.course?.name }}</span>
+      </div>
+
+      <div class="col-sm-6">
+        <mat-form-field class="w-100">
+          <mat-label>Course to Exchange with</mat-label>
+          <input
+            #courseInput
+            matInput
+            placeholder="Course to Exchange with"
+            [(ngModel)]="courseToExchange"
+            [matAutocomplete]="autoCourse"
+            (input)="filterCourses()"
+            (focus)="filterCourses()"
+          />
+          <mat-autocomplete requireSelection #autoCourse="matAutocomplete">
+            <mat-option
+              *ngFor="let course of filterCoursesList"
+              [value]="course.code"
+            >
+              {{ course.code + " - " + course.name }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-6">
+        <mat-form-field class="w-100">
+          <mat-label>Studnet To Exchange With</mat-label>
+          <input
+            #studentInput
+            matInput
+            placeholder="Studnet To Exchange With"
+            [(ngModel)]="studentToExchange"
+            [matAutocomplete]="autoStudnet"
+            (input)="filterStudents()"
+            (focus)="filterStudents()"
+          />
+          <mat-autocomplete requireSelection #autoStudnet="matAutocomplete">
+            <mat-option
+              *ngFor="let student of filterStudentsList"
+              [value]="student.rollNumber"
+            >
+              {{ student.rollNumber }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-raised-button class="bg-secondary" (click)="dialogRef.close()">
+      Cancel
+    </button>
+    <button
+      mat-raised-button
+      class="bg-primary"
+      [disabled]="!courseToExchange || !studentToExchange"
+      (click)="onSubmit()"
+    >
+      Exchange
+    </button>
+  </mat-dialog-actions>
+</div>
+
+<div *ngIf="data.type === dialogType.Exchange">
+  <h3 mat-dialog-title>Course Exchange</h3>
+  <mat-stepper [linear]="true">
+    <mat-step [completed]="key != ''">
+      <ng-template matStepLabel>Enter Exchange Key</ng-template>
+      <mat-dialog-content>
+        <mat-form-field class="w-100">
+          <mat-label>Exchange Key</mat-label>
+          <input matInput type="text" [(ngModel)]="key" required />
+        </mat-form-field>
+      </mat-dialog-content>
+      <mat-dialog-actions>
+        <div class="d-flex justify-content-between w-100">
+          <button
+            mat-raised-button
+            class="bg-secondary"
+            (click)="dialogRef.close()"
+          >
+            Cancel
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="!key"
+            matStepperNext
+            (click)="onExchange()"
+          >
+            Submit
+          </button>
+        </div>
+      </mat-dialog-actions>
+    </mat-step>
+
+    <mat-step>
+      <mat-dialog-content>
+        <ng-template matStepLabel>Confirmation</ng-template>
+        <div *ngIf="submitted">
+          <div class="d-flex justify-content-center">
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+        </div>
+
+        <div *ngIf="!submitted">
+          <p>Course You are Giving: {{ courseExchange?.takingCourse?.name }}</p>
+          <p>
+            Course You are Exchanging With:
+            {{ courseExchange?.givingCourse?.name }}
+          </p>
+        </div>
+      </mat-dialog-content>
+      <mat-dialog-actions *ngIf="!submitted">
+        <div class="d-flex justify-content-between w-100">
+          <button
+            mat-raised-button
+            class="bg-secondary"
+            (click)="dialogRef.close()"
+          >
+            Cancel
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="onExchangeComplete()"
+          >
+            Confirm
+          </button>
+        </div>
+      </mat-dialog-actions>
+    </mat-step>
+  </mat-stepper>
+</div>
