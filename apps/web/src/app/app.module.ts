@@ -98,6 +98,8 @@ import { HomeComponent } from './pages/home/home.component';
 import { SettingsComponent } from './pages/admin/settings/settings/settings.component';
 import { ExchangeDialogBoxComponent } from './pages/course_registration/exchange-dialog-box/exchange-dialog-box.component';
 import { CopyDialogBoxComponent } from './pages/shared/copy-dialog-box/copy-dialog-box.component';
+import { TimetableGridComponent } from './pages/admin/settings/Timetable/timetable-grid/timetable-grid.component';
+import { TimetableDialogueComponent } from './pages/admin/settings/Timetable/timetable-dialogue/timetable-dialogue.component';
 
 @NgModule({
   declarations: [
@@ -145,6 +147,8 @@ import { CopyDialogBoxComponent } from './pages/shared/copy-dialog-box/copy-dial
     SettingsComponent,
     ExchangeDialogBoxComponent,
     CopyDialogBoxComponent,
+    TimetableGridComponent,
+    TimetableDialogueComponent,
   ],
 
   imports: [

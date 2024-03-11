@@ -107,4 +107,8 @@ export class SideNavComponent {
   StudyPlanClicked() {
     this.router.navigate(['admin/studyPlan']);
   }
+
+  TimetableClicked() {
+    this.router.navigate(['admin/timeTableGrid']);
+  }
 }

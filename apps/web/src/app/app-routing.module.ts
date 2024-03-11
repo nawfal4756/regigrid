@@ -36,6 +36,7 @@ import { pageGuard } from './core/utils/page.guard';
 import { loginGuard } from './core/utils/login.guard';
 import { HomeComponent } from './pages/home/home.component';
 import { SettingsComponent } from './pages/admin/settings/settings/settings.component';
+import { TimetableGridComponent } from './pages/admin/settings/Timetable/timetable-grid/timetable-grid.component';
 
 const routes: Routes = [
   { path: 'login/redirect', component: LoginComponent },
@@ -188,6 +189,12 @@ const routes: Routes = [
   {
     path: 'admin/studyPlan/form',
     component: StudyPlanFormComponent,
+    canActivate: [pageGuard],
+  },
+
+  {
+    path: 'admin/timeTableGrid',
+    component: TimetableGridComponent,
     canActivate: [pageGuard],
   },
 
