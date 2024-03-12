@@ -1,0 +1,19 @@
+<div class="container mt-5">
+<h2 class="mt-4">Timetable Generator</h2>
+<table mat-table [dataSource]="classrooms" class="m-3">
+  <ng-container matColumnDef="classroom">
+    <th mat-header-cell *matHeaderCellDef> Classroom </th>
+    <td mat-cell class="classes_column" *matCellDef="let classroom"> {{ classroom }} </td>
+  </ng-container>
+
+  <ng-container *ngFor="let timeSlot of timeSlots; let i = index" [matColumnDef]="timeSlot">
+    <th mat-header-cell *matHeaderCellDef> {{ timeSlot }} </th>
+    <td mat-cell *matCellDef="let classroom" (click)="openDialog(classroom, timeSlot)" class="hover-class">
+        Schedule Class
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="['classroom'].concat(timeSlots)"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['classroom'].concat(timeSlots);"></tr>
+</table>
+</div>
