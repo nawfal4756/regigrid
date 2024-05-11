@@ -21,6 +21,7 @@ import { StudentSemesterRepository } from './student-semester.repository';
 import { StudentSemesterCoursesRepository } from './student-semester-courses.repository';
 import { SettingsRepository } from './settings.repository';
 import { CourseExchangeRepository } from './course-exchange.repository';
+import { SectionRepository } from './section.repository';
 
 const repositories = [
   AdminRepository,
@@ -36,6 +37,7 @@ const repositories = [
   SemesterRepository,
   SettingsRepository,
   RolesRepository,
+  SectionRepository,
   SlotRepository,
   StudentSemesterCoursesRepository,
   StudentSemesterRepository,

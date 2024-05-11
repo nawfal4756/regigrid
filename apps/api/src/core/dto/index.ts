@@ -15,6 +15,7 @@ export * from './coursetype/CourseType.dto';
 export * from './day/DayDTO.dto';
 export * from './domain/DomainDTO.dto';
 export * from './role/RoleDTO.dto';
+export * from './section/SectionDTO.dto';
 export * from './semester/SemesterDTO.dto';
 export * from './settings/CourseResgistrationSettingsDTO.dto';
 export * from './slot/SlotDTO.dto';
