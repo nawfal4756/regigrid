@@ -15,7 +15,6 @@ model Batch {
   id        Int         @id @default(autoincrement())
   name      String
   students  Student[]
-  sections  Section[]
   studyPlan StudyPlan[]
   createdAt DateTime    @default(now())
   updatedAt DateTime?   @updatedAt
@@ -48,7 +47,6 @@ model City {
 model Domain {
   shortForm String           @id
   name      String
-  sections  Section[]
   students  Student[]
   studyPlan StudyPlan[]
   courses   CourseSemester[]
@@ -133,13 +131,13 @@ model Semester {
   name           String
   active         Boolean
   students       StudentSemester[]
-  sections       Section[]
   courseSemester CourseSemester[]
   createdAt      DateTime          @default(now())
   updatedAt      DateTime?         @updatedAt
 }
 
 model CourseSemester {
+  id         Int       @id @default(autoincrement())
   courseId   String
   course     Course    @relation(fields: [courseId], references: [code])
   semesterId Int
@@ -148,10 +146,11 @@ model CourseSemester {
   campus     Campus    @relation(fields: [campusId], references: [id])
   domainId   String
   domain     Domain    @relation(fields: [domainId], references: [shortForm])
+  sections   Section[]
   createdAt  DateTime  @default(now())
   updatedAt  DateTime? @updatedAt
 
-  @@id([courseId, semesterId, campusId])
+  @@unique([courseId, semesterId, campusId, domainId])
 }
 
 model StudyPlan {
@@ -256,6 +255,8 @@ model StudentSemesterCourses {
   studentSemester   StudentSemester     @relation(fields: [studentSemesterId], references: [id])
   courseCode        String
   course            Course              @relation(fields: [courseCode], references: [code])
+  sectionId         Int
+  section           Section             @relation(fields: [sectionId], references: [id], onDelete: Restrict)
   grade             String              @default("I")
   gpa               Float               @default(0)
   studentAttendance StudentAttendance[]
@@ -266,18 +267,16 @@ model StudentSemesterCourses {
 }
 
 model Section {
-  id                 Int                 @id @default(autoincrement())
+  id                 Int                      @id @default(autoincrement())
   name               String
-  batch              Batch               @relation(fields: [batchId], references: [id])
-  batchId            Int
-  domain             Domain              @relation(fields: [domainShortForm], references: [shortForm])
-  domainShortForm    String
-  semester           Semester            @relation(fields: [semesterId], references: [id])
-  semesterId         Int
-  strength           Int                 @default(0)
+  courseSemesterId   Int
+  courseSemester     CourseSemester           @relation(fields: [courseSemesterId], references: [id], onDelete: Cascade)
+  strength           Int                      @default(0)
+  availableSeats     Int                      @default(0)
+  students           StudentSemesterCourses[]
   teacherAssignments TeacherAssignment[]
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime?           @updatedAt
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime?                @updatedAt
 }
 
 model TeacherAssignment {

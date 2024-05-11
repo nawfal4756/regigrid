@@ -33,6 +33,8 @@ import { StudyPlanElectiveController } from './study-plan-elective/study-plan-el
 import { StudyPlanElectiveService } from './study-plan-elective/study-plan-elective.service';
 import { SettingsService } from './settings/settings.service';
 import { SettingsController } from './settings/settings.controller';
+import { SectionService } from './section/section.service';
+import { SectionController } from './section/section.controller';
 
 @Module({
   providers: [
@@ -53,6 +55,7 @@ import { SettingsController } from './settings/settings.controller';
     StudyPlanCourseService,
     CourseTypeService,
     StudyPlanElectiveService,
+    SectionService,
   ],
   controllers: [
     RolesController,
@@ -72,6 +75,7 @@ import { SettingsController } from './settings/settings.controller';
     StudyPlanCourseController,
     CourseTypeController,
     StudyPlanElectiveController,
+    SectionController,
   ],
   exports: [SettingsService],
 })

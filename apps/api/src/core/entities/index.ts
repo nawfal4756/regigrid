@@ -10,6 +10,7 @@ export * from './CourseType.entity';
 export * from './Day.entity';
 export * from './Domain.entity';
 export * from './Role.entity';
+export * from './Section.entity';
 export * from './Semester.entity';
 export * from './Slot.entity';
 export * from './Student.entity';
