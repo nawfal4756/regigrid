@@ -44,7 +44,7 @@ export class CourseExchangeRepository {
           },
         },
         include: {
-          studentSemesterCourses: true,
+          studentSemesterCourses: { include: { section: true } },
         },
       });
       const takingStudentCourses = await tx.studentSemester.findUnique({
@@ -55,7 +55,7 @@ export class CourseExchangeRepository {
           },
         },
         include: {
-          studentSemesterCourses: true,
+          studentSemesterCourses: { include: { section: true } },
         },
       });
 
@@ -82,6 +82,7 @@ export class CourseExchangeRepository {
         data: {
           studentSemesterId: givingStudentCourses.id,
           courseCode: exchange.takingCourseCode,
+          sectionId: givingStudentCourse.sectionId,
         },
       });
 
@@ -89,6 +90,7 @@ export class CourseExchangeRepository {
         data: {
           studentSemesterId: takingStudentCourses.id,
           courseCode: exchange.givingCourseCode,
+          sectionId: takingStudentCourse.sectionId,
         },
       });
 

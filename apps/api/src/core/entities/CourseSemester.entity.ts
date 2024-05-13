@@ -8,6 +8,9 @@ import { CourseSemester } from '@prisma/client';
 
 export class CourseSemesterEntity implements CourseSemester {
   @ApiProperty()
+  id: number = null;
+
+  @ApiProperty()
   courseId: string = null;
 
   @ApiProperty()

@@ -5,11 +5,12 @@ import { PrismaService } from 'src/utils/prisma/prisma.service';
 export class StudentSemesterCoursesRepository {
   constructor(private prisma: PrismaService) {}
 
-  add(studentSemesterId: number, courseCode: string) {
+  add(studentSemesterId: number, courseCode: string, sectionId) {
     return this.prisma.studentSemesterCourses.create({
       data: {
         studentSemesterId,
         courseCode,
+        sectionId,
       },
     });
   }
