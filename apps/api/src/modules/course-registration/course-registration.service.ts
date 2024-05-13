@@ -48,17 +48,29 @@ export class CourseRegistrationService {
         (c) => c.courseCode === course.courseId,
       );
 
+      if (
+        !course.sections.some(
+          (section) => section.availableSeats > section.strength,
+        )
+      ) {
+        (course as any).available = false;
+        return true;
+      }
+
       if (!studentCourse) {
+        (course as any).available = true;
         (course as any).registered = false;
         return true;
       }
 
       if (studentCourse.grade === 'F' || studentCourse.grade === 'W') {
+        (course as any).available = true;
         (course as any).registered = false;
         return true;
       }
 
       if (studentCourse.grade === 'I') {
+        (course as any).available = true;
         (course as any).registered = true;
         return true;
       }
@@ -92,22 +104,31 @@ export class CourseRegistrationService {
 
     let message = null;
     let success = false;
+    const mainCourse = coursesList.find((c) => c.courseId === courseCode);
     try {
-      if (coursesList.find((c) => c.courseId === courseCode) != undefined) {
+      if (mainCourse != undefined) {
         const course = studentCourses.find((c) => c.courseCode === courseCode);
-        if (course?.grade != 'I') {
-          const res = await this._studentSemesterCoursesRepo.add(
-            studentSemester.id,
-            courseCode,
-          );
-          if (res) {
-            success = true;
-            message = 'Registered Successfully';
-          } else {
-            message = 'Failed to register';
-          }
+        const section = mainCourse.sections.find(
+          (x) => x.availableSeats > x.strength,
+        );
+        if (section === undefined) {
+          message = 'No available seats';
         } else {
-          message = 'You have already registered for this course';
+          if (course?.grade != 'I') {
+            const res = await this._studentSemesterCoursesRepo.add(
+              studentSemester.id,
+              courseCode,
+              section.id,
+            );
+            if (res) {
+              success = true;
+              message = 'Registered Successfully';
+            } else {
+              message = 'Failed to register';
+            }
+          } else {
+            message = 'You have already registered for this course';
+          }
         }
       }
     } catch (e) {
@@ -160,7 +181,10 @@ export class CourseRegistrationService {
     const studentSemester =
       await this._studentSemesterRepo.getByStudentId(rollNumber);
 
-    const studentCourses = [];
+    const studentCourses: {
+      courseCode: string;
+      grade: string;
+    }[] = [];
     studentSemester?.forEach((semester) => {
       semester?.studentSemesterCourses?.forEach((course) => {
         studentCourses.push({

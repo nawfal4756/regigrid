@@ -18,6 +18,7 @@ export class CourseSemesterRepository {
         campusId: data.campusId,
         semesterId: data.semesterId,
         domainId: data.domainId,
+        sections: { some: {} },
       },
       include: {
         course: {
@@ -30,6 +31,7 @@ export class CourseSemesterRepository {
         },
         semester: true,
         campus: true,
+        sections: true,
       },
     });
   }
@@ -39,14 +41,15 @@ export class CourseSemesterRepository {
   }
 
   delete(data: CourseSemesterDTO) {
-    const { courseId, semesterId, campusId } = data;
+    const { courseId, semesterId, campusId, domainId } = data;
 
     return this.prisma.courseSemester.delete({
       where: {
-        courseId_semesterId_campusId: {
+        courseId_semesterId_campusId_domainId: {
           courseId,
           semesterId,
           campusId,
+          domainId,
         },
       },
     });
