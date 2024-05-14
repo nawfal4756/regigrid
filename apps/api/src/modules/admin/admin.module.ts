@@ -35,8 +35,19 @@ import { SettingsService } from './settings/settings.service';
 import { SettingsController } from './settings/settings.controller';
 import { SectionService } from './section/section.service';
 import { SectionController } from './section/section.controller';
+import { ScheduledClassController } from './scheduled-class/scheduled-class.controller';
+import { ScheduledClassService } from './scheduled-class/scheduled-class.service';
+import { SectionsClashService } from './sections-clash/sections-clash.service';
+import { BullModule } from '@nestjs/bull';
+import { QueueProcessor } from 'src/core';
 
 @Module({
+  imports: [
+    BullModule.registerQueue({
+      configKey: 'queue',
+      name: QueueProcessor.ClashCalculationQueue,
+    }),
+  ],
   providers: [
     RolesService,
     AdminService,
@@ -56,6 +67,8 @@ import { SectionController } from './section/section.controller';
     CourseTypeService,
     StudyPlanElectiveService,
     SectionService,
+    ScheduledClassService,
+    SectionsClashService,
   ],
   controllers: [
     RolesController,
@@ -76,6 +89,7 @@ import { SectionController } from './section/section.controller';
     CourseTypeController,
     StudyPlanElectiveController,
     SectionController,
+    ScheduledClassController,
   ],
   exports: [SettingsService],
 })

@@ -11,6 +11,7 @@ export * from './courseexchange/CourseExchangeRecieveDTO.dto';
 export * from './courseregistration/CourseRegisterationDTO.dto';
 export * from './courseregistration/CourseSemesterDTO.dto';
 export * from './courseregistration/CourseSemesterAddDTO.dto';
+export * from './courseregistration/SectionsClashDTO.dto';
 export * from './coursetype/CourseType.dto';
 export * from './day/DayDTO.dto';
 export * from './domain/DomainDTO.dto';

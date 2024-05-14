@@ -22,6 +22,9 @@ import { StudentSemesterCoursesRepository } from './student-semester-courses.rep
 import { SettingsRepository } from './settings.repository';
 import { CourseExchangeRepository } from './course-exchange.repository';
 import { SectionRepository } from './section.repository';
+import { ScheduledClassRepository } from './scheduled-class.repository';
+import { SectionsClashRepository } from './sections-clash.repository';
+import { TimetableViewRepository } from './timetable-view.repository';
 
 const repositories = [
   AdminRepository,
@@ -37,7 +40,9 @@ const repositories = [
   SemesterRepository,
   SettingsRepository,
   RolesRepository,
+  ScheduledClassRepository,
   SectionRepository,
+  SectionsClashRepository,
   SlotRepository,
   StudentSemesterCoursesRepository,
   StudentSemesterRepository,
@@ -46,6 +51,7 @@ const repositories = [
   StudyPlanCourseRepository,
   StudyPlanElectiveRepository,
   TeacherRepository,
+  TimetableViewRepository,
   VenueRepository,
 ];
 
