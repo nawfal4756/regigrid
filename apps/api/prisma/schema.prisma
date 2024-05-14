@@ -86,7 +86,6 @@ model Course {
   courseSemester         CourseSemester[]
   coursesPreReq          CoursePreRequisite[]       @relation(name: "coursesPreReq")
   preReqForCourses       CoursePreRequisite[]       @relation(name: "preReqForCourses")
-  teacherAssignments     TeacherAssignment[]
   ptpGivingCourses       PeerToPeerCourseExchange[] @relation(name: "givingCourse")
   ptpTakingCourses       PeerToPeerCourseExchange[] @relation(name: "takingCourse")
   courses                StudyPlanCourse[]
@@ -221,15 +220,15 @@ model Admin {
 }
 
 model Teacher {
-  email              String              @id
-  name               String
-  profilePicture     String?
-  teacherRoom        String
-  campus             Campus?             @relation(fields: [campusId], references: [id])
-  campusId           Int?
-  teacherAssignments TeacherAssignment[]
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime?           @updatedAt
+  email          String    @id
+  name           String
+  profilePicture String?
+  teacherRoom    String
+  campus         Campus?   @relation(fields: [campusId], references: [id])
+  campusId       Int?
+  sections       Section[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime? @updatedAt
 }
 
 model StudentSemester {
@@ -267,41 +266,32 @@ model StudentSemesterCourses {
 }
 
 model Section {
-  id                 Int                      @id @default(autoincrement())
-  name               String
-  courseSemesterId   Int
-  courseSemester     CourseSemester           @relation(fields: [courseSemesterId], references: [id], onDelete: Cascade)
-  strength           Int                      @default(0)
-  availableSeats     Int                      @default(0)
-  students           StudentSemesterCourses[]
-  teacherAssignments TeacherAssignment[]
-  createdAt          DateTime                 @default(now())
-  updatedAt          DateTime?                @updatedAt
-}
-
-model TeacherAssignment {
-  id               Int              @id @default(autoincrement())
-  teacherId        String
-  sectionId        Int
-  courseCode       String
-  teacher          Teacher          @relation(fields: [teacherId], references: [email])
-  section          Section          @relation(fields: [sectionId], references: [id])
-  course           Course           @relation(fields: [courseCode], references: [code])
-  attendance       Attendance[]
+  id               Int                      @id @default(autoincrement())
+  name             String
+  courseSemesterId Int
+  courseSemester   CourseSemester           @relation(fields: [courseSemesterId], references: [id], onDelete: Cascade)
+  teacherEmail     String
+  teacher          Teacher                  @relation(fields: [teacherEmail], references: [email])
+  strength         Int                      @default(0)
+  availableSeats   Int                      @default(0)
+  students         StudentSemesterCourses[]
   scheduledClasses ScheduledClass[]
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime?        @updatedAt
+  attendance       Attendance[]
+  sectionsClash1   SectionsClash[]          @relation(name: "section1")
+  sectionsClash2   SectionsClash[]          @relation(name: "section2")
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime?                @updatedAt
 }
 
 model Attendance {
-  id                  Int                 @id @default(autoincrement())
-  date                DateTime
-  hours               Int                 @default(1)
-  teacherAssignmentId Int
-  teacherAssignment   TeacherAssignment   @relation(fields: [teacherAssignmentId], references: [id])
-  studentAttendance   StudentAttendance[]
-  createdAt           DateTime            @default(now())
-  updatedAt           DateTime?           @updatedAt
+  id                Int                 @id @default(autoincrement())
+  date              DateTime
+  hours             Int                 @default(1)
+  sectionId         Int
+  section           Section             @relation(fields: [sectionId], references: [id])
+  studentAttendance StudentAttendance[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime?           @updatedAt
 }
 
 model StudentAttendance {
@@ -353,20 +343,20 @@ model Venue {
 }
 
 model ScheduledClass {
-  id                  Int               @unique @default(autoincrement())
-  type                ClassType
-  slotId              Int
-  slot                Slot              @relation(fields: [slotId], references: [id])
-  teacherAssignmentId Int
-  teacherAssignment   TeacherAssignment @relation(fields: [teacherAssignmentId], references: [id])
-  venueId             Int
-  venue               Venue             @relation(fields: [venueId], references: [id])
-  makeupClass         MakeupClass[]
-  cancelClass         CancelClass[]
-  createdAt           DateTime          @default(now())
-  updatedAt           DateTime?         @updatedAt
+  id          Int           @unique @default(autoincrement())
+  type        ClassType
+  slotId      Int
+  slot        Slot          @relation(fields: [slotId], references: [id])
+  venueId     Int
+  venue       Venue         @relation(fields: [venueId], references: [id])
+  sectionId   Int
+  section     Section       @relation(fields: [sectionId], references: [id])
+  makeupClass MakeupClass[]
+  cancelClass CancelClass[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime?     @updatedAt
 
-  @@id([id, slotId, teacherAssignmentId, venueId])
+  @@id([id, slotId, sectionId, venueId])
 }
 
 model MakeupClass {
@@ -402,6 +392,18 @@ model PeerToPeerCourseExchange {
   exchangeStatus          Boolean   @default(false)
   createdAt               DateTime  @default(now())
   updatedAt               DateTime? @updatedAt
+}
+
+model SectionsClash {
+  sectionId1 Int
+  sectionId2 Int
+  section1   Section   @relation(name: "section1", fields: [sectionId1], references: [id])
+  section2   Section   @relation(name: "section2", fields: [sectionId2], references: [id])
+  isClash    Boolean
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime? @updatedAt
+
+  @@id([sectionId1, sectionId2])
 }
 
 model Settings {

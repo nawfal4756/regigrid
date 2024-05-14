@@ -1,6 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Section } from '@prisma/client';
 import { Exclude } from 'class-transformer';
+import { CourseSemesterEntity } from './CourseSemester.entity';
+import { TeacherEntity } from './Teacher.entity';
 
 export class SectionEntity implements Section {
   @ApiProperty()
@@ -11,6 +13,15 @@ export class SectionEntity implements Section {
 
   @ApiProperty()
   courseSemesterId: number = null;
+
+  @ApiProperty()
+  courseSemester: CourseSemesterEntity = null;
+
+  @ApiProperty()
+  teacherEmail: string;
+
+  @ApiProperty()
+  teacher: TeacherEntity = null;
 
   @ApiProperty()
   strength: number = null;

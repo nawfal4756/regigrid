@@ -13,6 +13,11 @@ export class SectionDTO {
   courseSemesterId: number = null;
 
   @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  teacherEmail: string;
+
+  @ApiProperty()
   @IsNumber()
   @IsNotEmpty()
   strength: number = null;
