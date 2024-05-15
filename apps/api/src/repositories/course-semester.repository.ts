@@ -11,8 +11,39 @@ export class CourseSemesterRepository {
   ) {}
 
   async getAll(data: CourseSemesterDTO) {
-    const semester = await this._semesterRepo.getActiveSemester();
-    data.semesterId = semester.id;
+    return this.prisma.courseSemester.findMany({
+      where: {
+        campusId: data.campusId,
+        semesterId: data.semesterId,
+        domainId: data.domainId,
+      },
+      include: {
+        course: {
+          include: {
+            courseCourseType: {
+              include: { courseType: true },
+            },
+            coursesPreReq: true,
+          },
+        },
+        semester: true,
+        campus: true,
+        sections: true,
+      },
+    });
+  }
+
+  getBySemesterId(semesterId: number) {
+    return this.prisma.courseSemester.findMany({
+      where: { semesterId },
+      include: {
+        course: true,
+        domain: true,
+      },
+    });
+  }
+
+  async getAllWithSections(data: CourseSemesterDTO) {
     return this.prisma.courseSemester.findMany({
       where: {
         campusId: data.campusId,

@@ -1,6 +1,6 @@
 import { Controller, Get, Param, NotFoundException } from '@nestjs/common';
 import { StudentService } from './student.service';
-import { ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { StudentEntity } from 'src/core';
 
 @Controller('student')
@@ -23,5 +23,17 @@ export class StudentController {
       throw new NotFoundException();
     }
     return new StudentEntity(user);
+  }
+
+  @Get('email/:email')
+  @ApiParam({ name: 'email', type: String })
+  @ApiResponse({ status: 200, description: 'Record Found' })
+  @ApiResponse({ status: 404, description: 'Record not found' })
+  async getInfoByEmail(@Param('email') email: string) {
+    const user = await this.studentService.getInfoByEmail(email);
+    if (user === null) {
+      throw new NotFoundException();
+    }
+    return user;
   }
 }

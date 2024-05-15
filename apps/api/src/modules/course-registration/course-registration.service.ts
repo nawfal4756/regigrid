@@ -24,7 +24,8 @@ export class CourseRegistrationService {
     courseSemesterDto.campusId = campusId;
     courseSemesterDto.domainId = domainShortForm;
 
-    const courses = await this._courseSemesterRepo.getAll(courseSemesterDto);
+    const courses =
+      await this._courseSemesterRepo.getAllWithSections(courseSemesterDto);
 
     if (!courses.length) throw new Error('No courses found');
 

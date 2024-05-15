@@ -24,6 +24,11 @@ export class CourseSemesterService {
     return await this._courseSemesterRepo.getAll(courseRegistration);
   }
 
+  async getBySemesterId() {
+    const sesmester = await this._semesterRepo.getActiveSemester();
+    return await this._courseSemesterRepo.getBySemesterId(sesmester.id);
+  }
+
   async add(data: CourseSemesterAddDTO, user: Admin) {
     const courseRegistration = new CourseSemesterDTO();
     const semester = await this._semesterRepo.getActiveSemester();
