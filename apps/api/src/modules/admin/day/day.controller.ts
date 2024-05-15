@@ -9,18 +9,22 @@ import {
   Body,
   ParseIntPipe,
   NotFoundException,
+  Req,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
 import { DayService } from './day.service';
-import { DayDTO, DayEntity, AdminType } from 'src/core';
+import { DayDTO, DayEntity, AdminType, UserDTO } from 'src/core';
+import { Request } from 'express';
+import { Admin } from '@prisma/client';
 
 @Controller('day')
-// @UseGuards(AdminAccessGuard)
-// @AdminAccess([AdminType.AdminRights])
+@UseGuards(AdminAccessGuard)
+@AdminAccess([AdminType.AdminRights])
 @ApiTags('Day')
-// @ApiOAuth2(['email', 'profile'])
+@ApiOAuth2(['email', 'profile'])
 export class DayController {
   constructor(private _dayService: DayService) {}
 
@@ -36,8 +40,12 @@ export class DayController {
 
   @Get('')
   @ApiResponse({ status: 200, type: [DayEntity] })
-  async getAll() {
-    const res = await this._dayService.getAll();
+  async getAll(@Req() req: Request) {
+    if (!req.user) {
+      throw new UnauthorizedException();
+    }
+    const user = req.user as UserDTO<Admin>;
+    const res = await this._dayService.getAll(user.user.campusId);
     return res.map((batch) => new DayEntity(batch));
   }
 

@@ -560,6 +560,16 @@ export class AdminService {
     }
     return null;
   }
+
+  async getVenueByCampusId(): Promise<any> {
+    return this._http
+      .get(this.envService.apiBaseUrl + `/api/admin/venue/campus`, {
+        withCredentials: true,
+      })
+      .pipe()
+      .toPromise();
+  }
+
   async addVenue(
     name: string,
     building: string,
@@ -690,10 +700,19 @@ export class AdminService {
       .toPromise();
   }
 
+  async getSlotByDayId(dayId: number): Promise<any> {
+    return this._http
+      .get(this.envService.apiBaseUrl + '/api/admin/slot/campus/day/' + dayId, {
+        withCredentials: true,
+      })
+      .pipe()
+      .toPromise();
+  }
+
   async addSlot(
     name: string,
-    startTime: Date,
-    endTime: Date,
+    startTime: string,
+    endTime: string,
     campusId: number,
     dayId: number,
   ): Promise<any> {
@@ -703,8 +722,9 @@ export class AdminService {
       startTime: startTime ? startTime : null,
       endTime: endTime ? endTime : null,
       campusId: campusId ? campusId : null,
-      dayid: dayId ? dayId : null,
+      dayId: dayId ? dayId : null,
     };
+    console.log('Add Slot Body', body);
     return this._http
       .post(this.envService.apiBaseUrl + '/api/admin/slot', body, {
         withCredentials: true,

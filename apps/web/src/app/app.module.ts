@@ -31,6 +31,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatCardModule } from '@angular/material/card';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatTabsModule } from '@angular/material/tabs';
 
 // ng components
 import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
@@ -100,6 +101,7 @@ import { ExchangeDialogBoxComponent } from './pages/course_registration/exchange
 import { CopyDialogBoxComponent } from './pages/shared/copy-dialog-box/copy-dialog-box.component';
 import { TimetableGridComponent } from './pages/admin/settings/Timetable/timetable-grid/timetable-grid.component';
 import { TimetableDialogueComponent } from './pages/admin/settings/Timetable/timetable-dialogue/timetable-dialogue.component';
+import { TimetableHomeComponent } from './pages/admin/settings/Timetable/timetable-home/timetable-home.component';
 
 @NgModule({
   declarations: [
@@ -149,6 +151,7 @@ import { TimetableDialogueComponent } from './pages/admin/settings/Timetable/tim
     CopyDialogBoxComponent,
     TimetableGridComponent,
     TimetableDialogueComponent,
+    TimetableHomeComponent,
   ],
 
   imports: [
@@ -186,6 +189,7 @@ import { TimetableDialogueComponent } from './pages/admin/settings/Timetable/tim
     MatSnackBarModule,
     MatButtonToggleModule,
     MatStepperModule,
+    MatTabsModule,
 
     // nebular
     NbThemeModule.forRoot(),

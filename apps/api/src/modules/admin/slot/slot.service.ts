@@ -14,6 +14,10 @@ export class SlotService {
     return this._slotRepo.getAll();
   }
 
+  async getByCampusIdAndDayId(campusId: number, dayId: number) {
+    return this._slotRepo.getByCampusIdAndDayId(campusId, dayId);
+  }
+
   async add(data: SlotDTO) {
     return this._slotRepo.add(data);
   }

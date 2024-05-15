@@ -109,6 +109,6 @@ export class SideNavComponent {
   }
 
   TimetableClicked() {
-    this.router.navigate(['admin/timeTableGrid']);
+    this.router.navigate(['admin/timetablegrid']);
   }
 }
