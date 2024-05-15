@@ -1,0 +1,10 @@
+<div class="container mt-5">
+  <h2 class="mt-4">Timetable Generator</h2>
+  <mat-tab-group dynamicHeight>
+    <mat-tab *ngFor="let day of daysList" [label]="day.name">
+      <ng-template matTabContent>
+        <app-timetable-grid [day]="day"></app-timetable-grid>
+      </ng-template>
+    </mat-tab>
+  </mat-tab-group>
+</div>

@@ -9,18 +9,22 @@ import {
   Body,
   ParseIntPipe,
   NotFoundException,
+  Req,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOAuth2, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
 import { SlotService } from './slot.service';
-import { SlotDTO, SlotEntity, AdminType } from 'src/core';
+import { SlotDTO, SlotEntity, AdminType, UserDTO } from 'src/core';
+import { Request } from 'express';
+import { Admin } from '@prisma/client';
 
 @Controller('slot')
-// @UseGuards(AdminAccessGuard)
-// @AdminAccess([AdminType.AdminRights])
+@UseGuards(AdminAccessGuard)
+@AdminAccess([AdminType.AdminRights])
 @ApiTags('Slot')
-// @ApiOAuth2(['email', 'profile'])
+@ApiOAuth2(['email', 'profile'])
 export class SlotController {
   constructor(private _slotService: SlotService) {}
 
@@ -38,6 +42,25 @@ export class SlotController {
   @ApiResponse({ status: 200, type: [SlotEntity] })
   async getAll() {
     const res = await this._slotService.getAll();
+    return res.map((batch) => new SlotEntity(batch));
+  }
+
+  @Get('campus/day/:dayId')
+  @ApiParam({ name: 'dayId', type: Number })
+  @ApiResponse({ status: 200, type: [SlotEntity] })
+  @ApiResponse({ status: 404, description: 'Slots not found' })
+  async getByCampusIdAndDayId(
+    @Req() req: Request,
+    @Param('dayId', ParseIntPipe) dayId: number,
+  ) {
+    if (!req.user) {
+      throw new UnauthorizedException();
+    }
+    const user = req.user as UserDTO<Admin>;
+    const res = await this._slotService.getByCampusIdAndDayId(
+      user.user.campusId,
+      dayId,
+    );
     return res.map((batch) => new SlotEntity(batch));
   }
 

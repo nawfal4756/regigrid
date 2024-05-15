@@ -36,7 +36,7 @@ import { pageGuard } from './core/utils/page.guard';
 import { loginGuard } from './core/utils/login.guard';
 import { HomeComponent } from './pages/home/home.component';
 import { SettingsComponent } from './pages/admin/settings/settings/settings.component';
-import { TimetableGridComponent } from './pages/admin/settings/Timetable/timetable-grid/timetable-grid.component';
+import { TimetableHomeComponent } from './pages/admin/settings/Timetable/timetable-home/timetable-home.component';
 import { SectionListComponent } from './pages/admin/settings/section/section-list/section-list.component';
 import { SectionFormComponent } from './pages/admin/settings/section/section-form/section-form.component';
 
@@ -205,8 +205,8 @@ const routes: Routes = [
   },
 
   {
-    path: 'admin/timeTableGrid',
-    component: TimetableGridComponent,
+    path: 'admin/timetablegrid',
+    component: TimetableHomeComponent,
     canActivate: [pageGuard],
   },
 

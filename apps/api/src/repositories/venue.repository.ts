@@ -15,6 +15,12 @@ export class VenueRepository implements BaseRepo<Venue> {
     });
   }
 
+  getByCampusId(campusId: number) {
+    return this.prisma.venue.findMany({
+      where: { campusId },
+    });
+  }
+
   getAll() {
     return this.prisma.venue.findMany({ include: { campus: true } });
   }
