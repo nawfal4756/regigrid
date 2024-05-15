@@ -52,7 +52,6 @@ export class CourseSemesterController {
   }
 
   @Get('')
-  @ApiParam({ name: 'domainShortForm', type: String })
   @ApiResponse({ status: 200, type: [CourseSemesterEntity] })
   async getAll() {
     const items = await this._courseSemesterService.getBySemesterId();
