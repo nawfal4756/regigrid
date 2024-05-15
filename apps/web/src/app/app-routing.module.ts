@@ -37,6 +37,8 @@ import { loginGuard } from './core/utils/login.guard';
 import { HomeComponent } from './pages/home/home.component';
 import { SettingsComponent } from './pages/admin/settings/settings/settings.component';
 import { TimetableGridComponent } from './pages/admin/settings/Timetable/timetable-grid/timetable-grid.component';
+import { SectionListComponent } from './pages/admin/settings/section/section-list/section-list.component';
+import { SectionFormComponent } from './pages/admin/settings/section/section-form/section-form.component';
 
 const routes: Routes = [
   { path: 'login/redirect', component: LoginComponent },
@@ -52,6 +54,11 @@ const routes: Routes = [
   {
     path: 'admin/campus',
     component: CampusListComponent,
+    canActivate: [pageGuard],
+  },
+  {
+    path: 'admin/section',
+    component: SectionListComponent,
     canActivate: [pageGuard],
   },
   {
@@ -129,6 +136,11 @@ const routes: Routes = [
   {
     path: 'admin/batch/form',
     component: BatchFormComponent,
+    canActivate: [pageGuard],
+  },
+  {
+    path: 'admin/section/form',
+    component: SectionFormComponent,
     canActivate: [pageGuard],
   },
   {

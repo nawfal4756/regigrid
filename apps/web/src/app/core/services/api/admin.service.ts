@@ -1002,6 +1002,18 @@ export class AdminService {
     return null;
   }
 
+  async getCourseSemesters(): Promise<any> {
+      return this._http
+        .get(
+          this.envService.apiBaseUrl +
+            `/api/admin/coursesemester`,
+          { withCredentials: true },
+        )
+        .pipe()
+        .toPromise();
+    return null;
+  }
+
   async deleteCourseSemester(courseCode: string): Promise<any> {
     return this._http
       .delete(
@@ -1135,6 +1147,83 @@ export class AdminService {
       .put(
         this.envService.apiBaseUrl +
           '/api/admin/settings/courseregistrationlist',
+        body,
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
+
+  //section
+  async getSection(): Promise<any> {
+    return this._http
+      .get(
+        this.envService.apiBaseUrl + '/api/admin/section',
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
+
+  async getSectionById(id: number): Promise<any> {
+    return this._http
+      .get(
+        this.envService.apiBaseUrl + `/api/admin/section/${id}`,
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
+
+  async addSection( name: string, courseSemesterId: number, teacherEmail: string, strength: number, availableSeats: number): Promise<any> {
+    let body = {
+      name: name ? name : null,
+      courseSemesterId: courseSemesterId ? courseSemesterId : null,
+      teacherEmail: teacherEmail ? teacherEmail : null,
+      strength: strength ? strength : null,
+      availableSeats: availableSeats ? availableSeats : null,
+    };
+    return this._http
+      .post(
+        this.envService.apiBaseUrl + '/api/admin/section',
+        body,
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
+
+  async deleteSection(id: number): Promise<any> {
+    return this._http
+      .delete(
+        this.envService.apiBaseUrl + `/api/admin/section/${id}`,
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe()
+      .toPromise();
+  }
+
+  async updateSection(id: number, name: string, courseSemesterId: number, teacherEmail: string, strength: number, availableSeats: number): Promise<any> {
+    let body = {
+      name: name ? name : null,
+      courseSemesterId: courseSemesterId ? courseSemesterId : null,
+      teacherEmail: teacherEmail ? teacherEmail : null,
+      strength: strength ? strength : null,
+      availableSeats: availableSeats ? availableSeats : null,
+    };
+    return this._http
+      .put(
+        this.envService.apiBaseUrl + `/api/admin/section/${id}`,
         body,
         {
           withCredentials: true,

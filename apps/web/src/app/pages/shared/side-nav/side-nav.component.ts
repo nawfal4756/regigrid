@@ -64,6 +64,10 @@ export class SideNavComponent {
     this.router.navigate(['admin/semester']);
   }
 
+  SectionClicked() {
+    this.router.navigate(['admin/section']);
+  }
+
   CampusClicked() {
     this.router.navigate(['admin/campus']);
   }
