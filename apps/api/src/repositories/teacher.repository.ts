@@ -16,8 +16,8 @@ export class TeacherRepository implements BaseRepo<Teacher> {
     });
   }
 
-  async getAll() {
-    return this.prisma.teacher.findMany();
+  async getAll(campusId?: number) {
+    return this.prisma.teacher.findMany({ where: { campusId } });
   }
 
   async add(data: TeacherDTO) {
