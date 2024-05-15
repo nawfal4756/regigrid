@@ -38,7 +38,7 @@ export class CourseSemesterController {
   @Get(':domainShortForm')
   @ApiParam({ name: 'domainShortForm', type: String })
   @ApiResponse({ status: 200, type: [CourseSemesterEntity] })
-  async getAll(
+  async getAllByDomain(
     @Req() req: Request,
     @Param('domainShortForm') domainShortForm: string,
   ) {
@@ -47,6 +47,15 @@ export class CourseSemesterController {
       user.user as Admin,
       domainShortForm,
     );
+
+    return items.map((item) => new CourseSemesterEntity(item));
+  }
+
+  @Get('')
+  @ApiParam({ name: 'domainShortForm', type: String })
+  @ApiResponse({ status: 200, type: [CourseSemesterEntity] })
+  async getAll() {
+    const items = await this._courseSemesterService.getBySemesterId();
 
     return items.map((item) => new CourseSemesterEntity(item));
   }
