@@ -23,7 +23,9 @@ export class SectionRepository implements BaseRepo<Section> {
   }
 
   getAll(): Promise<Section[]> {
-    return this.prisma.section.findMany();
+    return this.prisma.section.findMany({
+      include: { courseSemester: true, teacher: true },
+    });
   }
 
   add(data: SectionDTO): Promise<Section> {
