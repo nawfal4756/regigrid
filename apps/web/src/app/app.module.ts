@@ -153,6 +153,9 @@ import { TimetableHomeComponent } from './pages/admin/settings/Timetable/timetab
     CopyDialogBoxComponent,
     TimetableGridComponent,
     TimetableDialogueComponent,
+    SectionListComponent,
+    SectionFormComponent,
+    TimetableHomeComponent,
   ],
 
   imports: [
