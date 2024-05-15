@@ -11,7 +11,7 @@ import { AdminMappingService } from 'src/app/core/services/mappingService/admin-
 @Component({
   selector: 'app-section-form',
   templateUrl: './section-form.component.html',
-  styleUrls: ['./section-form.component.scss']
+  styleUrls: ['./section-form.component.scss'],
 })
 export class SectionFormComponent {
   sectionDetails: any;
@@ -19,7 +19,7 @@ export class SectionFormComponent {
   selectedCourseId: CourseSemester;
   semesterCourseList: CourseSemester[];
   teacherList: Teacher[];
-  filteredCourses: Observable<CourseSemester[]>;
+  filteredCourses: CourseSemester[];
   optionSelect: boolean;
   isEditMode: boolean;
 
@@ -48,12 +48,10 @@ export class SectionFormComponent {
     this.getTeacherList();
   }
 
-  async getSection(id: number)
-  {
-    try{
+  async getSection(id: number) {
+    try {
       const res = await this._admin.getSectionById(id);
-      if(res)
-      {
+      if (res) {
         this.formHeading = 'Edit section record';
         this.sectionDetails = this._mapping.mapSection(res);
         this.isEditMode = true;
@@ -69,9 +67,7 @@ export class SectionFormComponent {
         });
         this.selectCourse.updateValueAndValidity();
       }
-    }
-    catch(error)
-    {
+    } catch (error) {
       console.error('Error fetching section details:', error);
     }
   }
@@ -92,11 +88,13 @@ export class SectionFormComponent {
         this._mapping.mapCourseSemester(item),
       );
       this.semesterCourseList = tempCourseSemester;
-      console.log("Mapped List", this.semesterCourseList)
+      this.filteredCourses = this.semesterCourseList.slice();
+      console.log('Mapped List', this.semesterCourseList);
     }
   }
 
   private _filterCourses(code: string): CourseSemester[] {
+    console.log('Code', code);
     const filterValue = code.toLowerCase();
     return this.semesterCourseList.filter(
       (course) =>
@@ -106,33 +104,26 @@ export class SectionFormComponent {
   }
 
   public filterCourses() {
-    this.filteredCourses = this.selectCourse.controls[
-      'courseId'
-    ].valueChanges.pipe(
-      startWith(''),
-      map((value) =>
-        typeof value === 'string' 
-          ? value
-          : value.courseId || typeof value === 'string'
-          ? value
-          : value.domainId,
-      ),
-      map((courseId) =>
-        courseId ? this._filterCourses(courseId) : this.semesterCourseList.slice(),
-      ),
-    );
+    this.selectCourse.controls['courseId'].valueChanges.subscribe((value) => {
+      console.log('Value', value);
+      this.filteredCourses = value
+        ? this._filterCourses(value)
+        : this.semesterCourseList.slice();
+    });
   }
 
   displayFn(courseSemester: CourseSemester): string {
-    return courseSemester.courseId ? courseSemester.courseId : '';
+    return courseSemester?.courseId
+      ? `${courseSemester?.courseId} - ${courseSemester?.domain.shortForm}`
+      : '';
   }
 
   public optionSelected(event: any) {
-    console.log(event)
-    this.selectedCourseId = event.option.value;
+    console.log(event);
+    this.selectedCourseId = event.option.value.id;
     this.optionSelect = true;
     this.selectCourse.controls['courseId'].setValue(this.selectedCourseId);
-    console.log(this.selectedCourseId);
+    console.log('Select ID', this.selectedCourseId);
   }
 
   async onSubmit() {
