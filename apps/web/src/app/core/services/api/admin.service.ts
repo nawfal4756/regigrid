@@ -931,7 +931,7 @@ export class AdminService {
   //Study Plan Elective
   async getStudyPlanElectives(): Promise<any> {
     return this._http
-      .get('/api/admin/studyplanelective', {
+      .get(this.envService.apiBaseUrl + '/api/admin/studyplanelective', {
         withCredentials: true,
       })
       .pipe()
@@ -941,9 +941,13 @@ export class AdminService {
   async getStudyPlanElective(studyPlanId: number): Promise<any> {
     if (studyPlanId) {
       return this._http
-        .get(`/api/admin/studyplanelective/${studyPlanId}`, {
-          withCredentials: true,
-        })
+        .get(
+          this.envService.apiBaseUrl +
+            `/api/admin/studyplanelective/${studyPlanId}`,
+          {
+            withCredentials: true,
+          },
+        )
         .pipe()
         .toPromise();
     }
