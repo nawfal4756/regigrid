@@ -11,12 +11,14 @@ export class SectionRepository implements BaseRepo<Section> {
   getById(id: number): Promise<Section> {
     return this.prisma.section.findUnique({
       where: { id },
+      include: { teacher: true },
     });
   }
 
   getByCourseSemesterId(courseSemesterId: number): Promise<Section[]> {
     return this.prisma.section.findMany({
       where: { courseSemesterId },
+      include: { teacher: true },
     });
   }
 

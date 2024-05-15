@@ -12,6 +12,7 @@ import { CourseRegistrationModule } from './modules/course-registration/course-r
 import { BullModule } from '@nestjs/bull';
 import { QueuesModule } from './modules/queues/queues.module';
 import { TimetableViewModule } from './modules/timetable-view/timetable-view.module';
+import { TeacherModule } from './modules/teacher/teacher.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { TimetableViewModule } from './modules/timetable-view/timetable-view.mod
     CourseRegistrationModule,
     QueuesModule,
     TimetableViewModule,
+    TeacherModule,
     ConfigModule.forRoot({ isGlobal: true }),
     PassportModule.register({ session: true }),
     RouterModule.register([{ path: 'admin', module: AdminModule }]),
