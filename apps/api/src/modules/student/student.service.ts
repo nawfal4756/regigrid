@@ -12,4 +12,8 @@ export class StudentService {
   async getById(id: string) {
     return await this.studentRepo.getById(id);
   }
+
+  async getInfoByEmail(email: string) {
+    return await this.studentRepo.getInfoByEmail(email);
+  }
 }

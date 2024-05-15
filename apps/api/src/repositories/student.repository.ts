@@ -19,6 +19,26 @@ export class StudentRepository implements BaseRepo<StudentEntity> {
     });
   }
 
+  async getInfoByEmail(email: string) {
+    return this.prisma.student.findUnique({
+      where: {
+        email,
+      },
+      select: {
+        rollNumber: true,
+        name: true,
+        email: true,
+        cgpa: true,
+        _count: { select: { students: true } },
+        students: {
+          include: {
+            _count: { select: { studentSemesterCourses: true } },
+          },
+        },
+      },
+    });
+  }
+
   async getByEmail(email: string) {
     return this.prisma.student.findUnique({
       where: {
