@@ -95,9 +95,13 @@
         </button>
         <button
           mat-raised-button
-          class="bg-primary"
+          [ngClass]="{
+            'bg-primary': element.available,
+            'bg-secondary': !element.available
+          }"
           (click)="onEnroll(element)"
           *ngIf="!element.registered && active"
+          [disabled]="!element.available"
         >
           <mat-icon>how_to_reg</mat-icon><span class="">Register</span>
         </button>

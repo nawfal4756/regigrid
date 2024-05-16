@@ -20,9 +20,11 @@ export class CourseRegistrationService {
   async getCourses(user: Student) {
     const { rollNumber, campusId, domainShortForm, batchId } = user;
 
+    const semester = await this._semesterRepo.getActiveSemester();
     const courseSemesterDto = new CourseSemesterDTO();
     courseSemesterDto.campusId = campusId;
     courseSemesterDto.domainId = domainShortForm;
+    courseSemesterDto.semesterId = semester.id;
 
     const courses =
       await this._courseSemesterRepo.getAllWithSections(courseSemesterDto);
@@ -49,11 +51,7 @@ export class CourseRegistrationService {
         (c) => c.courseCode === course.courseId,
       );
 
-      if (
-        !course.sections.some(
-          (section) => section.availableSeats > section.strength,
-        )
-      ) {
+      if (!course.sections.some((section) => section.availableSeats > 0)) {
         (course as any).available = false;
         return true;
       }
@@ -109,9 +107,7 @@ export class CourseRegistrationService {
     try {
       if (mainCourse != undefined) {
         const course = studentCourses.find((c) => c.courseCode === courseCode);
-        const section = mainCourse.sections.find(
-          (x) => x.availableSeats > x.strength,
-        );
+        const section = mainCourse.sections.find((x) => x.availableSeats > 0);
         if (section === undefined) {
           message = 'No available seats';
         } else {
