@@ -4,4 +4,10 @@ import { TimetableViewRepository } from 'src/repositories/timetable-view.reposit
 @Injectable()
 export class TimetableViewService {
   constructor(private _timetableViewRepo: TimetableViewRepository) {}
+
+  async getStudentTimetableByRollNumber(studentRollNumber: string) {
+    return await this._timetableViewRepo.getStudentTimetableByRollNumber(
+      studentRollNumber,
+    );
+  }
 }
