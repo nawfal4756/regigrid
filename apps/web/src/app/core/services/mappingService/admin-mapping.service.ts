@@ -367,9 +367,7 @@ export class AdminMappingService {
       isCourseSemester.semesterId = resData.semesterId
         ? resData.semesterId
         : null;
-      isCourseSemester.id = resData.id
-        ? resData.id
-        : null;
+      isCourseSemester.id = resData.id ? resData.id : null;
       isCourseSemester.semester = resData.semester
         ? this.mapSemester(resData.semester)
         : null;
@@ -384,6 +382,7 @@ export class AdminMappingService {
       isCourseSemester.registered = resData.registered
         ? resData.registered
         : null;
+      isCourseSemester.available = resData.available;
     }
 
     return isCourseSemester;
@@ -395,9 +394,15 @@ export class AdminMappingService {
 
     if (res) {
       sec.id = resData.id ? resData.id : null;
-      sec.availableSeats = resData.availableSeats ? resData.availableSeats : null;
-      sec.courseSemesterId = resData.courseSemesterId ? resData.courseSemesterId : null;
-      sec.courseSemester = resData.courseSemester ? this.mapCourseSemester(resData.courseSemester) : null;
+      sec.availableSeats = resData.availableSeats
+        ? resData.availableSeats
+        : null;
+      sec.courseSemesterId = resData.courseSemesterId
+        ? resData.courseSemesterId
+        : null;
+      sec.courseSemester = resData.courseSemester
+        ? this.mapCourseSemester(resData.courseSemester)
+        : null;
       sec.name = resData.name ? resData.name : null;
       sec.strength = resData.strength ? resData.strength : null;
       sec.teacherEmail = resData.teacherEmail ? resData.teacherEmail : null;

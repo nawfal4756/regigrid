@@ -14,6 +14,7 @@ export class CourseSemester {
   domainId: string = null;
   domain: Domain = null;
   registered: boolean = null;
+  available: boolean = null;
   createdAt: Date = null;
   updatedAt: Date = null;
 }

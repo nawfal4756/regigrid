@@ -19,5 +19,13 @@
         >Course Registration List Show</nb-toggle
       >
     </div>
+    <div class="col-sm-12 mt-2">
+      <nb-toggle
+        labelPosition="start"
+        [(checked)]="timetableGenerationOpen"
+        (checkedChange)="onTimetableGenerationChange($event)"
+        >Timetable Generation</nb-toggle
+      >
+    </div>
   </div>
 </div>

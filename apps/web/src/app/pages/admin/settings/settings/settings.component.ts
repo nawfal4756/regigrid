@@ -10,6 +10,7 @@ import { SettingsKey } from 'src/app/core/types/Settings.type';
 export class SettingsComponent {
   courseRegistrationOpen: boolean = false;
   courseRegistrationListShow: boolean = false;
+  timetableGenerationOpen: boolean = false;
 
   constructor(private _adminService: AdminService) {}
 
@@ -21,6 +22,11 @@ export class SettingsComponent {
     const res = await this._adminService.getCourseRegistrationStatus();
     this.courseRegistrationOpen = res[SettingsKey.CourseRegistration];
     this.courseRegistrationListShow = res[SettingsKey.CourseRegistrationList];
+  }
+
+  async getTimetableGenerationStatus() {
+    const res = await this._adminService.getTimetableGenerationStatus();
+    this.timetableGenerationOpen = res.value;
   }
 
   async onCourseRegistrationChange(event: boolean) {
@@ -38,6 +44,15 @@ export class SettingsComponent {
     } catch (error) {
       console.error(error);
       this.courseRegistrationListShow = !event;
+    }
+  }
+
+  async onTimetableGenerationChange(event: boolean) {
+    try {
+      await this._adminService.updateTimetableGenerationStatus(event);
+    } catch (error) {
+      console.error(error);
+      this.timetableGenerationOpen = !event;
     }
   }
 }

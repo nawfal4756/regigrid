@@ -1,8 +1,19 @@
-import { Body, Controller, Get, Put, UseGuards } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Put,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBody, ApiOAuth2, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
-import { AdminType, CourseResgistrationSettingsDTO } from 'src/core';
+import {
+  AdminType,
+  CourseResgistrationSettingsDTO,
+  SettingsKey,
+} from 'src/core';
 import { SettingsService } from './settings.service';
 
 @Controller('settings')
@@ -19,6 +30,12 @@ export class SettingsController {
     return this._settingsService.getCourseRegistration();
   }
 
+  @Get('timetablegeneration')
+  @ApiResponse({ status: 200 })
+  async getTimetableGeneration() {
+    return this._settingsService.getById(SettingsKey.TimetableGeneration);
+  }
+
   @Put('courseregistration')
   @ApiResponse({ status: 200 })
   @ApiBody({ type: CourseResgistrationSettingsDTO })
@@ -33,5 +50,18 @@ export class SettingsController {
     @Body() body: CourseResgistrationSettingsDTO,
   ) {
     return this._settingsService.updateCourseRegistrationList(body.value);
+  }
+
+  @Put('timetablegeneration')
+  @ApiResponse({ status: 200 })
+  @ApiBody({ type: CourseResgistrationSettingsDTO })
+  async updateTimetableGeneration(
+    @Body() body: CourseResgistrationSettingsDTO,
+  ) {
+    try {
+      return this._settingsService.updateTimetableGeneration(body.value);
+    } catch (error) {
+      return new BadRequestException(error.message);
+    }
   }
 }
