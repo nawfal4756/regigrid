@@ -2,6 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { ScheduledClassDTO } from 'src/core/dto/scheduledclass/ScheduledClass.dto';
 import { ScheduledClassRepository } from 'src/repositories/scheduled-class.repository';
 import { SectionsClashService } from '../sections-clash/sections-clash.service';
+import { ScheduledClass, SectionsClash } from '@prisma/client';
+import { ScheduledClassEntity } from 'src/core/entities/ScheduledClass.entity';
+import { SectionsClashEntity } from 'src/core';
+
+interface Clash {
+  clash: boolean;
+  message?: string;
+}
 
 @Injectable()
 export class ScheduledClassService {
@@ -37,13 +45,9 @@ export class ScheduledClassService {
       );
 
       for (let index = 0; index < scheduledClasses.length; index++) {
-        if (
-          sections.some(
-            (section) =>
-              section.sectionId2 === scheduledClasses[index].sectionId,
-          )
-        ) {
-          throw new Error('Section has clash with another section');
+        const res: Clash = this.checkClash(scheduledClasses[index], sections);
+        if (res.clash) {
+          throw new Error(res.message);
         }
       }
     }
@@ -58,5 +62,33 @@ export class ScheduledClassService {
     const res = await this.getById(id);
     if (!res) return null;
     return await this._scheduledClassRepo.delete(id);
+  }
+
+  private checkClash(
+    scheduledClasses: ScheduledClass,
+    sections: SectionsClash[],
+  ) {
+    for (let index = 0; index < sections.length; index++) {
+      const element = sections[index];
+
+      if (element.sectionId2 === scheduledClasses.sectionId) {
+        return {
+          clash: true,
+          message: 'Section has clash with another section',
+        };
+      }
+
+      if (
+        (element as SectionsClashEntity).section2.teacher.email ===
+        (scheduledClasses as ScheduledClassEntity).section.teacher.email
+      ) {
+        return {
+          clash: true,
+          message: 'Section has clash with another section of same teacher',
+        };
+      }
+    }
+
+    return { clash: false };
   }
 }

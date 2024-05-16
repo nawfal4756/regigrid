@@ -5,19 +5,33 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 import { ScheduledClassService } from './scheduled-class.service';
-import { ApiBody, ApiParam, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiOAuth2,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { ScheduledClassEntity } from 'src/core/entities/ScheduledClass.entity';
 import { ScheduledClassDTO } from 'src/core/dto/scheduledclass/ScheduledClass.dto';
+import { AdminAccessGuard } from 'src/auth/utils/AdminAccess.guard';
+import { AdminType } from 'src/core';
+import { AdminAccess } from 'src/auth/utils/AdminAccess.decorator';
 
 @Controller('scheduled-class')
+@UseGuards(AdminAccessGuard)
+@AdminAccess([AdminType.AdminRights])
+@ApiTags('Scheduled Class')
+@ApiOAuth2(['email', 'profile'])
 export class ScheduledClassController {
   constructor(private _scheduledClassService: ScheduledClassService) {}
 
   @Get(':campusId/:dayId')
-  @ApiParam({ name: 'Campus ID', type: Number })
-  @ApiParam({ name: 'Day ID', type: Number })
+  @ApiParam({ name: 'campusId', type: Number })
+  @ApiParam({ name: 'dayId', type: Number })
   @ApiResponse({ status: 404, description: 'Scheduled Classes not found' })
   @ApiResponse({ status: 200, type: ScheduledClassEntity })
   async getRoleById(
