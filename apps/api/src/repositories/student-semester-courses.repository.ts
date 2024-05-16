@@ -5,6 +5,20 @@ import { PrismaService } from 'src/utils/prisma/prisma.service';
 export class StudentSemesterCoursesRepository {
   constructor(private prisma: PrismaService) {}
 
+  getByCourseCodeAndStudentSemesterId(
+    courseCode: string,
+    studentSemesterId: number,
+  ) {
+    return this.prisma.studentSemesterCourses.findUnique({
+      where: {
+        studentSemesterId_courseCode: {
+          studentSemesterId,
+          courseCode,
+        },
+      },
+    });
+  }
+
   add(studentSemesterId: number, courseCode: string, sectionId) {
     return this.prisma.studentSemesterCourses.create({
       data: {

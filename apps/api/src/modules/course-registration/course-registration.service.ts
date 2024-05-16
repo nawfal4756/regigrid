@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Prisma, Student, StudentSemester } from '@prisma/client';
 import { CourseSemesterDTO } from 'src/core';
 import { CourseSemesterRepository } from 'src/repositories/course-semester.repository';
+import { SectionRepository } from 'src/repositories/section.repository';
 import { SemesterRepository } from 'src/repositories/semester.repository';
 import { StudentSemesterCoursesRepository } from 'src/repositories/student-semester-courses.repository';
 import { StudentSemesterRepository } from 'src/repositories/student-semester.repository';
@@ -15,6 +16,7 @@ export class CourseRegistrationService {
     private _studentSemesterRepo: StudentSemesterRepository,
     private _semesterRepo: SemesterRepository,
     private _studentSemesterCoursesRepo: StudentSemesterCoursesRepository,
+    private _sectionRepository: SectionRepository,
   ) {}
 
   async getCourses(user: Student) {
@@ -119,6 +121,9 @@ export class CourseRegistrationService {
             );
             if (res) {
               success = true;
+              await this._sectionRepository.decrementAvailableSeatsById(
+                section.id,
+              );
               message = 'Registered Successfully';
             } else {
               message = 'Failed to register';
@@ -151,11 +156,19 @@ export class CourseRegistrationService {
     if (!studentSemester) throw new Error('No student semester found');
 
     try {
+      const course =
+        await this._studentSemesterCoursesRepo.getByCourseCodeAndStudentSemesterId(
+          courseCode,
+          studentSemester.id,
+        );
       const res = await this._studentSemesterCoursesRepo.delete(
         studentSemester.id,
         courseCode,
       );
       if (res) {
+        await this._sectionRepository.incrementAvailableSeatsById(
+          course.sectionId,
+        );
         return { courseCode, success: true, message: 'Dropped Successfully' };
       } else {
         return { courseCode, success: false, message: 'Failed to drop' };

@@ -9,7 +9,7 @@ export class TimetableViewRepository {
     private _semesterRepo: SemesterRepository,
   ) {}
 
-  async getStudentTimetable(studentRollNumber: string) {
+  async getStudentTimetableByRollNumber(studentRollNumber: string) {
     const semester = await this._semesterRepo.getActiveSemester();
     const studentSemester = await this.prisma.studentSemester.findFirst({
       where: {
@@ -20,12 +20,10 @@ export class TimetableViewRepository {
         studentSemesterCourses: {
           include: {
             section: {
-              select: { scheduledClasses: true },
               include: {
                 scheduledClasses: {
-                  select: { slot: true, venue: true },
                   include: {
-                    slot: { select: { day: true }, include: { day: true } },
+                    slot: { include: { day: true } },
                     venue: true,
                   },
                 },
@@ -35,5 +33,6 @@ export class TimetableViewRepository {
         },
       },
     });
+    return studentSemester;
   }
 }

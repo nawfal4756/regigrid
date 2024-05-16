@@ -39,4 +39,18 @@ export class SectionRepository implements BaseRepo<Section> {
   delete(id: number): Promise<Section> {
     return this.prisma.section.delete({ where: { id } });
   }
+
+  incrementAvailableSeatsById(id: number) {
+    return this.prisma.section.update({
+      where: { id },
+      data: { availableSeats: { increment: 1 } },
+    });
+  }
+
+  decrementAvailableSeatsById(id: number) {
+    return this.prisma.section.update({
+      where: { id },
+      data: { availableSeats: { decrement: 1 } },
+    });
+  }
 }
