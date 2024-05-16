@@ -2,7 +2,9 @@ import { ScheduledClass } from '@prisma/client';
 import { BaseRepo } from './BaseRepo';
 import { PrismaService } from 'src/utils/prisma/prisma.service';
 import { ScheduledClassDTO } from 'src/core/dto/scheduledclass/ScheduledClass.dto';
+import { Injectable } from '@nestjs/common';
 
+@Injectable()
 export class ScheduledClassRepository implements BaseRepo<ScheduledClass> {
   constructor(private prisma: PrismaService) {}
 
@@ -17,7 +19,10 @@ export class ScheduledClassRepository implements BaseRepo<ScheduledClass> {
   }
 
   getBySlotId(slotId: number) {
-    return this.prisma.scheduledClass.findMany({ where: { slotId } });
+    return this.prisma.scheduledClass.findMany({
+      where: { slotId },
+      include: { section: { include: { teacher: true } } },
+    });
   }
 
   getAll() {
