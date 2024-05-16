@@ -15,8 +15,11 @@ export class DayRepository implements BaseRepo<Day> {
     });
   }
 
-  getAll() {
-    return this.prisma.day.findMany({ include: { campus: true } });
+  getAll(campusId?: number) {
+    return this.prisma.day.findMany({
+      where: { campusId },
+      include: { campus: true },
+    });
   }
 
   add(data: DayDTO) {

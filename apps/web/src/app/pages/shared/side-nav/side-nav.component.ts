@@ -64,6 +64,10 @@ export class SideNavComponent {
     this.router.navigate(['admin/semester']);
   }
 
+  SectionClicked() {
+    this.router.navigate(['admin/section']);
+  }
+
   CampusClicked() {
     this.router.navigate(['admin/campus']);
   }
@@ -109,6 +113,6 @@ export class SideNavComponent {
   }
 
   TimetableClicked() {
-    this.router.navigate(['admin/timeTableGrid']);
+    this.router.navigate(['admin/timetablegrid']);
   }
 }

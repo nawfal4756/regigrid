@@ -10,6 +10,10 @@ export class VenueService {
     return this._venueRepo.getById(id);
   }
 
+  async getByCampusId(campusId: number) {
+    return this._venueRepo.getByCampusId(campusId);
+  }
+
   async getAll() {
     return this._venueRepo.getAll();
   }

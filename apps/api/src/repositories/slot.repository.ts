@@ -19,6 +19,10 @@ export class SlotRepository implements BaseRepo<Slot> {
     return this.prisma.slot.findMany({ include: { campus: true, day: true } });
   }
 
+  getByCampusIdAndDayId(campusId: number, dayId: number) {
+    return this.prisma.slot.findMany({ where: { campusId, dayId } });
+  }
+
   add(data: SlotDTO) {
     return this.prisma.slot.create({ data });
   }

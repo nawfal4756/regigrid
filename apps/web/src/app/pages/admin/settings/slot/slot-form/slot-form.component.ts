@@ -63,8 +63,8 @@ export class SlotFormComponent {
     console.log(this.Form.value);
     const res = await this._admin.addSlot(
       this.Form.value.name,
-      new Date(this.Form.value.startTime),
-      new Date(this.Form.value.endTime),
+      this.Form.value.startTime,
+      this.Form.value.endTime,
       this.Form.value.campus,
       this.Form.value.day,
     );

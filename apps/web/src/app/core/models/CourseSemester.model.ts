@@ -4,6 +4,7 @@ import { Domain } from './Domain.model';
 import { Semester } from './Semester.model';
 
 export class CourseSemester {
+  id: number = null;
   courseId: string = null;
   course: Course = null;
   semesterId: number = null;

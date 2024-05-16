@@ -1,0 +1,95 @@
+<div class="container mb-5 mt-5">
+    <h2>{{ formHeading }}</h2>
+    <form [formGroup]="selectCourse" 
+    (ngSubmit)="onSubmit()" 
+    class="row mt-5">
+        <div class="row">
+            <mat-form-field class="col-4">
+                <mat-label>Select Course</mat-label>
+                    <input
+                        type="text"
+                        placeholder="Search for a course"
+                        matInput
+                        formControlName="courseId"
+                        [matAutocomplete]="auto" 
+                        [disabled]="isEditMode"/>
+                    <mat-autocomplete
+                        #auto="matAutocomplete"
+                        (optionSelected)="optionSelected($event)">
+                        <mat-option
+                            *ngFor="let course of filteredCourses| async"
+                            [value]="course.id">
+                            {{ course.courseId }} - {{ course.domainId }}
+                        </mat-option>
+                    </mat-autocomplete>
+                </mat-form-field>
+                </div>
+
+                <div *ngIf="optionSelect == true">
+            <div class="row">
+                <mat-form-field class="col-4">
+                    <mat-label>Select Teacher</mat-label>
+                    <mat-select formControlName="teacherEmail" required
+                        [disabled]="isEditMode">
+                        <mat-option *ngFor="let teacher of teacherList"
+                            [value]="teacher.email">{{
+                            teacher.email
+                            }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="row">
+                <mat-form-field class="col-4">
+                    <mat-label>Section Strength</mat-label>
+                    <input
+                        type="number"
+                        [value]="sectionDetails?.strength"
+                        matInput
+                        id="strength"
+                        name="strength"
+                        formControlName="strength"
+                        required />
+                </mat-form-field>
+            </div>
+
+            <div class="row">
+                <mat-form-field class="col-4">
+                    <mat-label>Section Name</mat-label>
+                    <input
+                        type="text"
+                        [value]="sectionDetails?.name"
+                        matInput
+                        id="name"
+                        name="name"
+                        formControlName="sectionName"
+                        required />
+                </mat-form-field>
+            </div>
+
+            <div class="row">
+                <mat-form-field class="col-4">
+                    <mat-label>Available Seats</mat-label>
+                    <input
+                        type="number"
+                        [value]="sectionDetails?.availableSeats"
+                        matInput
+                        id="availableSeats"
+                        name="availableSeats"
+                        formControlName="availableSeats"
+                        required />
+                </mat-form-field>
+            </div>
+
+            <p>
+                <button
+                    mat-raised-button
+                    color="primary"
+                    type="submit"
+                    [disabled]="selectCourse.invalid">
+                    Submit
+                </button>
+            </p>
+        </div>
+        </form>
+    </div>

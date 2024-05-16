@@ -21,6 +21,7 @@ import {
   Venue,
 } from '../../models';
 import { PreRequisite } from '../../models/PreRequisite.model';
+import { Section } from '../../models/Section.model';
 
 @Injectable({
   providedIn: 'root',
@@ -366,6 +367,9 @@ export class AdminMappingService {
       isCourseSemester.semesterId = resData.semesterId
         ? resData.semesterId
         : null;
+      isCourseSemester.id = resData.id
+        ? resData.id
+        : null;
       isCourseSemester.semester = resData.semester
         ? this.mapSemester(resData.semester)
         : null;
@@ -383,5 +387,23 @@ export class AdminMappingService {
     }
 
     return isCourseSemester;
+  }
+
+  mapSection(res: any): Section {
+    const resData = res ? res : null;
+    const sec = new Section();
+
+    if (res) {
+      sec.id = resData.id ? resData.id : null;
+      sec.availableSeats = resData.availableSeats ? resData.availableSeats : null;
+      sec.courseSemesterId = resData.courseSemesterId ? resData.courseSemesterId : null;
+      sec.courseSemester = resData.courseSemester ? this.mapCourseSemester(resData.courseSemester) : null;
+      sec.name = resData.name ? resData.name : null;
+      sec.strength = resData.strength ? resData.strength : null;
+      sec.teacherEmail = resData.teacherEmail ? resData.teacherEmail : null;
+      sec.teacher = resData.teacher ? this.mapTeacher(resData.teacher) : null;
+    }
+
+    return sec;
   }
 }

@@ -10,8 +10,8 @@ export class DayService {
     return await this._dayRepo.getById(id);
   }
 
-  async getAll() {
-    return await this._dayRepo.getAll();
+  async getAll(campusId: number) {
+    return await this._dayRepo.getAll(campusId);
   }
 
   async add(data: DayDTO) {

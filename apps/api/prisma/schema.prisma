@@ -319,8 +319,8 @@ model Day {
 model Slot {
   id               Int              @id @default(autoincrement())
   name             String
-  startTime        DateTime
-  endTime          DateTime
+  startTime        String
+  endTime          String
   campusId         Int
   campus           Campus           @relation(fields: [campusId], references: [id])
   dayId            Int

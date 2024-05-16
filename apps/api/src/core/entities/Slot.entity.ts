@@ -12,10 +12,10 @@ export class SlotEntity implements Slot {
   name: string = null;
 
   @ApiProperty()
-  startTime: Date = null;
+  startTime: string = null;
 
   @ApiProperty()
-  endTime: Date = null;
+  endTime: string = null;
 
   @ApiProperty()
   campusId: number = null;
